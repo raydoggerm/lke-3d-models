@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LKE2610 T1/T2 標準層消防喉轆門 3D 模型（HR-EL-01 ~ 04）</title>
+<style>
+/*
+VOICE: 工場加工圖，冷靜、準確，像鋼料廠與地盤夾圖用的 shop drawing。
+IDEA: 一張不鏽鋼消防喉轆門加工與安裝夾圖，四隻標準層尺寸同場對比，可開關門 180° 及透視牆身角碼。
+COLOUR and TYPE: 白紙、深藍墨、石屎灰、拉絲不鏽鋼冷灰、古銅灰字、消防紅破玻璃點、791 膠黃；Noto Sans TC。
+*/
+:root{color-scheme:light dark;--bg:light-dark(#f7f8f6,#0f1619);--ink:light-dark(#13242e,#e4ecef);--mute:light-dark(#55656e,#9fb0b8);--line:light-dark(#d6dcdf,#2a383e);--panel:light-dark(#ffffff,#162127);--acc:#d9483b;--warn:#e0a020;--scene:light-dark(#e9eef0,#1a252b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px);max-width:1320px;margin:0 auto}
+.top-meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:6px}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-weight:600;color:var(--ink)}
+h1{font-size:clamp(22px,3.2vw,34px);line-height:1.15;margin:0 0 6px;font-weight:700;text-wrap:balance}
+.sub{color:var(--mute);margin:0;font-size:14.5px}
+.fig{position:relative;height:min(72vh,660px);min-height:400px;background:var(--scene);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:16px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;left:12px;top:12px;background:color-mix(in srgb, var(--panel) 90%, transparent);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;line-height:1.45;pointer-events:none;max-width:340px}
+.hud b{font-weight:700}
+.lab{position:absolute;left:0;top:0;pointer-events:none;font-size:12.5px;line-height:1.3;white-space:nowrap;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 7px;transform:translate(10px,-50%);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.lab::before{content:"";position:absolute;left:-11px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--acc);border:2px solid var(--panel)}
+.labs.off{display:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+.controls{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar-label{font-size:13px;font-weight:600;color:var(--mute);margin-right:2px}
+button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+button:hover{border-color:var(--mute)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.slider-wrap{display:inline-flex;align-items:center;gap:8px;padding:0 12px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:14px}
+.slider-wrap input[type=range]{width:130px;accent-color:var(--acc);cursor:pointer}
+.hint{color:var(--mute);font-size:13px;margin:2px 0 0}
+.key{display:flex;flex-wrap:wrap;gap:12px 16px;font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-top:10px}
+.table-wrap{overflow-x:auto;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute)}
+.spec th{width:8.5em}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+h2{font-size:18px;margin:26px 0 4px;font-weight:700}
+.callout{margin-top:18px;padding:12px 14px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--warn);background:var(--panel);font-size:14px}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.fig{height:58vh;min-height:340px}.lab{font-size:11.5px}.hud{max-width:260px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="top-meta">
+    <span class="badge">Job No. LKE2610</span>
+    <span>土瓜灣馬頭角道專用安置屋邨（T1 / T2 標準層 5/F–28/F）</span>
+    <span>圖紙：HR-DW-01 ~ HR-DE-01 (Rev. A, 2026-11-24)</span>
+  </div>
+  <h1>標準層消防喉轆門（Hose Reel Door）3D 夾圖模型</h1>
+  <p class="sub">按《T1,T2标准层消防门(2026-12-03).pdf》建模 · 涵蓋全部 4 款標準層尺寸（Door 1–4），支援 180° 開門、透視牆身角碼及剖面檢視</p>
+
+  <div class="fig" id="fig">
+    <div class="load" id="load">載入 3D 模型中…</div>
+    <div class="hud" id="hud"></div>
+    <div class="labs" id="labs"></div>
+  </div>
+
+  <div class="controls">
+    <div class="bar">
+      <span class="bar-label">顯示門款：</span>
+      <button id="mAll" class="on" aria-pressed="true">四隻並排比較</button>
+      <button id="mD1" aria-pressed="false">門 1 (S.O. 450)</button>
+      <button id="mD2" aria-pressed="false">門 2 (S.O. 425)</button>
+      <button id="mD3" aria-pressed="false">門 3 (S.O. 500)</button>
+      <button id="mD4" aria-pressed="false">門 4 (S.O. 675)</button>
+    </div>
+    <div class="bar">
+      <span class="bar-label">互動操作：</span>
+      <button id="bOpen" aria-pressed="false">開門 90°</button>
+      <button id="bOpen180" aria-pressed="false">全開 180°</button>
+      <label class="slider-wrap">
+        開門角度 <input id="rAngle" type="range" min="0" max="180" value="0"> <span id="tAngle" class="num">0°</span>
+      </label>
+      <button id="bWall" aria-pressed="false">牆身透明（睇角碼）</button>
+      <button id="bLab" class="on" aria-pressed="true">標註</button>
+    </div>
+    <div class="bar">
+      <span class="bar-label">預設視角：</span>
+      <button id="vIso">斜看正面</button>
+      <button id="vFront">正面立面</button>
+      <button id="vBack">背面（睇磁力吸/水線）</button>
+      <button id="vSecA">頂部剖面 A-A</button>
+      <button id="vSecB">側面剖面 B-B</button>
+    </div>
+  </div>
+  <p class="hint">操作提示：左鍵／單指拖動旋轉，滾輪／雙指縮放，右鍵／雙指拖動平移。切換至「單隻門」可顯示完整零件標註。</p>
+
+  <div class="key">
+    <span><i style="background:#cfd5d9"></i>1.5mm 拉絲不鏽鋼門板</span>
+    <span><i style="background:#8b9aa3"></i>47×47×4 不鏽鋼角鐵框</span>
+    <span><i style="background:#5c6c75"></i>40×47×5 角碼 &amp; Ø10 鋼琴鉸</span>
+    <span><i style="background:#d4c7b0"></i>25mm 膠板牆面飾面</span>
+    <span><i style="background:#b5b2aa"></i>石屎牆 / 門檻 (Kerb)</span>
+    <span><i style="background:#e0a020"></i>10×10 聚硫封口膠</span>
+    <span><i style="background:#d9483b"></i>破玻璃火警掣 (75×75)</span>
+    <span><i style="background:#5a4d41"></i>古銅灰不鏽鋼立體字</span>
+    <span><i style="background:#3da35d"></i>水線耳 &amp; 接地線 (Detail F)</span>
+  </div>
+
+  <div class="callout">
+    <strong>圖紙核對備註：</strong>原 PDF（共 8 頁）列出 <strong>4 款</strong>不同闊度的標準層消防喉轆門（T1 兩隻：Door 1、Door 2；T2 兩隻：Door 3、Door 4；其中 HR-EL-03 及 HR-EL-04 圖名漏印了「3」「4」編號）。本模型已將全部 4 款尺寸完整建立，方便與總承建商（協興）、消防分判及工場核對。
+  </div>
+
+  <h2>四款消防喉轆門尺寸一覽（單位：mm）</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>門編號</th>
+          <th>圖紙編號</th>
+          <th>位置（5/F–28/F）</th>
+          <th class="num">結構門洞 S.O. (W×H)</th>
+          <th class="num">門框外徑 (W×H)</th>
+          <th class="num">門扇尺寸 (W×H×T)</th>
+          <th class="num">頂部百葉闊度</th>
+          <th class="num">門底離地 (F.F.L.)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Door 1</strong></td>
+          <td>HR-EL-01</td>
+          <td>Tower 1（Flat G / Lift 1 旁）</td>
+          <td class="num">450 × 800</td>
+          <td class="num">430 × 780</td>
+          <td class="num">404 × 770 × 37</td>
+          <td class="num">204 × 150</td>
+          <td class="num">400</td>
+        </tr>
+        <tr>
+          <td><strong>Door 2</strong></td>
+          <td>HR-EL-02</td>
+          <td>Tower 1（Flat K / L 走廊）</td>
+          <td class="num">425 × 800</td>
+          <td class="num">405 × 780</td>
+          <td class="num">379 × 770 × 37</td>
+          <td class="num">179 × 150</td>
+          <td class="num">400</td>
+        </tr>
+        <tr>
+          <td><strong>Door 3</strong></td>
+          <td>HR-EL-03</td>
+          <td>Tower 2（Flat C / D / F 走廊）</td>
+          <td class="num">500 × 800</td>
+          <td class="num">480 × 780</td>
+          <td class="num">454 × 770 × 37</td>
+          <td class="num">254 × 150</td>
+          <td class="num">400</td>
+        </tr>
+        <tr>
+          <td><strong>Door 4</strong></td>
+          <td>HR-EL-04</td>
+          <td>Tower 2（Flat L / M / R 走廊）</td>
+          <td class="num">675 × 800</td>
+          <td class="num">655 × 780</td>
+          <td class="num">629 × 770 × 37</td>
+          <td class="num">429 × 150</td>
+          <td class="num">400</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid">
+    <div>
+      <h2>門扇、五金及細部規格（HR-DE-01）</h2>
+      <table class="spec">
+        <tr><th>門板材料</th><td>1.5mm 厚拉絲不鏽鋼板（Hairline Finish S.S. Panel），摺盒總厚 37mm</td></tr>
+        <tr><th>開門方向</th><td>從外面看<strong>右鉸外開 180°</strong>，門面與 25mm 膠板牆面平齊</td></tr>
+        <tr><th>門縫／留位</th><td>門框四周離 S.O. 10mm；門扇左邊距門框外緣 7mm（4mm 框厚 + 3mm 縫），右鉸邊留位 19mm；門頂縫 2mm、門底縫 3mm</td></tr>
+        <tr><th>門鉸</th><td>2mm 厚重型不鏽鋼鋼琴鉸（Heavy Duty S.S. Piano Hinge，Ø10 S.S. Pin）</td></tr>
+        <tr><th>鎖合五金</th><td>上下各 1 隻磁力門吸（2 nos. Magnetic Catch），固定於焊在門框之 3mm 不鏽鋼承托片；左側設暗裝不鏽鋼拉手（高 140mm）</td></tr>
+        <tr><th>百葉及警鐘位</th><td>門頂 150mm 區：右側 200mm 內開 <strong>75×75mm 破玻璃警鐘掣孔</strong>（中心離 F.F.L. 1110mm）；其餘闊度為不鏽鋼葉片百葉（@15mm 距，頂部設 40×3mm 扁鐵），<strong>背面不設背板</strong>以利火警鐘傳聲</td></tr>
+        <tr><th>立體字及指示牌</th><td>50mm(H) × 1.5mm 厚古銅灰不鏽鋼切割字「FIRE / HOSE / REEL / 消防喉轆」貼面安裝（Ref. MC-MS-051）；下方居中配 <strong>250×92mm × 1.5mm 透明亞加力膠片</strong>（四角 Ø5 孔，距邊 6.5mm）夾放操作指示</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>門框固定、水線及各方介面分工</h2>
+      <table class="spec">
+        <tr><th>門框角鐵</th><td>47×47×4mm 厚不鏽鋼角鐵框（S.S. Angle Frame）</td></tr>
+        <tr><th>固定角碼</th><td>40×47×5mm 厚不鏽鋼角碼（長 50mm，帶腰孔）@400 max c/c；以 M6 不鏽鋼沉頭螺絲及螺母鎖緊門框</td></tr>
+        <tr><th>牆身錨栓</th><td>Hilti HUD-L M8×60 膠塞配 M6.3 不鏽鋼圓頭螺絲 @400 max c/c 鎖入石屎牆</td></tr>
+        <tr><th>等電位水線</th><td>Detail 'F'：門扇及門框均焊 1.5mm 厚不鏽鋼水線耳（50×25mm，Ø5 孔），配 M4 不鏽鋼螺絲墊片螺母接 PVC 接地線至鄰近 BS4662 盒</td></tr>
+        <tr><th>立基（Lap Kei）</th><td>供應及安裝不鏽鋼門框、角碼、錨栓、門扇、鋼琴鉸、磁力吸、百葉、暗拉手、古銅灰字、透明亞加力片及水線耳</td></tr>
+        <tr><th>總承建商（協興）</th><td>石屎結構門洞及 400mm 門檻、25mm 膠板牆面飾面、門框周邊英泥沙漿填塞（Cement/Sand Packing）、10×10mm 聚硫封口膠（Polysulphide Sealant）及等電位水線接駁</td></tr>
+        <tr><th>消防分判（FSWP）</th><td>供應及安裝操作指示牌（Operation Instruction Notice）及破玻璃火警掣（Break Glass Unit）</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="note">本 3D 模型按立基恒利工程有限公司圖紙 LKE2610 / HR-DW-01 ~ HR-DE-01 (Rev. A, 2026-11-24) 建立，供各持份者夾圖及核對介面之用；正式生產及施工以經審批施工圖及現場複尺為準。</p>
+</div>
+
+<script>
+{
+const SRC=[
+  'https://cdn.bootcdn.net/ajax/libs/three.js/r128/three.min.js',
+  'https://cdn.staticfile.net/three.js/r128/three.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
+  'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',
+  'https://unpkg.com/three@0.128.0/build/three.min.js'
+];
+const tryLoad=i=>{
+  if(i>=SRC.length){main();return;}
+  const sc=document.createElement('script');
+  sc.src=SRC[i];
+  sc.onload=main;
+  sc.onerror=()=>{sc.remove();tryLoad(i+1);};
+  document.body.appendChild(sc);
+};
+
+function Orbit(cam,el){
+  const o={target:new THREE.Vector3()},pts=new Map();let mode=0,last=null;
+  const sph=new THREE.Spherical();
+  const rot=(dx,dy)=>{
+    const off=cam.position.clone().sub(o.target);
+    sph.setFromVector3(off);
+    sph.theta-=dx*0.006;
+    sph.phi=Math.min(Math.PI-0.04,Math.max(0.04,sph.phi-dy*0.006));
+    off.setFromSpherical(sph);
+    cam.position.copy(o.target).add(off);
+  };
+  const zoom=f=>{
+    const off=cam.position.clone().sub(o.target);
+    const r=Math.min(12000,Math.max(250,off.length()*f));
+    off.setLength(r);
+    cam.position.copy(o.target).add(off);
+  };
+  const pan=(dx,dy)=>{
+    const r=cam.position.distanceTo(o.target)*0.0012;
+    const m=cam.matrix.elements;
+    const rx=new THREE.Vector3(m[0],m[1],m[2]),uy=new THREE.Vector3(m[4],m[5],m[6]);
+    const d=rx.multiplyScalar(-dx*r).add(uy.multiplyScalar(dy*r));
+    cam.position.add(d);o.target.add(d);
+  };
+  const mid=()=>{const a=[...pts.values()];return{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2,d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)};};
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+  el.addEventListener('pointerdown',e=>{
+    el.setPointerCapture(e.pointerId);
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    mode=pts.size>1?2:(e.button===2||e.shiftKey?1:0);
+    last=pts.size>1?mid():{x:e.clientX,y:e.clientY};
+  });
+  el.addEventListener('pointermove',e=>{
+    if(!pts.has(e.pointerId))return;
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(mode===2&&pts.size>1){const m=mid();pan(m.x-last.x,m.y-last.y);if(last.d)zoom(last.d/m.d);last=m;}
+    else if(pts.size===1){const dx=e.clientX-last.x,dy=e.clientY-last.y;mode===1?pan(dx,dy):rot(dx,dy);last={x:e.clientX,y:e.clientY};}
+  });
+  const up=e=>{pts.delete(e.pointerId);if(pts.size===1){const a=[...pts.values()][0];last={x:a.x,y:a.y};mode=0;}};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  el.addEventListener('wheel',e=>{e.preventDefault();zoom(1+Math.sign(e.deltaY)*0.1);},{passive:false});
+  o.update=()=>cam.lookAt(o.target);
+  return o;
+}
+
+function main(){
+  const fig=document.getElementById('fig'),labsEl=document.getElementById('labs'),load=document.getElementById('load'),hud=document.getElementById('hud');
+  if(!window.THREE){load.textContent='3D 程式庫未能載入，請檢查網絡連線並重新整理頁面。';return;}
+  load.remove();
+
+  const renderer=new THREE.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  fig.insertBefore(renderer.domElement,hud);
+
+  const scene=new THREE.Scene();
+  const setBg=()=>{
+    const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+    scene.background=new THREE.Color(dark?0x1a252b:0xe9eef0);
+  };
+  setBg();
+
+  const cam=new THREE.PerspectiveCamera(34,1,10,30000);
+  const ctl=Orbit(cam,renderer.domElement);
+
+  scene.add(new THREE.HemisphereLight(0xffffff,0x7c868c,0.9));
+  const dl1=new THREE.DirectionalLight(0xffffff,0.75);dl1.position.set(1400,2200,2400);scene.add(dl1);
+  const dl2=new THREE.DirectionalLight(0xffffff,0.45);dl2.position.set(-1600,1200,-1800);scene.add(dl2);
+  const dl3=new THREE.DirectionalLight(0xffffff,0.25);dl3.position.set(0,-800,1000);scene.add(dl3);
+
+  // Materials
+  const mSS=new THREE.MeshStandardMaterial({color:0xcfd5d9,metalness:0.55,roughness:0.32});
+  const mSSDark=new THREE.MeshStandardMaterial({color:0x8b9aa3,metalness:0.5,roughness:0.4});
+  const mCleat=new THREE.MeshStandardMaterial({color:0x5c6c75,metalness:0.55,roughness:0.42});
+  const mHinge=new THREE.MeshStandardMaterial({color:0x4b5b64,metalness:0.65,roughness:0.3});
+  const mCon=new THREE.MeshStandardMaterial({color:0xb5b2aa,roughness:0.95,transparent:true,opacity:1});
+  const mLam=new THREE.MeshStandardMaterial({color:0xd8cdb8,roughness:0.75,transparent:true,opacity:1});
+  const mSeal=new THREE.MeshStandardMaterial({color:0xe0a020,roughness:0.55});
+  const mRed=new THREE.MeshStandardMaterial({color:0xd9483b,roughness:0.4});
+  const mGlass=new THREE.MeshStandardMaterial({color:0xdbeeff,roughness:0.15,metalness:0.1,transparent:true,opacity:0.42,side:THREE.DoubleSide});
+  const mMag=new THREE.MeshStandardMaterial({color:0x2b353b,metalness:0.4,roughness:0.5});
+  const mBolt=new THREE.MeshStandardMaterial({color:0x2a343b,metalness:0.7,roughness:0.3});
+  const mEarth=new THREE.MeshStandardMaterial({color:0x3da35d,roughness:0.5});
+  const mHandleRecess=new THREE.MeshStandardMaterial({color:0x76848c,metalness:0.5,roughness:0.45});
+  const mFloor=new THREE.MeshStandardMaterial({color:0x9ca4a8,roughness:0.9,transparent:true,opacity:0.35,side:THREE.DoubleSide});
+
+  const edge=(mesh,col=0x41525a,op=0.45)=>{
+    const e=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op}));
+    mesh.add(e);return e;
+  };
+  const box=(w,h,d,mat,x,y,z,parent,addEdge=true,ec=0x41525a)=>{
+    const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+    m.position.set(x,y,z);
+    (parent||scene).add(m);
+    if(addEdge)edge(m,ec);
+    return m;
+  };
+
+  // Floor reference grid at F.F.L. (Y = 0)
+  const floorPlane=new THREE.Mesh(new THREE.PlaneGeometry(5200,2400),mFloor);
+  floorPlane.rotation.x=-Math.PI/2;
+  floorPlane.position.set(0,0,200);
+  scene.add(floorPlane);
+  const gridHelper=new THREE.GridHelper(5200,26,0x7d8a92,0xbec7cc);
+  gridHelper.position.set(0,1,200);
+  gridHelper.material.transparent=true;gridHelper.material.opacity=0.35;
+  scene.add(gridHelper);
+
+  // Create crisp hairline S.S. + Grey Bronze Lettering canvas texture for door front
+  function makeDoorFaceTexture(leafW,leafH){
+    const scale=2;
+    const cv=document.createElement('canvas');
+    cv.width=Math.round(leafW*scale);
+    cv.height=Math.round(leafH*scale);
+    const cx=cv.getContext('2d');
+
+    // Hairline S.S. base with subtle vertical grain
+    const grad=cx.createLinearGradient(0,0,cv.width,0);
+    grad.addColorStop(0,'#cfd6da');
+    grad.addColorStop(0.5,'#dce2e6');
+    grad.addColorStop(1,'#c7cfd4');
+    cx.fillStyle=grad;
+    cx.fillRect(0,0,cv.width,cv.height);
+    cx.strokeStyle='rgba(255,255,255,0.16)';
+    cx.lineWidth=1;
+    for(let x=0;x<cv.width;x+=4){
+      cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,cv.height);cx.stroke();
+    }
+
+    // Subtle divider line below 150mm top zone
+    cx.strokeStyle='rgba(70,85,95,0.25)';
+    cx.lineWidth=2;
+    cx.beginPath();cx.moveTo(0,150*scale);cx.lineTo(cv.width,150*scale);cx.stroke();
+
+    // Grey Bronze S.S. 50mm(H) cut-out lettering
+    // Top of leaf = y=0; 150mm top zone + 20mm gap, then 4 rows of 50mm with 15mm spacing
+    const centerX=(leafW/2+12)*scale; // slightly right of recessed handle
+    cx.fillStyle='#52463c';
+    cx.textAlign='center';
+    cx.textBaseline='middle';
+    const rows=[
+      {txt:'FIRE',y:150+20+25,font:'700 '+(46*scale)+'px Arial, sans-serif'},
+      {txt:'HOSE',y:150+20+50+15+25,font:'700 '+(46*scale)+'px Arial, sans-serif'},
+      {txt:'REEL',y:150+20+100+30+25,font:'700 '+(46*scale)+'px Arial, sans-serif'},
+      {txt:'消防喉轆',y:150+20+150+45+25,font:'700 '+(44*scale)+'px "PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif'}
+    ];
+    rows.forEach(r=>{
+      cx.font=r.font;
+      // slight drop shadow for 1.5mm cut-out relief
+      cx.fillStyle='rgba(0,0,0,0.22)';
+      cx.fillText(r.txt,centerX+2,r.y*scale+2);
+      cx.fillStyle='#52463c';
+      cx.fillText(r.txt,centerX,r.y*scale);
+    });
+
+    // Subtle graphic inside the 250x92mm Operation Instruction Notice area
+    const noticeW=250*scale,noticeH=92*scale;
+    const nx=(leafW-250)/2*scale;
+    const ny=(leafH-80-92)*scale;
+    cx.fillStyle='#f8f9fa';
+    cx.fillRect(nx,ny,noticeW,noticeH);
+    cx.strokeStyle='#b0bac0';
+    cx.lineWidth=2;
+    cx.strokeRect(nx,ny,noticeW,noticeH);
+    cx.fillStyle='#c9342b';
+    cx.fillRect(nx+10,ny+10,noticeW-20,22);
+    cx.fillStyle='#ffffff';
+    cx.font='700 '+(11*scale)+'px sans-serif';
+    cx.fillText('FIRE HOSE REEL OPERATING INSTRUCTION',nx+noticeW/2,ny+21);
+    cx.fillStyle='#2b3942';
+    cx.font=(9*scale)+'px sans-serif';
+    cx.fillText('1. OPEN VALVE  2. RUN OUT HOSE  3. OPEN NOZZLE',nx+noticeW/2,ny+52);
+    cx.fillText('操作指示牌（由消防分判 FSWP 提供 · 250×92mm）',nx+noticeW/2,ny+76);
+
+    const tex=new THREE.CanvasTexture(cv);
+    tex.anisotropy=4;
+    return tex;
+  }
+
+  // Door specifications from HR-EL-01 ~ HR-EL-04 & HR-DE-01
+  const DOORS=[
+    {id:1,name:'Door 1',dwg:'HR-EL-01',loc:'Tower 1 (5/F–28/F)',soW:450,frW:430,lfW:404,xPos:-1280},
+    {id:2,name:'Door 2',dwg:'HR-EL-02',loc:'Tower 1 (5/F–28/F)',soW:425,frW:405,lfW:379,xPos:-480},
+    {id:3,name:'Door 3',dwg:'HR-EL-03',loc:'Tower 2 (5/F–28/F)',soW:500,frW:480,lfW:454,xPos:340},
+    {id:4,name:'Door 4',dwg:'HR-EL-04',loc:'Tower 2 (5/F–28/F)',soW:675,frW:655,lfW:629,xPos:1290}
+  ];
+
+  const SOH=800,FRH=780,LFH=770,KERB=400,WALL_T=150,LAM_T=25,LF_T=37;
+  const WALL_TOP=1500,WALL_SIDE=155; // concrete wall surround around each door
+  const doorObjs=[];
+
+  DOORS.forEach(spec=>{
+    const root=new THREE.Group();
+    scene.add(root);
+
+    const soW=spec.soW,frW=spec.frW,lfW=spec.lfW;
+    const fullW=soW+WALL_SIDE*2;
+    const zLam=LAM_T; // Z=+25 is finished outside face; Z=0 is concrete outer face; Z=-150 is inside face
+
+    // 1. Concrete Wall & 400mm Kerb (Z: -150 to 0)
+    const wallGrp=new THREE.Group();root.add(wallGrp);
+    // Kerb below S.O. (Y: 0 to 400)
+    box(fullW,KERB,WALL_T,mCon,0,KERB/2,-WALL_T/2,wallGrp,true,0x7a766e);
+    // Header above S.O. (Y: 1200 to 1500)
+    box(fullW,WALL_TOP-(KERB+SOH),WALL_T,mCon,0,(WALL_TOP+KERB+SOH)/2,-WALL_T/2,wallGrp,true,0x7a766e);
+    // Left & Right wall piers (Y: 400 to 1200)
+    box(WALL_SIDE,SOH,WALL_T,mCon,-soW/2-WALL_SIDE/2,KERB+SOH/2,-WALL_T/2,wallGrp,true,0x7a766e);
+    box(WALL_SIDE,SOH,WALL_T,mCon,soW/2+WALL_SIDE/2,KERB+SOH/2,-WALL_T/2,wallGrp,true,0x7a766e);
+
+    // 2. 25mm Plastic Laminate Finish on Outside Wall (Z: 0 to +25)
+    box(fullW,KERB,LAM_T,mLam,0,KERB/2,LAM_T/2,wallGrp,true,0x998e7a);
+    box(fullW,WALL_TOP-(KERB+SOH),LAM_T,mLam,0,(WALL_TOP+KERB+SOH)/2,LAM_T/2,wallGrp,true,0x998e7a);
+    box(WALL_SIDE,SOH,LAM_T,mLam,-soW/2-WALL_SIDE/2,KERB+SOH/2,LAM_T/2,wallGrp,true,0x998e7a);
+    box(WALL_SIDE,SOH,LAM_T,mLam,soW/2+WALL_SIDE/2,KERB+SOH/2,LAM_T/2,wallGrp,true,0x998e7a);
+
+    // 3. 10x10mm Polysulphide Joint Sealant around frame (outside perimeter)
+    const sZ=zLam-5;
+    box(soW,10,10,mSeal,0,KERB+5,sZ,root,false);
+    box(soW,10,10,mSeal,0,KERB+SOH-5,sZ,root,false);
+    box(10,SOH-20,10,mSeal,-soW/2+5,KERB+SOH/2,sZ,root,false);
+    box(10,SOH-20,10,mSeal,soW/2-5,KERB+SOH/2,sZ,root,false);
+
+    // 4. 47x47x4mm S.S. Angle Frame (outer: frW x FRH, Y: 410 to 1190, Z: -22 to +25)
+    const fGrp=new THREE.Group();root.add(fGrp);
+    const fZ1=zLam,fD=47,fT=4,fZc=fZ1-fD/2;
+    const fY0=KERB+10,fY1=fY0+FRH;
+    // Left & right jambs (web along Z, flange inward at back Z = fZ1 - fD)
+    [-1,1].forEach(s=>{
+      box(fT,FRH,fD,mSSDark,s*(frW/2-fT/2),fY0+FRH/2,fZc,fGrp);
+      box(fD,FRH,fT,mSSDark,s*(frW/2-fD/2),fY0+FRH/2,fZ1-fD+fT/2,fGrp);
+    });
+    // Top & bottom frame members
+    box(frW,fT,fD,mSSDark,0,fY1-fT/2,fZc,fGrp);
+    box(frW,fD,fT,mSSDark,0,fY1-fD/2,fZ1-fD+fT/2,fGrp);
+    box(frW,fT,fD,mSSDark,0,fY0+fT/2,fZc,fGrp);
+    box(frW,fD,fT,mSSDark,0,fY0+fD/2,fZ1-fD+fT/2,fGrp);
+
+    // 5. 40x47x5mm S.S. Angle Cleats (50mm long) @400 max c/c + Hilti HUD-L M8x60 Anchors
+    const cGrp=new THREE.Group();root.add(cGrp);
+    const sideCleatYs=[fY0+140,fY0+FRH/2,fY1-140];
+    [-1,1].forEach(s=>{
+      sideCleatYs.forEach(cy=>{
+        // Cleat leg bolted to frame back, leg bolted to concrete wall side
+        box(5,50,47,mCleat,s*(frW/2+2.5),cy,fZ1-fD-15,cGrp);
+        box(40,50,5,mCleat,s*(frW/2+20),cy,fZ1-fD-38,cGrp);
+        // Hilti HUD-L M8x60 anchor into concrete wall
+        const anchor=new THREE.Mesh(new THREE.CylinderGeometry(4,4,60,10),mBolt);
+        anchor.rotation.z=Math.PI/2;
+        anchor.position.set(s*(soW/2+25),cy,fZ1-fD-20);
+        cGrp.add(anchor);
+      });
+    });
+    // Top & bottom cleats
+    const tbCleatXs=frW>520?[-180,0,180]:[-110,110];
+    [fY0,fY1].forEach((fy,idx)=>{
+      const dir=idx===0?-1:1;
+      tbCleatXs.forEach(cx=>{
+        box(50,5,47,mCleat,cx,fy+dir*2.5,fZ1-fD-15,cGrp);
+        box(50,40,5,mCleat,cx,fy+dir*20,fZ1-fD-38,cGrp);
+        const anchor=new THREE.Mesh(new THREE.CylinderGeometry(4,4,60,10),mBolt);
+        anchor.position.set(cx,fy+dir*35,fZ1-fD-20);
+        cGrp.add(anchor);
+      });
+    });
+
+    // 6. 2 nos. Magnetic Catches (top & bottom, latch side = left) on 3mm S.S. plate welded to frame
+    [fY0+65,fY1-65].forEach(my=>{
+      box(35,36,3,mSSDark,-frW/2+22,my,fZ1-LF_T-4,root);
+      box(22,30,14,mMag,-frW/2+26,my,fZ1-LF_T-12,root);
+    });
+
+    // 7. Heavy Duty S.S. Piano Hinge (Ø10 S.S. pin) on RIGHT side (viewed from outside)
+    const leafRightX=frW/2-19;
+    const leafLeftX=-frW/2+7; // leafRightX - leafLeftX = frW - 26 = lfW
+    const hingeX=leafRightX+7; // pin center right at outer right edge of leaf
+    const hingeZ=zLam+2;       // slightly proud of face for 180° swing clearance
+    const leafY0=fY0+5;        // centered vertically in 780 frame (top gap ~2, bot gap ~3 + 4mm frame lip)
+
+    // Piano hinge barrel segments
+    const barrel=new THREE.Mesh(new THREE.CylinderGeometry(5,5,LFH,16),mHinge);
+    barrel.position.set(hingeX,leafY0+LFH/2,hingeZ);
+    root.add(barrel);
+    // Hinge leaf fixed to frame
+    box(16,LFH,2,mHinge,hingeX+4,leafY0+LFH/2,zLam-2,root,false);
+
+    // 8. Pivoting Door Leaf Group (hinged at right edge, opens OUTWARD 180°)
+    const pivot=new THREE.Group();
+    pivot.position.set(hingeX,leafY0,hingeZ);
+    root.add(pivot);
+
+    // Local coordinates inside pivot:
+    // X goes from -(lfW + 7) (left edge of leaf) to -7 (right edge of leaf)
+    // Y goes from 0 (bottom of leaf) to LFH (770, top of leaf)
+    // Z goes from -2 (front face of leaf, matching world zLam=25) back to -(2 + LF_T) = -39
+    const lx0=-7-lfW;
+    const lxC=lx0+lfW/2;
+    const lzFront=-2;
+    const louvreH=150;
+    const bgZoneW=200;
+    const louvreW=lfW-bgZoneW;
+    const bodyH=LFH-louvreH; // 620mm below louvre zone
+
+    // Main lower door leaf box (Y: 0 to 620)
+    const faceTex=makeDoorFaceTexture(lfW,LFH);
+    const mFace=new THREE.MeshStandardMaterial({map:faceTex,metalness:0.48,roughness:0.34});
+    // Door leaf outer body below louvres (620mm high)
+    const lowerBox=new THREE.Mesh(new THREE.BoxGeometry(lfW,bodyH,LF_T),mSS);
+    lowerBox.position.set(lxC,bodyH/2,lzFront-LF_T/2);
+    pivot.add(lowerBox);edge(lowerBox);
+
+    // Front decorative textured overlay for lower 620mm (using UV crop of texture)
+    const lowerPlaneGeo=new THREE.PlaneGeometry(lfW-2,bodyH-2);
+    const uv=lowerPlaneGeo.attributes.uv;
+    const vSplit=bodyH/LFH; // bottom 620/770 of texture
+    uv.setXY(0,0,vSplit);uv.setXY(1,1,vSplit);uv.setXY(2,0,0);uv.setXY(3,1,0);
+    const lowerFace=new THREE.Mesh(lowerPlaneGeo,mFace);
+    lowerFace.position.set(lxC,bodyH/2,lzFront+0.6);
+    pivot.add(lowerFace);
+
+    // Top-right 200mm solid zone around 75x75 Break Glass Unit (Y: 620 to 770)
+    const bgZoneX0=lx0+louvreW;
+    const bgCx=bgZoneX0+bgZoneW/2;
+    const bgCy=bodyH+louvreH/2; // Y = 695 in leaf -> world Y = 415+695 = 1110mm above F.F.L.!
+    const bgSize=75;
+    // Left, right, top, bottom surrounds around the 75x75 opening
+    const bgSideW=(bgZoneW-bgSize)/2;
+    const bgVertH=(louvreH-bgSize)/2;
+    box(bgSideW,louvreH,LF_T,mSS,bgZoneX0+bgSideW/2,bgCy,lzFront-LF_T/2,pivot);
+    box(bgSideW,louvreH,LF_T,mSS,bgZoneX0+bgZoneW-bgSideW/2,bgCy,lzFront-LF_T/2,pivot);
+    box(bgSize,bgVertH,LF_T,mSS,bgCx,bodyH+bgVertH/2,lzFront-LF_T/2,pivot);
+    box(bgSize,bgVertH,LF_T,mSS,bgCx,LFH-bgVertH/2,lzFront-LF_T/2,pivot);
+
+    // Red Break Glass Call Point unit visible inside the 75x75 opening
+    box(bgSize-6,bgSize-6,26,mRed,bgCx,bgCy,lzFront-24,pivot,true,0x7a1c15);
+    box(36,36,2,new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.4}),bgCx,bgCy,lzFront-10,pivot,false);
+
+    // Top-left Louvre Frame (OPEN behind — NO BACKING PANEL for fire alarm sound!)
+    const lStile=12;
+    // Left stile & top rail (40x3mm flat stiffener shown on top)
+    box(lStile,louvreH,LF_T,mSS,lx0+lStile/2,bgCy,lzFront-LF_T/2,pivot);
+    box(louvreW,14,LF_T,mSS,lx0+louvreW/2,LFH-7,lzFront-LF_T/2,pivot);
+    box(louvreW,4,3,mSSDark,lx0+louvreW/2,LFH-16,lzFront-LF_T+2,pivot,false); // 40x3mm S.S. flat bar
+
+    // Pitched S.S. Blade Louvres (7 blades @15mm vertical pitch, open behind!)
+    const innerLW=louvreW-lStile-2;
+    for(let b=0;b<7;b++){
+      const by=bodyH+18+b*17;
+      const blade=new THREE.Mesh(new THREE.BoxGeometry(innerLW,2.2,26),mSSDark);
+      blade.position.set(lx0+lStile+innerLW/2,by,lzFront-16);
+      blade.rotation.x=0.58; // sloped outward-downward
+      pivot.add(blade);edge(blade,0x3a4a52,0.4);
+    }
+
+    // Recessed S.S. Handle on left side (140mm H x 36mm W)
+    const hY=bodyH-125;
+    box(36,140,14,mHandleRecess,lx0+28,hY,lzFront-5,pivot,true,0x334048);
+    box(44,148,2,mSSDark,lx0+28,hY,lzFront+1.2,pivot,true,0x334048);
+
+    // 1.5mm Clear Acrylic Panel (250 x 92mm) + 4 corner Ø5mm fixing pins (6.5mm inset)
+    const nCy=80+92/2;
+    const acrylic=new THREE.Mesh(new THREE.BoxGeometry(250,92,2.5),mGlass);
+    acrylic.position.set(lxC,nCy,lzFront+3);
+    pivot.add(acrylic);edge(acrylic,0x4c7c9b,0.6);
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{
+      const pin=new THREE.Mesh(new THREE.CylinderGeometry(3,3,6,10),mBolt);
+      pin.rotation.x=Math.PI/2;
+      pin.position.set(lxC+sx*(250/2-6.5),nCy+sy*(92/2-6.5),lzFront+3.5);
+      pivot.add(pin);
+    });
+
+    // Earth Lug on Door Leaf (inner face, Detail 'F') + Earth Lug on Frame + Green-Yellow Bonding Wire
+    const eY=bodyH-60;
+    box(25,50,2,mEarth,lx0+lfW-22,eY,lzFront-LF_T-2,pivot,true,0x1d5c32);
+    const eNut1=new THREE.Mesh(new THREE.CylinderGeometry(4,4,6,10),mBolt);
+    eNut1.rotation.x=Math.PI/2;eNut1.position.set(lx0+lfW-22,eY,lzFront-LF_T-4);pivot.add(eNut1);
+
+    // Frame earth lug (on inner right jamb)
+    box(25,50,2,mEarth,frW/2-18,leafY0+eY,fZ1-fD-2,root,true,0x1d5c32);
+    const eNut2=new THREE.Mesh(new THREE.CylinderGeometry(4,4,6,10),mBolt);
+    eNut2.rotation.x=Math.PI/2;eNut2.position.set(frW/2-18,leafY0+eY,fZ1-fD-4);root.add(eNut2);
+
+    // Floor label plaque below each door (visible in side-by-side mode)
+    const pCv=document.createElement('canvas');pCv.width=512;pCv.height=160;
+    const pc=pCv.getContext('2d');
+    pc.fillStyle='#13242e';pc.fillRect(0,0,512,160);
+    pc.fillStyle='#ffffff';pc.font='700 44px "PingFang TC",sans-serif';pc.textAlign='center';
+    pc.fillText(spec.name+' ('+spec.dwg+')',256,56);
+    pc.fillStyle='#c5d5de';pc.font='500 32px sans-serif';
+    pc.fillText('S.O. '+soW+'×800  |  門扇 '+lfW+'×770',256,118);
+    const plaque=new THREE.Mesh(new THREE.PlaneGeometry(420,130),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(pCv)}));
+    plaque.rotation.x=-Math.PI/2;
+    plaque.position.set(0,3,220);
+    root.add(plaque);
+
+    doorObjs.push({spec,root,pivot,wallGrp,plaque,lx0,lxC,lzFront,lfW,soW,frW,leafY0,hingeX,hingeZ,bgCx,bgCy,nCy,eY,louvreW});
+  });
+
+  // State management
+  let mode='all'; // 'all' or 1..4
+  let targetAngle=0,curAngle=0;
+
+  function applyLayout(){
+    if(mode==='all'){
+      doorObjs.forEach(d=>{
+        d.root.visible=true;
+        d.root.position.set(d.spec.xPos,0,0);
+        d.plaque.visible=true;
+      });
+      hud.innerHTML='<b>四隻標準層消防喉轆門並排比較</b><br>T1：Door 1 (450) · Door 2 (425)<br>T2：Door 3 (500) · Door 4 (675)<br>全高統一 S.O. 800（門底離地 400）';
+    }else{
+      const active=doorObjs[mode-1];
+      doorObjs.forEach((d,idx)=>{
+        const isMe=(idx===mode-1);
+        d.root.visible=isMe;
+        d.root.position.set(0,0,0);
+        d.plaque.visible=false;
+      });
+      const s=active.spec;
+      hud.innerHTML=`<b>${s.name} · ${s.dwg}</b>（${s.loc}）<br>S.O.：${s.soW} × 800 mm · 門框：${s.frW} × 780 mm<br>門扇：${s.lfW} × 770 × 37 mm · 百葉闊：${s.lfW-200} mm`;
+    }
+    rebuildLabels();
+  }
+
+  let activeLabs=[];
+  function rebuildLabels(){
+    if(mode==='all'){
+      activeLabs=doorObjs.map(d=>[
+        `${d.spec.name}（${d.spec.dwg}）S.O. ${d.soW}×800`,
+        ()=>new THREE.Vector3(d.spec.xPos,WALL_TOP+35,25)
+      ]);
+    }else{
+      const d=doorObjs[mode-1];
+      const P=(x,y,z)=>d.pivot.localToWorld(new THREE.Vector3(x,y,z));
+      const W=(x,y,z)=>new THREE.Vector3(x,y,z);
+      activeLabs=[
+        [`S.O. ${d.soW}×800 / 門框 ${d.frW}×780`,()=>W(0,KERB+SOH+35,25)],
+        [`門扇 ${d.lfW}×770×37（1.5mm 拉絲不鏽鋼）`,()=>P(d.lxC,340,d.lzFront)],
+        [`不鏽鋼百葉（闊 ${d.louvreW}mm，背面無背板）`,()=>P(d.lx0+d.louvreW/2,d.bgCy,d.lzFront)],
+        ['破玻璃火警掣孔 75×75（中心離地 1110）',()=>P(d.bgCx,d.bgCy,d.lzFront)],
+        ['暗裝不鏽鋼拉手（H=140）',()=>P(d.lx0+28,495,d.lzFront)],
+        ['250×92 透明亞加力膠片（四角 Ø5 孔）',()=>P(d.lxC,d.nCy,d.lzFront+4)],
+        ['Ø10 重型不鏽鋼鋼琴鉸（外開 180°）',()=>W(d.hingeX+8,d.leafY0+385,d.hingeZ)],
+        ['2 隻磁力門吸（上下各一）',()=>W(-d.frW/2+26,KERB+SOH-75,-15)],
+        ['40×47×5 角碼 + Hilti M8×60 @400',()=>W(d.frW/2+28,KERB+400,-50)],
+        ['水線耳 Detail F（門扇及門框）',()=>P(d.lx0+d.lfW-22,d.eY,d.lzFront-39)],
+        ['10×10 聚硫封口膠（總承建商）',()=>W(-d.soW/2+5,KERB+SOH-5,22)],
+        ['門檻 Kerb 400mm 至 F.F.L.',()=>W(-d.soW/2-60,200,25)]
+      ];
+    }
+    labsEl.innerHTML=activeLabs.map(l=>'<div class="lab"></div>').join('');
+    [...labsEl.children].forEach((n,i)=>n.textContent=activeLabs[i][0]);
+  }
+
+  // Camera views
+  let anim=null;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function getViews(){
+    if(mode==='all'){
+      return {
+        iso:[[1350,1550,4100],[0,680,0]],
+        front:[[0,760,4400],[0,720,0]],
+        back:[[-1100,1300,-3800],[0,680,0]],
+        secA:[[0,3400,650],[0,750,0]],
+        secB:[[3200,850,900],[0,720,0]]
+      };
+    }
+    return {
+      iso:[[980,1080,1750],[0,760,0]],
+      front:[[0,800,1950],[0,760,0]],
+      back:[[-920,1020,-1650],[0,760,0]],
+      secA:[[0,2550,260],[0,780,-20]],
+      secB:[[1850,820,260],[0,780,-20]]
+    };
+  }
+  const go=k=>{
+    const [p,t]=getViews()[k];
+    anim={p0:cam.position.clone(),t0:ctl.target.clone(),p1:new THREE.Vector3(...p),t1:new THREE.Vector3(...t),s:performance.now()};
+  };
+
+  // UI bindings
+  const tog=(b,on)=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);};
+  const modeBtns={all:document.getElementById('mAll'),1:document.getElementById('mD1'),2:document.getElementById('mD2'),3:document.getElementById('mD3'),4:document.getElementById('mD4')};
+  Object.entries(modeBtns).forEach(([k,btn])=>{
+    btn.onclick=()=>{
+      mode=k==='all'?'all':Number(k);
+      Object.entries(modeBtns).forEach(([mk,mb])=>tog(mb,String(mode)===mk));
+      applyLayout();
+      go('iso');
+    };
+  });
+
+  const bOpen=document.getElementById('bOpen'),bOpen180=document.getElementById('bOpen180'),rAngle=document.getElementById('rAngle'),tAngle=document.getElementById('tAngle');
+  const setAngle=deg=>{
+    targetAngle=deg;
+    rAngle.value=deg;
+    tAngle.textContent=deg+'°';
+    tog(bOpen,deg===90);
+    tog(bOpen180,deg===180);
+  };
+  bOpen.onclick=()=>setAngle(targetAngle===90?0:90);
+  bOpen180.onclick=()=>setAngle(targetAngle===180?0:180);
+  rAngle.oninput=()=>setAngle(Number(rAngle.value));
+
+  const bWall=document.getElementById('bWall'),bLab=document.getElementById('bLab');
+  bWall.onclick=()=>{
+    const on=mCon.opacity===1;
+    mCon.opacity=on?0.22:1;mCon.depthWrite=!on;
+    mLam.opacity=on?0.22:1;mLam.depthWrite=!on;
+    tog(bWall,on);
+  };
+  bLab.onclick=()=>{const off=labsEl.classList.toggle('off');tog(bLab,!off);};
+
+  document.getElementById('vIso').onclick=()=>go('iso');
+  document.getElementById('vFront').onclick=()=>go('front');
+  document.getElementById('vBack').onclick=()=>go('back');
+  document.getElementById('vSecA').onclick=()=>go('secA');
+  document.getElementById('vSecB').onclick=()=>go('secB');
+
+  // Init
+  applyLayout();
+  const initV=getViews().iso;
+  cam.position.set(...initV[0]);
+  ctl.target.set(...initV[1]);
+
+  const size=()=>{
+    const w=fig.clientWidth,h=fig.clientHeight;
+    renderer.setSize(w,h,false);
+    cam.aspect=w/h;
+    cam.updateProjectionMatrix();
+  };
+  new ResizeObserver(size).observe(fig);size();
+  new MutationObserver(setBg).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+  const tick=now=>{
+    if(anim){
+      let k=Math.min(1,(now-anim.s)/(reduce?1:650));
+      k=k<.5?2*k*k:1-(-2*k+2)**2/2;
+      cam.position.lerpVectors(anim.p0,anim.p1,k);
+      ctl.target.lerpVectors(anim.t0,anim.t1,k);
+      if(k>=1)anim=null;
+    }
+    curAngle+=reduce?(targetAngle-curAngle):(targetAngle-curAngle)*0.14;
+    const rad=curAngle*Math.PI/180;
+    doorObjs.forEach(d=>{d.pivot.rotation.y=rad;}); // swings OUTWARD (+Z) around right hinge!
+
+    ctl.update();
+    renderer.render(scene,cam);
+
+    if(!labsEl.classList.contains('off')){
+      const w=fig.clientWidth,h=fig.clientHeight;
+      const nodes=labsEl.children;
+      scene.updateMatrixWorld();
+      activeLabs.forEach((l,i)=>{
+        const n=nodes[i];if(!n)return;
+        const p=l[1]().project(cam);
+        if(p.z>1||p.x<-1.08||p.x>1.08||p.y<-1.08||p.y>1.08){n.style.display='none';return;}
+        n.style.display='';
+        n.style.transform='translate('+((p.x+1)/2*w+10)+'px,'+((1-p.y)/2*h)+'px) translateY(-50%)';
+      });
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+tryLoad(0);
+}
+</script>
+</body>
+</html>
