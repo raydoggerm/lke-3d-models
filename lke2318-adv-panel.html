@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LKE2318 Architectural Feature 後加廣告板 3D 模型（Advertising Panel 1 &amp; 2）</title>
+<style>
+/*
+VOICE: 鋁板分判夾圖用 shop drawing，冷靜、準確。
+IDEA: 西九龍填海區第一號（東）兩組後加廣告板 Architectural Feature：東京街 Panel 1、荔枝角道 Panel 2，可切換日／夜背光、透視鋁板睇內部鋼架。
+COLOUR and TYPE: 白紙、深藍墨、啡色氟碳鋁板 NCS S 2040-Y70R、深灰鋁框 S 6000-N、淺啡格柵、鍍鋅鋼灰；Noto Sans TC。
+*/
+:root{color-scheme:light dark;--bg:light-dark(#f7f8f6,#0f1619);--ink:light-dark(#13242e,#e4ecef);--mute:light-dark(#55656e,#9fb0b8);--line:light-dark(#d6dcdf,#2a383e);--panel:light-dark(#ffffff,#162127);--acc:#d9483b;--warn:#e0a020;--scene:light-dark(#e9eef0,#1a252b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px);max-width:1320px;margin:0 auto}
+.top-meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:6px}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-weight:600;color:var(--ink)}
+h1{font-size:clamp(22px,3.2vw,34px);line-height:1.15;margin:0 0 6px;font-weight:700;text-wrap:balance}
+.sub{color:var(--mute);margin:0;font-size:14.5px}
+.fig{position:relative;height:min(74vh,680px);min-height:400px;background:var(--scene);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:16px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;left:12px;top:12px;background:color-mix(in srgb, var(--panel) 90%, transparent);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;line-height:1.45;pointer-events:none;max-width:360px}
+.lab{position:absolute;left:0;top:0;pointer-events:none;font-size:12.5px;line-height:1.3;white-space:nowrap;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 7px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.lab::before{content:"";position:absolute;left:-11px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--acc);border:2px solid var(--panel)}
+.labs.off{display:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+.controls{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar-label{font-size:13px;font-weight:600;color:var(--mute);margin-right:2px}
+button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+button:hover{border-color:var(--mute)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hint{color:var(--mute);font-size:13px;margin:2px 0 0}
+.key{display:flex;flex-wrap:wrap;gap:12px 16px;font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-top:10px}
+.table-wrap{overflow-x:auto;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute)}
+.spec th{width:8.5em}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+h2{font-size:18px;margin:26px 0 4px;font-weight:700}
+.callout{margin-top:18px;padding:12px 14px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--warn);background:var(--panel);font-size:14px}
+.callout ol{margin:6px 0 0;padding-left:20px}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.fig{height:60vh;min-height:340px}.lab{font-size:11.5px}.hud{max-width:250px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="top-meta">
+    <span class="badge">Job No. LKE2318</span>
+    <span>西九龍填海區第一號（東）公營房屋發展 · Block A / Block B 1/F</span>
+    <span>ICU Ref. HD(ICU)6 NW-EPS-KL82NR · 2026-09-16 批核</span>
+  </div>
+  <h1>Architectural Feature 後加廣告板（Advertising Panel 1 &amp; 2）3D 夾圖模型</h1>
+  <p class="sub">按《Item 21 - Advertising Panel.pdf》（ICU 批核結構圖 KL82/-/ALC/S，16 張）及《Adv-Intend.pdf》（房署建築設計意向圖 KL82/CC/A/AS-01 ~ 07）建模 · 可切換日／夜 LED 背光、透視鋁板睇內部鋼架及背撐</p>
+
+  <div class="fig" id="fig">
+    <div class="load" id="load">載入 3D 模型中…</div>
+    <div class="hud" id="hud"></div>
+    <div class="labs" id="labs"></div>
+  </div>
+
+  <div class="controls">
+    <div class="bar">
+      <span class="bar-label">廣告板：</span>
+      <button id="mP1" class="on" aria-pressed="true">Panel 1 · 東京街 Tonkin St（Block B）</button>
+      <button id="mP2" aria-pressed="false">Panel 2 · 荔枝角道 Lai Chi Kok Rd（Block A）</button>
+    </div>
+    <div class="bar">
+      <span class="bar-label">顯示：</span>
+      <button id="bNight" aria-pressed="false">夜景（LED 背光）</button>
+      <button id="bClad" aria-pressed="false">鋁板透明（睇鋼架）</button>
+      <button id="bFabric" aria-pressed="false">廣告布透明（睇背光板）</button>
+      <button id="bSteel" class="on" aria-pressed="true">鋼支架</button>
+      <button id="bCtx" class="on" aria-pressed="true">周邊結構／地舖（參考）</button>
+      <button id="bLab" class="on" aria-pressed="true">標註</button>
+    </div>
+    <div class="bar">
+      <span class="bar-label">預設視角：</span>
+      <button id="vIso">斜看正面</button>
+      <button id="vFront">正立面</button>
+      <button id="vBack">背面（背撐鋼架）</button>
+      <button id="vSec">沿牆側看（剖面）</button>
+      <button id="vTop">俯視平面</button>
+    </div>
+  </div>
+  <p class="hint">操作提示：左鍵／單指拖動旋轉，滾輪／雙指縮放，右鍵／Shift＋拖動／雙指拖動平移。標高以 mPD 表示（模型 Y=0 為 +9.55）。</p>
+
+  <div class="key">
+    <span><i style="background:#8a5a3c"></i>3mm 氟碳鋁板 啡色 NCS S 2040-Y70R</span>
+    <span><i style="background:#4b4e52"></i>鋁框 AL02/AL03 · 蜂巢板 深灰 S 6000-N</span>
+    <span><i style="background:#b89a62"></i>50×125 RHS 鋁格柵 淺啡</span>
+    <span><i style="background:#f3efe2"></i>背光透光拉力布廣告</span>
+    <span><i style="background:#fbfbf6"></i>3mm 背光開啟板（LED 燈帶）</span>
+    <span><i style="background:#7d8a93"></i>G.M.S. 鍍鋅鋼架（另行呈交）</span>
+    <span><i style="background:#b5b2aa"></i>R.C. 結構（參考）</span>
+    <span><i style="background:#ffd27a"></i>暗藏 LED 燈帶</span>
+  </div>
+
+  <div class="callout">
+    <strong>圖紙核對備註（請與 SFK／房署確認）：</strong>
+    <ol>
+      <li><strong>Panel 1 上層中間格</strong>：建築圖 AS-02 以「X」標示（不設廣告布），但 ICU 圖 EL-01 與右格同樣標 AL06 / AP10。模型暫按 AS-02 做<strong>空格（只有鋁框及 40×100 直條）</strong>。</li>
+      <li><strong>Panel 1 格柵闊度</strong>：EL-01 標「5373」，但下方分格 933 + 1220 + 1220 = <strong>3373</strong>，與圖比例相符，模型按 3373。</li>
+      <li><strong>Panel 2 下層啡色鋁板頂</strong>：建築圖 AS-05 為 +11.90，ICU EL-02 為 +12.30（640 + 1320）。模型按較新的 ICU 圖 +12.30。</li>
+      <li>3mm 背光開啟板（LED）及 30mm 鋁蜂巢檢修板在 ICU 圖標明「NOT FOR APPROVAL」；主鋼架、背撐、R.C. 墩座及金屬欄杆均「UNDER SEPARATE SUBMISSION」，模型只作示意。</li>
+    </ol>
+  </div>
+
+  <h2>兩組廣告板主要尺寸（單位：mm／標高 mPD）</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>項目</th><th>Panel 1 · 東京街（Block B 1/F）</th><th>Panel 2 · 荔枝角道（Block A 1/F）</th></tr></thead>
+      <tbody>
+        <tr><td>圖紙</td><td>AS-01 ~ 03、AS-07；EL-01、EL-01a、P-01、S-01 ~ 03</td><td>AS-04 ~ 06；EL-02、P-02、S-04</td></tr>
+        <tr><td>平面走向</td><td>直段約 12,362 → 轉角 122°（Changed Direction）→ 3,440（格柵 + 1000 柱）</td><td>斜段約 7,079 → 轉角 166° → 直段約 10,239（下層約 4,264 + 上層廣告座 5,975）</td></tr>
+        <tr><td>廣告框</td><td class="num">6,860 闊：105 | 2150 | 105 | 2140 | 110 | 2140 | 110</td><td class="num">2,900 闊：105 | 2690 | 105</td></tr>
+        <tr><td>廣告格數／尺寸</td><td>上下兩層 × 3 格（下層 1400 高、上層 1390 高）；上層中格空格</td><td>上下兩層 × 1 格（下層 1400 高、上層 1395 高）</td></tr>
+        <tr><td>廣告框標高</td><td class="num">框底 +11.55（R.C. 圍邊頂）· 中橫 +13.155 · 框頂 +14.655</td><td class="num">底座 +10.34 ~ +10.58 · 中橫 +12.185 · 框頂 +13.685</td></tr>
+        <tr><td>上層啡色鋁板眉</td><td class="num">底 +15.25；頂 +16.05 → 轉角 +16.55 → +16.05；分格 1050 / 1300 / 5×1084 / 2×1210</td><td class="num">底 +13.685；頂 +15.10 斜落 +14.70；分格 5×1084 + 555；左邊 1,025 深回板</td></tr>
+        <tr><td>商場字</td><td>「Tonkin Commercial Centre」鋁字 + 鋁亞加力葉形 Logo（暗藏 LED）</td><td>同左（葉形 Logo 在左、字在右）</td></tr>
+        <tr><td>下層啡色鋁板</td><td class="num">頂 +12.00（框左）/ +11.55（框底）/ +11.90（框右）；底 +10.34；分格 4×1143、1184、1121、2×1125、2×1152、933、2×1220</td><td class="num">頂 +12.30；底 +10.34（左端稍高）；分格約 1085 / 1136</td></tr>
+        <tr><td>其他</td><td>50×125×2 RHS 鋁格柵 @225（淺啡）；1000 闊鋁板柱（+16.05 至地面）；450H / 550H 金屬欄杆</td><td>左面 1,875 闊空格（X）；330 及 495 闊鋁板柱；右側接 LCKR-TKS 行人天橋（非本合約）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid">
+    <div>
+      <h2>鋁板、廣告框及燈光規格</h2>
+      <table class="spec">
+        <tr><th>鋁板</th><td>3mm 厚氟碳（PVF-2）塗層鋁板，合金 EN AW-3003 H14（BS EN 485-2:2018）；AP1 ~ AP19 標準板詳 GN-01 ~ 03</td></tr>
+        <tr><th>加勁及螺柱</th><td>AL01 40×65×40×3 鋁屈形加勁 @600 c/c max；M6 鋁螺柱（5754-H14，拉弧螺柱焊 BS EN ISO 14555）@200 c/c max；M6 不鏽鋼盤頭機械螺絲 @300 c/c</td></tr>
+        <tr><th>廣告框</th><td>AL02 / AL03 鋁框（150×100，6063-T6）深灰 NCS S 6000-N；AL06 100×40×3 鋁通直條</td></tr>
+        <tr><th>廣告布</th><td>背光透光拉力布（Backlit Translucent Tensile Fabric）配鋁框，正面</td></tr>
+        <tr><th>背板</th><td>3mm 白色鋁背光開啟板配 LED 燈帶（維修用）＋ 30mm 氟碳鋁蜂巢檢修板（深灰），背面開啟</td></tr>
+        <tr><th>燈光</th><td>商場鋁字／葉形 Logo 暗藏 LED；鋁板眉底及下層鋁板底暗藏 LED 燈帶連 Perspex 罩（Detail E / F / G / H）</td></tr>
+        <tr><th>格柵</th><td>50×125×2 RHS 氟碳鋁格柵 @225 c/c，淺啡 NCS S 2040-Y10R（另行呈交）</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>設計準則及錨栓（GN-01）</h2>
+      <table class="spec">
+        <tr><th>風荷載</th><td>H &lt; 11.65 m：基本風壓 2.05 kPa × 風力系數 2.0 = <strong>4.1 kPa</strong>（鋁風載系數 1.4，PNAP APP-53）</td></tr>
+        <tr><th>活荷載</th><td>0.75 kPa（天面鋁板）</td></tr>
+        <tr><th>鋼材</th><td>S275 JOH / S355 J2H，全部熱浸鍍鋅 85µm（BS EN ISO 1461）；撓度 L/120（側向）、L/180（垂直）</td></tr>
+        <tr><th>錨栓</th><td>Hilti HST3-R M8（埋深 47、邊距 40、剪 6.968 kN / 拉 3.752 kN）及 M10（埋深 60、邊距 45、剪 11.256 kN / 拉 6.70 kN）；C45 混凝土；拉拔測試 5.628 / 10.05 kN</td></tr>
+        <tr><th>隔離</th><td>鋁與鋼之間墊 PVC 片；異種金屬／鋁與混凝土接觸面髹瀝青漆</td></tr>
+        <tr><th>防火</th><td>Architectural Feature 無 FRR 要求</td></tr>
+        <tr><th>封口膠</th><td>Dow 791 耐候膠（鋁板接縫 20mm 闊 sealant joint）</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h2>鋼材及鋁型材表（GN-01 第 14、15 項）</h2>
+  <div class="grid">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>編號</th><th>鋼材尺寸</th><th>等級</th></tr></thead>
+        <tbody>
+          <tr><td>ST1</td><td>25×25×3 G.M.S. SHS</td><td>S275 JOH</td></tr>
+          <tr><td>ST2</td><td>50×25×4 G.M.S. 角鐵（由 50×50×4 切出）</td><td>S275 J0</td></tr>
+          <tr><td>ST3</td><td>50×50×5 G.M.S. 角鐵</td><td>S275 J0</td></tr>
+          <tr><td>ST4</td><td>25×25×4 G.M.S. 角鐵（由 50×50×4 切出）</td><td>S275 J0</td></tr>
+          <tr><td>ST5</td><td>40×40×5 G.M.S. SHS</td><td>S355 J2H</td></tr>
+          <tr><td>ST6</td><td>100×60×6 G.M.S. 角鐵（由 100×75×6 切出）</td><td>S355 J0</td></tr>
+          <tr><td>ST7</td><td>60×60×5 G.M.S. SHS</td><td>S355 J2H</td></tr>
+          <tr><td>ST8</td><td>100×50 9.36 kg/m G.M.S. 槽鐵</td><td>S275 J0</td></tr>
+          <tr><td>ST9</td><td>150×75×10 G.M.S. 角鐵</td><td>S355 J0</td></tr>
+          <tr><td>ST10</td><td>150×50×5 G.M.S. 槽鐵（由 150×100×5 RHS 切出）</td><td>S355 J2H</td></tr>
+          <tr><td>ST11</td><td>40×80×4 G.M.S. RHS</td><td>S275 JOH</td></tr>
+          <tr><td>ST12</td><td>50×50×5 G.M.S. SHS</td><td>S355 J2H</td></tr>
+          <tr><td>P1</td><td>8mm G.M.S. 鋼板</td><td>S275 J0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>編號</th><th>鋁型材</th><th>合金</th></tr></thead>
+        <tbody>
+          <tr><td>AL01</td><td>40×65×40×3 鋁屈形加勁</td><td>3003-H14</td></tr>
+          <tr><td>AL02</td><td>鋁框 150×100（廣告框邊）</td><td>6063-T6</td></tr>
+          <tr><td>AL03</td><td>鋁框 150×100（廣告框中橫）</td><td>6063-T6</td></tr>
+          <tr><td>AL04</td><td>20×20×3 鋁角</td><td>6063-T6</td></tr>
+          <tr><td>AL05</td><td>75×50×5 鋁角</td><td>6063-T6</td></tr>
+          <tr><td>AL06</td><td>100×40×3 鋁通（直條裝飾）</td><td>6063-T6</td></tr>
+          <tr><td>AL07</td><td>34×59×34×3 鋁碼（L=20）</td><td>3003-H14</td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:8px">主鋼架及背撐：200×100×8 G.M.S. RHS 直／橫支架、145×50×6 G.M.S. RHS 橫架（AS-03、AS-07；另行呈交）。</p>
+    </div>
+  </div>
+
+  <h2>圖紙清單</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>來源</th><th>圖號</th><th>內容</th></tr></thead>
+      <tbody>
+        <tr><td>Adv-Intend.pdf（興業建築師 / 房署，2022-04-13 發出；SFK 2023-05-11 收）</td><td>KL82/CC/A/AS-01 ~ 03</td><td>東京街 Architectural Feature：Panel 1 平面、立面 Elevation 1、剖面 A / B</td></tr>
+        <tr><td></td><td>KL82/CC/A/AS-04 ~ 06</td><td>荔枝角道 Architectural Feature：Panel 2 平面、立面 Elevation 2、剖面 C / D</td></tr>
+        <tr><td></td><td>KL82/CC/A/AS-07</td><td>Architectural Feature 大樣 A ~ H 及 Panel 1 平面大樣</td></tr>
+        <tr><td>Item 21 - Advertising Panel.pdf（SFK / ICU 批核 2026-09-16）</td><td>KL82/-/ALC/S/GN-01 ~ 03/A</td><td>總說明、標準鋁板 AP1 ~ AP19</td></tr>
+        <tr><td></td><td>EL-01/A、EL-01a/A、EL-02/A</td><td>立面（鋁板分格及主鋼架）</td></tr>
+        <tr><td></td><td>P-01/A、P-02/A</td><td>位置平面</td></tr>
+        <tr><td></td><td>S-01 ~ S-04/A</td><td>剖面</td></tr>
+        <tr><td></td><td>D-01 ~ D-04/A</td><td>直向及橫向大樣、鋼碼 BK1 ~ BK6</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">本 3D 模型按上述圖紙建立，供鋁板分判、工場及總承建商（新福港 SFK）夾圖及核對介面之用。部分尺寸為按圖比例量度的近似值（「APPROX.」）；正式生產及施工以經審批施工圖及現場複尺為準。</p>
+</div>
+
+<script>
+{
+const SRC=[
+  'https://cdn.bootcdn.net/ajax/libs/three.js/r128/three.min.js',
+  'https://cdn.staticfile.net/three.js/r128/three.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
+  'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',
+  'https://unpkg.com/three@0.128.0/build/three.min.js'
+];
+const tryLoad=i=>{
+  if(i>=SRC.length){main();return;}
+  const sc=document.createElement('script');
+  sc.src=SRC[i];
+  sc.onload=main;
+  sc.onerror=()=>{sc.remove();tryLoad(i+1);};
+  document.body.appendChild(sc);
+};
+
+function Orbit(cam,el){
+  const o={target:new THREE.Vector3()},pts=new Map();let mode=0,last=null;
+  const sph=new THREE.Spherical();
+  const rot=(dx,dy)=>{
+    const off=cam.position.clone().sub(o.target);
+    sph.setFromVector3(off);
+    sph.theta-=dx*0.006;
+    sph.phi=Math.min(Math.PI-0.04,Math.max(0.04,sph.phi-dy*0.006));
+    off.setFromSpherical(sph);
+    cam.position.copy(o.target).add(off);
+  };
+  const zoom=f=>{
+    const off=cam.position.clone().sub(o.target);
+    off.setLength(Math.min(70000,Math.max(600,off.length()*f)));
+    cam.position.copy(o.target).add(off);
+  };
+  const pan=(dx,dy)=>{
+    const r=cam.position.distanceTo(o.target)*0.0012;
+    const m=cam.matrix.elements;
+    const rx=new THREE.Vector3(m[0],m[1],m[2]),uy=new THREE.Vector3(m[4],m[5],m[6]);
+    const d=rx.multiplyScalar(-dx*r).add(uy.multiplyScalar(dy*r));
+    cam.position.add(d);o.target.add(d);
+  };
+  const mid=()=>{const a=[...pts.values()];return{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2,d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)};};
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+  el.addEventListener('pointerdown',e=>{
+    el.setPointerCapture(e.pointerId);
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    mode=pts.size>1?2:(e.button===2||e.shiftKey?1:0);
+    last=pts.size>1?mid():{x:e.clientX,y:e.clientY};
+  });
+  el.addEventListener('pointermove',e=>{
+    if(!pts.has(e.pointerId))return;
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(mode===2&&pts.size>1){const m=mid();pan(m.x-last.x,m.y-last.y);if(last.d)zoom(last.d/m.d);last=m;}
+    else if(pts.size===1){const dx=e.clientX-last.x,dy=e.clientY-last.y;mode===1?pan(dx,dy):rot(dx,dy);last={x:e.clientX,y:e.clientY};}
+  });
+  const up=e=>{pts.delete(e.pointerId);if(pts.size===1){const a=[...pts.values()][0];last={x:a.x,y:a.y};mode=0;}};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  el.addEventListener('wheel',e=>{e.preventDefault();zoom(1+Math.sign(e.deltaY)*0.1);},{passive:false});
+  o.update=()=>cam.lookAt(o.target);
+  return o;
+}
+
+// Level helper: mPD -> model Y (mm). Y = 0 at +9.55
+const L=m=>(m-9.55)*1000;
+
+// Plan path made of straight segments; s = developed length along the wall, off = offset towards street (+n)
+function Path(pts){
+  const V=THREE.Vector3;
+  const segs=[];let s=0;
+  for(let i=0;i<pts.length-1;i++){
+    const a=new V(pts[i][0],0,pts[i][1]),b=new V(pts[i+1][0],0,pts[i+1][1]);
+    const len=a.distanceTo(b),d=b.clone().sub(a).normalize();
+    segs.push({p:a,d,n:new V(-d.z,0,d.x),s,len});
+    s+=len;
+  }
+  const miter=(na,nb)=>na.clone().add(nb).multiplyScalar(1/(1+na.dot(nb)));
+  const pt=(i,s,off,m)=>{
+    const g=segs[i];
+    const base=g.p.clone().addScaledVector(g.d,s-g.s);
+    let nv=g.n;
+    if(m===1&&i<segs.length-1)nv=miter(g.n,segs[i+1].n);
+    if(m===-1&&i>0)nv=miter(segs[i-1].n,g.n);
+    return base.addScaledVector(nv,off);
+  };
+  const idx=s=>{for(let i=0;i<segs.length;i++){if(s<=segs[i].s+segs[i].len+1e-6)return i;}return segs.length-1;};
+  return{
+    segs,total:s,pt,
+    at:(s,off=0,y=0)=>{const p=pt(idx(s),s,off,0);p.y=y;return p;},
+    frame:s=>segs[idx(s)]
+  };
+}
+
+function main(){
+  const fig=document.getElementById('fig'),labsEl=document.getElementById('labs'),load=document.getElementById('load'),hud=document.getElementById('hud');
+  if(!window.THREE){load.textContent='3D 程式庫未能載入，請檢查網絡連線並重新整理頁面。';return;}
+  load.remove();
+  const V3=THREE.Vector3;
+
+  const renderer=new THREE.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  fig.insertBefore(renderer.domElement,hud);
+
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(34,1,50,250000);
+  const ctl=Orbit(cam,renderer.domElement);
+
+  const hemi=new THREE.HemisphereLight(0xffffff,0x7c868c,0.9);scene.add(hemi);
+  const dl1=new THREE.DirectionalLight(0xffffff,0.75);dl1.position.set(9000,16000,22000);scene.add(dl1);
+  const dl2=new THREE.DirectionalLight(0xffffff,0.4);dl2.position.set(-12000,9000,-15000);scene.add(dl2);
+  const dl3=new THREE.DirectionalLight(0xffffff,0.2);dl3.position.set(0,-6000,9000);scene.add(dl3);
+
+  let night=false;
+  const setBg=()=>{
+    const dark=document.documentElement.dataset.theme==='dark'||(matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light');
+    scene.background=new THREE.Color(night?0x0b1220:(dark?0x1a252b:0xe9eef0));
+  };
+  setBg();
+
+  // Materials
+  const STD=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.6,metalness:0.15},o));
+  const mBrown=STD(0x8a5a3c,{roughness:0.5,metalness:0.25,transparent:true});
+  const mFrame=STD(0x4b4e52,{roughness:0.45,metalness:0.35,transparent:true});
+  const mGrille=STD(0xb89a62,{roughness:0.45,metalness:0.3,transparent:true});
+  const mHoney=STD(0x3d4044,{roughness:0.7});
+  const mBacking=STD(0xfbfbf6,{roughness:0.6,emissive:0xfff4d6,emissiveIntensity:0});
+  const mSteel=STD(0x7d8a93,{metalness:0.55,roughness:0.4});
+  const mCon=STD(0xb5b2aa,{roughness:0.95});
+  const mWhite=STD(0xe9e6de,{roughness:0.95});
+  const mGreyClad=STD(0xa39e8c,{roughness:0.6,metalness:0.2});
+  const mLouvre=STD(0x55595d,{roughness:0.6,metalness:0.3});
+  const mGlass=STD(0xcfe6f5,{roughness:0.1,metalness:0.1,transparent:true,opacity:0.35,side:THREE.DoubleSide,depthWrite:false});
+  const mPodium=STD(0x8fa38a,{roughness:0.95,transparent:true,opacity:0.55});
+  const mGround=STD(0x9ca4a8,{roughness:0.95,transparent:true,opacity:0.45});
+  const mRail=STD(0x9aa4aa,{metalness:0.5,roughness:0.4,transparent:true,opacity:0.75});
+  const mGhost=STD(0x9fb4c4,{transparent:true,opacity:0.18,depthWrite:false});
+  const mLED=new THREE.MeshBasicMaterial({color:0x6b6455});
+  const cladMats=[mBrown,mFrame,mGrille];
+
+  const edgeMat=new THREE.LineBasicMaterial({color:0x2c363c,transparent:true,opacity:0.38});
+  const addEdge=(mesh,mat=edgeMat)=>{mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry,25),mat));};
+
+  // Prism along path: s0..s1, Y from yb(s) to yt(s), offsets n0..n1 (mitred at bends)
+  function prism(path,s0,s1,yb,yt,n0,n1,mat,parent,edge=true){
+    const YB=typeof yb==='function'?yb:()=>yb,YT=typeof yt==='function'?yt:()=>yt;
+    const out=[];
+    path.segs.forEach((g,i)=>{
+      const a=Math.max(s0,g.s),b=Math.min(s1,g.s+g.len);
+      if(b-a<0.5)return;
+      const geo=new THREE.BoxGeometry(1,1,1),p=geo.attributes.position;
+      for(let k=0;k<p.count;k++){
+        const u=p.getX(k)+0.5,v=p.getY(k)+0.5,w=p.getZ(k)+0.5;
+        const s=a+u*(b-a),off=n0+w*(n1-n0);
+        const m=(u===0&&Math.abs(a-g.s)<1e-6&&i>0)?-1:(u===1&&Math.abs(b-(g.s+g.len))<1e-6&&i<path.segs.length-1)?1:0;
+        const P=path.pt(i,s,off,m);
+        const yy=YB(s)+v*(YT(s)-YB(s));
+        p.setXYZ(k,P.x,yy,P.z);
+      }
+      geo.computeVertexNormals();geo.computeBoundingSphere();
+      const mesh=new THREE.Mesh(geo,mat);
+      parent.add(mesh);if(edge)addEdge(mesh);
+      out.push(mesh);
+    });
+    return out;
+  }
+  // Straight member between two world points
+  function rod(A,B,w,h,mat,parent){
+    const len=A.distanceTo(B);
+    const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,len),mat);
+    m.position.copy(A).add(B).multiplyScalar(0.5);
+    m.lookAt(B);
+    parent.add(m);addEdge(m);
+    return m;
+  }
+  // Flat plane facing street on one straight segment
+  function facePlane(path,s0,s1,y0,y1,off,mat,parent){
+    const g=path.frame((s0+s1)/2);
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(s1-s0,y1-y0),mat);
+    const c=path.at((s0+s1)/2,off,(y0+y1)/2);
+    m.position.copy(c);
+    m.rotation.y=Math.atan2(-g.d.z,g.d.x);
+    parent.add(m);
+    return m;
+  }
+
+  // ---------- Canvas textures ----------
+  const adHues=[[12,'#e2574c','#f6c35b'],[200,'#2c7fb8','#7fcdbb'],[140,'#2f8f5b','#c7e9a0'],[280,'#6a4c93','#f28cb1'],[30,'#e07b28','#ffe08a'],[190,'#16697a','#82c0cc'],[350,'#b5179e','#f7aef8'],[90,'#5c8001','#e0e365']];
+  function adTex(i,w,h,label){
+    const k=0.32,cv=document.createElement('canvas');
+    cv.width=Math.round(w*k);cv.height=Math.round(h*k);
+    const c=cv.getContext('2d'),W=cv.width,H=cv.height,[,c1,c2]=adHues[i%adHues.length];
+    const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,c1);g.addColorStop(1,c2);
+    c.fillStyle=g;c.fillRect(0,0,W,H);
+    c.globalAlpha=0.18;c.fillStyle='#fff';
+    for(let j=0;j<5;j++){c.beginPath();c.arc(W*(0.15+0.2*j),H*(0.8-0.12*j),H*(0.18+0.06*j),0,Math.PI*2);c.fill();}
+    c.globalAlpha=1;
+    c.fillStyle='rgba(255,255,255,0.95)';c.textAlign='center';c.textBaseline='middle';
+    c.font='700 '+Math.round(H*0.2)+'px "PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif';
+    c.fillText(label,W/2,H*0.4);
+    c.font='500 '+Math.round(H*0.075)+'px "PingFang TC","Noto Sans TC",sans-serif';
+    c.fillText(w+' × '+h+' 背光透光拉力布',W/2,H*0.64);
+    c.fillText('Backlit Translucent Tensile Fabric',W/2,H*0.76);
+    c.strokeStyle='rgba(255,255,255,0.55)';c.lineWidth=3;c.strokeRect(6,6,W-12,H-12);
+    const t=new THREE.CanvasTexture(cv);t.anisotropy=4;return t;
+  }
+  function adMat(i,w,h,label){
+    const t=adTex(i,w,h,label);
+    return new THREE.MeshStandardMaterial({map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:0,roughness:0.8,transparent:true,opacity:1,side:THREE.DoubleSide});
+  }
+  const signMats=[];
+  function textMat(draw,w,h){
+    const k=0.25,cv=document.createElement('canvas');
+    cv.width=Math.round(w*k);cv.height=Math.round(h*k);
+    const c=cv.getContext('2d');draw(c,cv.width,cv.height);
+    const t=new THREE.CanvasTexture(cv);t.anisotropy=4;
+    const m=new THREE.MeshStandardMaterial({map:t,transparent:true,emissive:0xfff1c8,emissiveMap:t,emissiveIntensity:0,roughness:0.4,metalness:0.4,depthWrite:false});
+    signMats.push(m);return m;
+  }
+  const mallText=(w,h)=>textMat((c,W,H)=>{
+    c.fillStyle='#f4efe3';c.shadowColor='rgba(0,0,0,0.45)';c.shadowOffsetX=2;c.shadowOffsetY=2;c.shadowBlur=2;
+    c.textAlign='center';c.textBaseline='middle';
+    c.font='italic 700 '+Math.round(H*0.78)+'px Georgia,"Times New Roman",serif';
+    c.fillText('Tonkin   Commercial   Centre',W/2,H*0.55);
+  },w,h);
+  const leafLogo=(w,h)=>textMat((c,W,H)=>{
+    const leaf=(cx,cy,r,rot,col)=>{c.save();c.translate(cx,cy);c.rotate(rot);c.fillStyle=col;c.beginPath();c.moveTo(0,r);c.quadraticCurveTo(r*0.95,0,0,-r);c.quadraticCurveTo(-r*0.95,0,0,r);c.fill();c.restore();};
+    leaf(W*0.38,H*0.55,H*0.4,-0.5,'rgba(206,224,196,0.95)');
+    leaf(W*0.62,H*0.55,H*0.4,0.5,'rgba(236,240,226,0.95)');
+  },w,h);
+  const estateText=(w,h)=>textMat((c,W,H)=>{
+    c.fillStyle='#f6f3ec';c.shadowColor='rgba(0,0,0,0.4)';c.shadowOffsetX=2;c.shadowOffsetY=2;
+    c.textAlign='left';c.textBaseline='middle';
+    c.font='600 '+Math.round(H*0.62)+'px Arial,"Helvetica Neue",sans-serif';
+    c.fillText('TONKIN HOUSING ESTATE',0,H*0.55);
+  },w,h);
+  const hdLogo=(w,h)=>textMat((c,W,H)=>{
+    // Stylised red housing logo placeholder (block motif)
+    c.fillStyle='#c8102e';const u=Math.min(W,H)/7,x0=(W-7*u)/2,y0=(H-7*u)/2;
+    const cells=[[2,0],[4,0],[1,1],[2,1],[3,1],[4,1],[5,1],[0,2],[1,2],[5,2],[6,2],[2,3],[3,3],[4,3],[0,4],[1,4],[5,4],[6,4],[1,5],[2,5],[3,5],[4,5],[5,5],[2,6],[4,6]];
+    cells.forEach(([i,j])=>c.fillRect(x0+i*u,y0+j*u,u*0.92,u*0.92));
+  },w,h);
+
+  const panels=[];
+
+  // ---------- helpers shared by both panels ----------
+  // Advertising frame bays: posts[] = [[s0,s1],...], rows = [[y0,y1],...] bays between posts
+  function buildAdFrame(P){
+    const {path,G,steel}=P;const F=P.frame;
+    const N0=-425,N1=75; // frame depth 500
+    // posts
+    F.posts.forEach(([a,b])=>prism(path,a,b,F.rails[0][0],F.rails[F.rails.length-1][1],N0,N1,mFrame,G));
+    // rails
+    F.rails.forEach(([y0,y1])=>{
+      for(let i=0;i<F.posts.length-1;i++)prism(path,F.posts[i][1],F.posts[i+1][0],y0,y1,N0,N1,mFrame,G);
+    });
+    // bays
+    let ad=0;
+    for(let i=0;i<F.posts.length-1;i++){
+      const s0=F.posts[i][1],s1=F.posts[i+1][0];
+      for(let r=0;r<F.rails.length-1;r++){
+        const y0=F.rails[r][1],y1=F.rails[r+1][0];
+        const open=F.open&&F.open.some(o=>o[0]===i&&o[1]===r);
+        // back: 30mm honeycomb access panel (dark grey) + 3mm LED backing panel (white)
+        if(!open){
+          prism(path,s0,s1,y0,y1,N0,N0+30,mHoney,G);
+          prism(path,s0,s1,y0,y1,-160,-157,mBacking,G,false);
+          const w=Math.round(s1-s0),h=Math.round(y1-y0);
+          const m=adMat(P.adBase+ad,w,h,'廣告位 '+P.code+'-'+(++ad));
+          P.fabrics.push(facePlane(path,s0,s1,y0,y1,62,m,G));
+        }else{
+          // 40x100 alum vertical features in open bay
+          [270,s1-s0-270-40].forEach(x=>prism(path,s0+x,s0+x+40,y0,y1,-50,50,mFrame,G));
+        }
+        // AL06 vertical feature 40x100 @270 from right post (upper row of Panel 1)
+        if(F.al06&&F.al06.some(o=>o[0]===i&&o[1]===r)&&!open)prism(path,s1-310,s1-270,y0,y1,40,75,mFrame,G);
+        // hidden X-bracing behind access panel (steel)
+        const A=path.at(s0+60,-360,y0+60),B=path.at(s1-60,-360,y1-60),C=path.at(s0+60,-360,y1-60),D=path.at(s1-60,-360,y0+60);
+        rod(A,B,40,40,mSteel,steel);rod(C,D,40,40,mSteel,steel);
+      }
+    }
+  }
+  function railing(path,s0,s1,y0,y1,off,G){
+    prism(path,s0,s1,y1-40,y1,off-25,off+25,mRail,G);
+    prism(path,s0,s1,y0+60,y0+100,off-15,off+15,mRail,G,false);
+    for(let s=s0+60;s<s1;s+=130)prism(path,s-8,s+8,y0,y1-40,off-8,off+8,mRail,G,false);
+  }
+  function grille(path,s0,s1,y0,y1,G){
+    for(let s=s0+112;s<s1-25;s+=225)prism(path,s-25,s+25,y0,y1,-50,75,mGrille,G);
+    prism(path,s0,s1,y0,y0+60,-50,75,mGrille,G);
+  }
+  function truss(path,joints,topF,yBot,off,steel){
+    const yT=s=>topF(s)-90;
+    for(let i=0;i<joints.length;i++){
+      const s=joints[i];
+      rod(path.at(s,off,yBot),path.at(s,off,yT(s)),80,80,mSteel,steel);
+      if(i<joints.length-1){
+        const t=joints[i+1];
+        rod(path.at(s,off,yT(s)),path.at(t,off,yT(t)),80,80,mSteel,steel);
+        rod(path.at(s,off,yBot),path.at(t,off,yBot),80,80,mSteel,steel);
+        if(i%2===0)rod(path.at(s,off,yBot),path.at(t,off,yT(t)),50,50,mSteel,steel);
+        else rod(path.at(s,off,yT(s)),path.at(t,off,yBot),50,50,mSteel,steel);
+      }
+    }
+  }
+  function backProp(path,c,yTop,depth,yBase,steel,ctx){
+    const nF=-425,nB=nF-depth;
+    prism(path,c-50,c+50,yTop-200,yTop,nB,nF,mSteel,steel);           // 200x100x8 RHS horizontal
+    prism(path,c-50,c+50,yBase,yTop-200,nB,nB+200,mSteel,steel);       // 200x100x8 RHS vertical
+    rod(path.at(c,nB+100,yBase+700),path.at(c,nF-80,yTop-200),70,70,mSteel,steel); // knee brace
+    prism(path,c-175,c+175,yBase-450,yBase,nB-75,nB+275,mCon,ctx);     // R.C. plinth (separate submission)
+  }
+
+  // =====================================================================
+  // PANEL 1 — Tonkin Street (Block B 1/F) — EL-01 / P-01 / S-01~03 / AS-01~03
+  // =====================================================================
+  (()=>{
+    const c58=Math.cos(58*Math.PI/180),s58=Math.sin(58*Math.PI/180);
+    const SB=12362,SE=SB+3440;
+    const raw=[[0,0],[SB,0],[SB+3440*c58,-3440*s58]];
+    const cx=(raw[0][0]+raw[2][0])/2,cz=(raw[0][1]+raw[2][1])/2;
+    const path=Path(raw.map(p=>[p[0]-cx,p[1]-cz]));
+    const G=new THREE.Group(),steel=new THREE.Group(),ctx=new THREE.Group();
+    G.add(steel);G.add(ctx);scene.add(G);
+    const P={code:'P1',path,G,steel,ctx,fabrics:[],adBase:0};
+    const FS=4572,FE=FS+6860;          // ad frame start/end
+    const COL0=14802,COL1=SE;          // 1000 wide column
+    const FAS0=FS+1050;                // fascia start
+    const top=s=>s<=SB?L(16.05)+(s-FAS0)/(SB-FAS0)*500:L(16.55)-(s-SB)/(SE-SB)*500;
+    const bandTop=s=>s<FS?L(12.00):s<FE?L(11.55):L(11.90);
+    const bandBot=s=>s<FS?L(10.75)-(s/FS)*(L(10.75)-L(10.34)):L(10.34);
+
+    // Frame: posts & rails per EL-01
+    const posts=[[FS,FS+105]];let x=FS+105;
+    [[2150,105],[2140,110],[2140,110]].forEach(([b,p])=>{x+=b;posts.push([x,x+p]);x+=p;});
+    P.frame={posts,rails:[[L(11.55),L(11.655)],[L(13.055),L(13.155)],[L(14.545),L(14.655)]],open:[[1,1]],al06:[[2,1]]};
+    buildAdFrame(P);
+
+    // Upper fascia (3mm alum cladding AP1/AP12) – 300 deep
+    const fJ=[FAS0,FAS0+1300];for(let k=0,s=FAS0+1320;k<5;k++){s+=1084;fJ.push(s);} // joints
+    // AP4 panel 1300 wide down to frame top
+    prism(path,FAS0,FAS0+1300,L(14.655),top,-225,75,mBrown,G);
+    const fasciaJ=[FAS0+1320];for(let k=1;k<=5;k++)fasciaJ.push(FAS0+1320+1084*k);fasciaJ.push(SB+1210,SB+2420);
+    for(let i=0;i<fasciaJ.length-1;i++)prism(path,fasciaJ[i],fasciaJ[i+1],L(15.25),top,-225,75,mBrown,G);
+    // AP13 cap strip on top of frame
+    prism(path,FS,FE,L(14.655),L(14.675),-225,75,mBrown,G,false);
+    // Column 1000 wide (AP3/AP2)
+    prism(path,COL0,COL1,L(11.90),top,-225,75,mBrown,G);
+    prism(path,COL0,COL1,L(10.34),L(11.90),-225,75,mBrown,G);
+    // Grille 50x125 RHS @225 between frame end and column
+    grille(path,FE,COL0,L(11.90),L(15.25),G);
+    // Lower band cladding (AP2/AP4/AP8/AP11) – panel joints per EL-01
+    const bJ=[0,1143,2286,3429,FS];[1184,1121,1125,1125,1152,1152,930,1220,1220].forEach(w=>bJ.push(bJ[bJ.length-1]+w));
+    for(let i=0;i<bJ.length-1;i++)prism(path,bJ[i],Math.min(bJ[i+1],COL0),bandBot,bandTop,0,75,mBrown,G);
+    prism(path,0,COL0,L(10.34)-0.1,L(10.44),20,75,mBrown,G,false);
+    // Concealed LED strips (fascia soffit & band soffit)
+    P.leds=[...prism(path,FAS0+1320,COL0,L(15.25)-14,L(15.25),40,72,mLED,G,false),...prism(path,0,COL0,s=>bandBot(s)-14,bandBot,45,72,mLED,G,false)];
+    // Lettering & logos
+    facePlane(path,7300,11000,L(15.40),L(15.88),77,mallText(3700,480),G);
+    facePlane(path,11250,11950,L(15.35),L(16.25),77,leafLogo(700,900),G);
+    facePlane(path,1050,4300,L(11.05),L(11.55),77,estateText(3250,500),G);
+    facePlane(path,250,850,L(10.98),L(11.62),77,hdLogo(600,640),G);
+    // Railings (under separate submission)
+    railing(path,0,FS,L(12.00),L(12.45),-100,G);
+    railing(path,FE,COL0,L(11.90),L(12.45),-150,G);
+
+    // Steel: posts continue up into fascia, truss, back props on R.C. plinths (T.O.S. +11.35)
+    posts.forEach(([a,b])=>prism(path,(a+b)/2-50,(a+b)/2+50,L(11.55),L(15.25)+100,-275,-75,mSteel,steel));
+    truss(path,[FAS0+40,...fasciaJ.slice(0,-1),COL0-60],top,L(15.32),-75,steel);
+    rod(path.at(FAS0+40,-75,L(14.75)),path.at(FAS0+1300,-75,top(FAS0+1300)-90),60,60,mSteel,steel);
+    [COL0+120,COL1-120].forEach(c=>prism(path,c-50,c+50,L(10.40),top(c)-80,-175,-75,mSteel,steel));
+    posts.forEach(([a,b])=>backProp(path,(a+b)/2,L(14.75),1900,L(11.35),steel,ctx));
+    prism(path,posts[0][0],posts[3][1],L(14.55),L(14.75),-2425,-2325,mSteel,steel);
+
+    // Context: R.C. upstand, podium soil, white textured paint, A/C louvres, shopfront, street
+    prism(path,0,COL0,L(9.55),bandTop,-200,0,mCon,ctx);
+    prism(path,0,COL0,L(11.20),L(11.35),-4200,-200,mPodium,ctx,false);
+    prism(path,0,COL0,L(9.40),bandBot,-200,-5,mWhite,ctx);
+    prism(path,0,COL0,L(7.875),L(9.40),-230,-200,mLouvre,ctx);
+    for(let y=L(7.95);y<L(9.35);y+=110)prism(path,0,COL0,y,y+30,-200,-170,mLouvre,ctx,false);
+    prism(path,0,COL0,L(4.90),L(7.875),-560,-540,mGlass,ctx,false);
+    prism(path,0,COL0,L(7.875),L(9.40),-560,-230,mCon,ctx,false);
+    prism(path,COL0,COL1,L(4.90),L(10.34),-225,75,mGreyClad,ctx);
+    prism(path,-0,SE,L(4.75),L(4.90),-600,6000,mGround,ctx,false);
+
+    const fd=path.frame((FS+FE)/2);
+    P.hud='<b>Panel 1 · 東京街 Tonkin Street（Block B 1/F）</b><br>廣告框 6,860 闊 × 3,105 高（+11.55 ~ +14.655）<br>上下兩層共 5 格背光廣告布（上層中格空格）<br>鋁板眉頂 +16.05 → 轉角 +16.55 · 1000 柱至地面';
+    P.views=()=>{
+      const C=path.at((FS+COL1)/2,0,L(12.6)),d=fd.d,n=fd.n,up=new V3(0,1,0);
+      const add=(...a)=>a.reduce((p,[v,k])=>p.addScaledVector(v,k),C.clone());
+      return{
+        iso:[add([n,21000],[d,9000],[up,5500]),C],
+        front:[add([n,25000],[up,600]),C.clone()],
+        back:[add([n,-14000],[d,-6000],[up,6500]),C],
+        sec:[path.at(-6500,-1200,L(13.6)),path.at(FS+1500,-900,L(13.2))],
+        top:[add([up,30000],[n,40]),C]
+      };
+    };
+    P.labels=()=>{
+      const A=(s,off,m)=>path.at(s,off,L(m));
+      return[
+        ['背光透光拉力布廣告（下層 2150 / 2140 × 1400）',A(posts[0][1]+1075,75,12.35)],
+        ['上層中格：AS-02 以 X 標示（空格，待確認）',A(posts[1][1]+1070,75,13.85)],
+        ['AL02 / AL03 鋁框 深灰 NCS S 6000-N',A(posts[2][0]+55,75,12.9)],
+        ['3mm 氟碳鋁板 AP1 啡色 NCS S 2040-Y70R（頂 +16.05）',A(FAS0+650,75,15.6)],
+        ['「Tonkin Commercial Centre」鋁字 + 葉形 Logo（暗藏 LED）',A(7300,77,15.95)],
+        ['轉角 122° Changed Direction · +16.55',A(SB,75,16.55)],
+        ['50×125×2 RHS 鋁格柵 @225（淺啡，另行呈交）',A(FE+900,75,13.6)],
+        ['1000 闊鋁板柱 AP3（至 G/F）',A(COL0+500,75,13.2)],
+        ['「TONKIN HOUSING ESTATE」屋邨鋁字 + 房署標誌',A(2600,77,11.3)],
+        ['下層 3mm 鋁板 AP2 / AP11（底 +10.34，暗藏 LED）',A(FS+3500,75,10.9)],
+        ['450H / 550H 金屬欄杆（另行呈交）',A(1800,-100,12.45)],
+        ['200×100×8 G.M.S. RHS 背撐（另行呈交）',A(posts[1][0],-2325,14.65)],
+        ['30mm 鋁蜂巢檢修板 + 3mm LED 背光開啟板',A(posts[0][1]+1075,-425,12.35)]
+      ];
+    };
+    panels.push(P);
+  })();
+
+  // =====================================================================
+  // PANEL 2 — Lai Chi Kok Road (Block A 1/F) — EL-02 / P-02 / S-04 / AS-04~06
+  // =====================================================================
+  (()=>{
+    const a=14*Math.PI/180,SA=7079,SU=SA+4264,SEND=SU+5975;
+    const p1=[SA*Math.cos(a),SA*Math.sin(a)];
+    const raw=[[0,0],p1,[p1[0]+(SEND-SA),p1[1]],[p1[0]+(SEND-SA)+4200,p1[1]]];
+    const cx=(raw[0][0]+raw[2][0])/2,cz=(raw[0][1]+raw[2][1])/2;
+    const path=Path(raw.map(p=>[p[0]-cx,p[1]-cz]));
+    const G=new THREE.Group(),steel=new THREE.Group(),ctx=new THREE.Group();
+    G.add(steel);G.add(ctx);scene.add(G);
+    const P={code:'P2',path,G,steel,ctx,fabrics:[],adBase:5};
+    const top=s=>L(15.10)-(s-SU)/5975*400;
+    const BAND_END=SU+2250,C1=BAND_END,C2=C1+330,FS=C2,FE=FS+2900,RC=FE;
+    const bandBot=s=>s<SA?L(10.74)-(s/SA)*(L(10.74)-L(10.34)):L(10.34);
+
+    // Frame
+    P.frame={posts:[[FS,FS+105],[FE-105,FE]],rails:[[L(10.58),L(10.685)],[L(12.085),L(12.185)],[L(13.58),L(13.685)]]};
+    buildAdFrame(P);
+    prism(path,FS,FE,L(10.34),L(10.58),-225,75,mBrown,G);           // AP6 / AP11 base
+    // Fascia (5 x 1084 + 555)
+    const fJ=[SU];for(let k=1;k<=5;k++)fJ.push(SU+1084*k);fJ.push(SEND);
+    for(let i=0;i<fJ.length-1;i++)prism(path,fJ[i],fJ[i+1],L(13.685),top,-225,75,mBrown,G);
+    // Left column 75+300 + 1025 deep return (AP19)
+    prism(path,SU,SU+375,L(12.30),L(13.685),-225,75,mBrown,G);
+    prism(path,SU,SU+300,L(12.30),top,-950,-225,mBrown,G);
+    // Columns AP19
+    prism(path,C1,C2,L(10.34),L(13.685),-225,75,mBrown,G);
+    prism(path,RC,SEND,L(10.34),L(13.685),-225,75,mBrown,G);
+    // Lower band
+    const bJ=[0];while(bJ[bJ.length-1]<SA-10){bJ.push(Math.min(SA,bJ[bJ.length-1]+1085));}
+    while(bJ[bJ.length-1]<BAND_END-10){bJ.push(Math.min(BAND_END,bJ[bJ.length-1]+1136));}
+    for(let i=0;i<bJ.length-1;i++)prism(path,bJ[i],bJ[i+1],bandBot,L(12.30),0,75,mBrown,G);
+    prism(path,0,BAND_END,bandBot,s=>bandBot(s)+100,20,75,mBrown,G,false);
+    // 40x100 vertical features in the 1875 open bay (X)
+    // (left open bay – no advertisement per AS-05 / EL-02)
+    // Concealed LED
+    P.leds=[...prism(path,SU+375,SEND,L(13.685)-14,L(13.685),40,72,mLED,G,false),...prism(path,0,BAND_END,s=>bandBot(s)-14,bandBot,45,72,mLED,G,false)];
+    // Lettering & logo
+    facePlane(path,SU+450,SU+1150,L(13.85),L(14.80),77,leafLogo(700,950),G);
+    facePlane(path,SU+1500,SU+5300,L(13.88),L(14.36),77,mallText(3800,480),G);
+    facePlane(path,1500,5800,L(11.15),L(11.75),77,estateText(4300,600),G);
+    facePlane(path,450,1150,L(11.0),L(11.8),77,hdLogo(700,800),G);
+    railing(path,0,BAND_END-50,L(12.30),L(12.75),-120,G);
+
+    // Steel
+    const pc=[SU+150,(C1+C2)/2,FS+52,FE-52,(RC+SEND)/2];
+    pc.forEach(c=>prism(path,c-50,c+50,L(10.40),top(c)-90,-175,-75,mSteel,steel));
+    truss(path,[SU+150,...fJ.slice(1,-1),SEND-60],top,L(13.75),-75,steel);
+    [(C1+C2)/2,FS+52,FE-52,(RC+SEND)/2].forEach(c=>backProp(path,c,L(13.91),1805,L(11.00),steel,ctx));
+
+    // Context
+    prism(path,0,BAND_END,L(9.55),L(12.30),-200,0,mCon,ctx);
+    prism(path,BAND_END,SEND,L(9.55),L(10.34),-425,75,mCon,ctx);
+    prism(path,0,SEND,L(10.85),L(11.00),-4000,-200,mPodium,ctx,false);
+    prism(path,0,SEND,L(9.40),s=>s<BAND_END?bandBot(s):L(10.34),-200,-5,mWhite,ctx);
+    prism(path,0,SEND,L(7.875),L(9.40),-230,-200,mLouvre,ctx);
+    for(let y=L(7.95);y<L(9.35);y+=110)prism(path,0,SEND,y,y+30,-200,-170,mLouvre,ctx,false);
+    prism(path,0,SEND,L(4.90),L(7.875),-560,-540,mGlass,ctx,false);
+    prism(path,0,SEND,L(7.875),L(9.40),-560,-230,mCon,ctx,false);
+    prism(path,0,SEND+4200,L(4.75),L(4.90),-600,6000,mGround,ctx,false);
+    // Footbridge to LCKR-TKS project (dotted on AS-05 – not in contract)
+    prism(path,SEND+150,SEND+4200,L(10.40),L(15.62),-3000,300,mGhost,ctx,false);
+    prism(path,SEND+150,SEND+4200,L(10.25),L(10.40),-3000,300,mGhost,ctx);
+
+    const fd=path.frame((FS+FE)/2);
+    P.hud='<b>Panel 2 · 荔枝角道 Lai Chi Kok Road（Block A 1/F）</b><br>廣告框 2,900 闊 × 3,345 高（+10.34 ~ +13.685）<br>上下兩層各 1 格 2690 闊背光廣告布<br>鋁板眉 5,975 闊，頂 +15.10 斜落 +14.70';
+    P.views=()=>{
+      const C=path.at(SEND*0.55,0,L(12.4)),d=fd.d,n=fd.n,up=new V3(0,1,0);
+      const add=(...a)=>a.reduce((p,[v,k])=>p.addScaledVector(v,k),C.clone());
+      return{
+        iso:[add([n,22000],[d,9000],[up,5500]),C],
+        front:[add([n,27000],[up,600]),C.clone()],
+        back:[add([n,-13000],[d,6000],[up,6500]),path.at(SU+3000,-800,L(12.6))],
+        sec:[path.at(SEND+7000,-1200,L(13.2)),path.at(SU+2500,-900,L(12.6))],
+        top:[add([up,32000],[n,40]),C]
+      };
+    };
+    P.labels=()=>{
+      const A=(s,off,m)=>path.at(s,off,L(m));
+      return[
+        ['背光透光拉力布廣告 2690 × 1400（下層）',A(FS+1450,75,11.3)],
+        ['背光透光拉力布廣告 2690 × 1395（上層）',A(FS+1450,75,12.9)],
+        ['1875 闊空格（X，不設廣告）',A(SU+1300,75,13.0)],
+        ['1025 深回板 AP19（75 + 300）',A(SU+150,-700,13.9)],
+        ['3mm 鋁板眉 AP1 頂 +15.10 → +14.70',A(SU+2700,75,14.75)],
+        ['「Tonkin Commercial Centre」鋁字 + 葉形 Logo',A(SU+1500,77,14.9)],
+        ['330 / 495 闊鋁板柱 AP19',A(RC+250,75,12.4)],
+        ['轉角 166°（Changed Direction）',A(SA,75,12.3)],
+        ['「TONKIN HOUSING ESTATE」屋邨鋁字 + 房署標誌',A(3600,77,11.45)],
+        ['下層 3mm 鋁板 AP1 / AP4（頂 +12.30，ICU 圖）',A(9500,75,11.6)],
+        ['200×100×8 G.M.S. RHS 背撐至 +13.91（另行呈交）',A(FS+52,-2230,13.91)],
+        ['往 LCKR-TKS 行人天橋（虛線，非本合約）',A(SEND+2000,300,14.8)],
+        ['30mm 鋁蜂巢檢修板 + 3mm LED 背光開啟板',A(FS+1450,-425,11.3)]
+      ];
+    };
+    panels.push(P);
+  })();
+
+  // ---------- State ----------
+  let cur=0,activeLabs=[];
+  function applyPanel(){
+    panels.forEach((p,i)=>p.G.visible=i===cur);
+    hud.innerHTML=panels[cur].hud;
+    activeLabs=panels[cur].labels();
+    labsEl.innerHTML=activeLabs.map(()=>'<div class="lab"></div>').join('');
+    [...labsEl.children].forEach((n,i)=>n.textContent=activeLabs[i][0]);
+  }
+  let anim=null;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go=k=>{
+    const [p,t]=panels[cur].views()[k];
+    anim={p0:cam.position.clone(),t0:ctl.target.clone(),p1:p.clone(),t1:t.clone(),s:performance.now()};
+  };
+
+  const tog=(b,on)=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);};
+  const mBtns=[document.getElementById('mP1'),document.getElementById('mP2')];
+  mBtns.forEach((b,i)=>b.onclick=()=>{cur=i;mBtns.forEach((x,j)=>tog(x,j===i));applyPanel();go('iso');});
+
+  const bNight=document.getElementById('bNight');
+  bNight.onclick=()=>{
+    night=!night;tog(bNight,night);setBg();
+    hemi.intensity=night?0.22:0.9;dl1.intensity=night?0.12:0.75;dl2.intensity=night?0.08:0.4;dl3.intensity=night?0.04:0.2;
+    panels.forEach(p=>p.fabrics.forEach(f=>f.material.emissiveIntensity=night?0.95:0));
+    signMats.forEach(m=>m.emissiveIntensity=night?0.9:0);
+    mBacking.emissiveIntensity=night?0.8:0;
+    mLED.color.set(night?0xffd27a:0x6b6455);
+  };
+  const bClad=document.getElementById('bClad');
+  bClad.onclick=()=>{
+    const on=mBrown.opacity===1;
+    cladMats.forEach(m=>{m.opacity=on?0.16:1;m.depthWrite=!on;});
+    tog(bClad,on);
+  };
+  const bFabric=document.getElementById('bFabric');
+  let fabOn=false;
+  bFabric.onclick=()=>{
+    fabOn=!fabOn;tog(bFabric,fabOn);
+    panels.forEach(p=>p.fabrics.forEach(f=>{f.material.opacity=fabOn?0.22:1;f.material.depthWrite=!fabOn;}));
+  };
+  const bSteel=document.getElementById('bSteel');
+  bSteel.onclick=()=>{const on=!panels[0].steel.visible;panels.forEach(p=>p.steel.visible=on);tog(bSteel,on);};
+  const bCtx=document.getElementById('bCtx');
+  bCtx.onclick=()=>{const on=!panels[0].ctx.visible;panels.forEach(p=>p.ctx.visible=on);tog(bCtx,on);};
+  const bLab=document.getElementById('bLab');
+  bLab.onclick=()=>{const off=labsEl.classList.toggle('off');tog(bLab,!off);};
+  ['Iso','Front','Back','Sec','Top'].forEach(k=>document.getElementById('v'+k).onclick=()=>go(k.toLowerCase()));
+
+  applyPanel();
+  const iv=panels[cur].views().iso;
+  cam.position.copy(iv[0]);ctl.target.copy(iv[1]);
+
+  const size=()=>{
+    const w=fig.clientWidth,h=fig.clientHeight;
+    renderer.setSize(w,h,false);
+    cam.aspect=w/h;cam.updateProjectionMatrix();
+  };
+  new ResizeObserver(size).observe(fig);size();
+  new MutationObserver(setBg).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',setBg);
+
+  const tick=now=>{
+    if(anim){
+      let k=Math.min(1,(now-anim.s)/(reduce?1:700));
+      k=k<.5?2*k*k:1-(-2*k+2)**2/2;
+      cam.position.lerpVectors(anim.p0,anim.p1,k);
+      ctl.target.lerpVectors(anim.t0,anim.t1,k);
+      if(k>=1)anim=null;
+    }
+    ctl.update();
+    renderer.render(scene,cam);
+    if(!labsEl.classList.contains('off')){
+      const w=fig.clientWidth,h=fig.clientHeight,nodes=labsEl.children;
+      activeLabs.forEach((l,i)=>{
+        const n=nodes[i];if(!n)return;
+        const p=l[1].clone().project(cam);
+        if(p.z>1||p.x<-1.05||p.x>1.05||p.y<-1.05||p.y>1.05){n.style.display='none';return;}
+        n.style.display='';
+        n.style.transform='translate('+((p.x+1)/2*w+10)+'px,'+((1-p.y)/2*h)+'px) translateY(-50%)';
+      });
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+tryLoad(0);
+}
+</script>
+</body>
+</html>
