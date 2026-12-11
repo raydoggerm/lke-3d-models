@@ -7,8 +7,8 @@
 <style>
 /*
 VOICE: 工場加工圖與地盤夾圖用 shop drawing，冷靜、準確。
-IDEA: LKE2318 西九龍填海區第一號（東）Office Block 2–8/F 花槽邊後加不鏽鋼水槽及沖孔蓋板（2318-VO-x05 / SI-A-136），支援即時對比「方案 B：判頭懸空平底槽（2026-12-02）」與「方案 A：原 SI-A-136 深 U 槽（325×435, 1mm）」，可拿起沖孔蓋板清潔、透視石屎花槽及檢視外牆窗台淨空。
-COLOUR and TYPE: 白紙、深藍墨、石屎灰、拉絲不鏽鋼冷灰、平底槽青灰、791 膠黃、落水清藍；Noto Sans TC。
+IDEA: LKE2318 西九龍填海區第一號（東）Office Block 2–8/F 花槽邊後加不鏽鋼水槽及沖孔蓋板（2318-VO-x05 / SI-A-136），Rev.2 防颱風吹起加強版（30×50×3mm 不等邊角碼、沖孔板長邊下摺 15mm 加勁、每塊 6 粒 M6 防鬆沉頭螺絲配角碼預焊螺母、Ø3mm S.S.316 防墜安全繩），支援即時對比「方案 B：判頭懸空平底槽」與「方案 A：原 SI-A-136 深 U 槽」。
+COLOUR and TYPE: 白紙、深藍墨、石屎灰、拉絲不鏽鋼冷灰、平底槽青灰、791 膠黃、落水清藍、防墜安全繩紅；Noto Sans TC。
 */
 :root{color-scheme:light dark;--bg:light-dark(#f7f8f6,#0f1619);--ink:light-dark(#13242e,#e4ecef);--mute:light-dark(#55656e,#9fb0b8);--line:light-dark(#d6dcdf,#2a383e);--panel:light-dark(#ffffff,#162127);--acc:#d9483b;--warn:#e0a020;--scene:light-dark(#e9eef0,#1a252b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -19,15 +19,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "PingFang TC",
 .back{color:var(--ink);text-decoration:none;font-weight:600;padding:2px 10px;border-radius:99px;border:1px solid var(--line);background:var(--panel);transition:border-color .15s}
 .back:hover{border-color:var(--acc)}
 .badge{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-weight:600;color:var(--ink)}
+.badge.rev{border-color:var(--acc);color:var(--acc)}
 h1{font-size:clamp(22px,3.2vw,34px);line-height:1.15;margin:0 0 6px;font-weight:700;text-wrap:balance}
 .sub{color:var(--mute);margin:0;font-size:14.5px}
 .fig{position:relative;height:min(72vh,660px);min-height:400px;background:var(--scene);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:16px}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.hud{position:absolute;left:12px;top:12px;background:color-mix(in srgb, var(--panel) 92%, transparent);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:13px;line-height:1.45;pointer-events:none;max-width:370px;z-index:2}
+.hud{position:absolute;left:12px;top:12px;background:color-mix(in srgb, var(--panel) 92%, transparent);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:13px;line-height:1.45;pointer-events:none;max-width:390px;z-index:2}
 .hud b{font-weight:700}
 .hud .dim{color:var(--mute);font-size:12px;margin-top:2px}
 .lab{position:absolute;left:0;top:0;pointer-events:none;font-size:12.5px;line-height:1.3;white-space:nowrap;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 7px;box-shadow:0 2px 6px rgba(0,0,0,.08);z-index:1}
 .lab::before{content:"";position:absolute;left:-11px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--warn);border:2px solid var(--panel)}
+.lab.wind::before{background:var(--acc)}
 .labs.off{display:none}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
 .controls{display:flex;flex-direction:column;gap:10px;margin-top:12px}
@@ -37,6 +39,7 @@ button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:
 button:hover{border-color:var(--mute)}
 button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.acc.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .hint{color:var(--mute);font-size:13px;margin:2px 0 0}
 .key{display:flex;flex-wrap:wrap;gap:12px 16px;font-size:13px;color:var(--mute);margin-top:10px}
 .key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}
@@ -49,9 +52,10 @@ th{font-weight:600;color:var(--mute)}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 h2{font-size:18px;margin:26px 0 4px;font-weight:700}
 .callout{margin-top:18px;padding:12px 14px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--warn);background:var(--panel);font-size:14px}
+.callout.wind{border-left-color:var(--acc)}
 .callout ol{margin:6px 0 0;padding-left:20px}
 .note{font-size:13px;color:var(--mute);margin-top:16px}
-@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.fig{height:58vh;min-height:340px}.lab{font-size:11.5px}.hud{max-width:255px;font-size:12px}}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.fig{height:58vh;min-height:340px}.lab{font-size:11.5px}.hud{max-width:260px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -59,11 +63,12 @@ h2{font-size:18px;margin:26px 0 4px;font-weight:700}
   <div class="top-meta">
     <a class="back" href="./index.html">← 3D 夾圖目錄</a>
     <span class="badge">Job No. LKE2318 · 2318-VO-x05</span>
+    <span class="badge rev">Rev. 2 · 防颱風防墜加強版</span>
     <span>西九龍填海區第一號（東）· Office Block 2/F–8/F 外圍花槽邊</span>
-    <span>SFK ITSC 001172 /SI- · SI-A-136（2026-11-16）</span>
+    <span>SFK ITSC 001172 /SI- · SI-A-136</span>
   </div>
   <h1>辦公樓外圍後加不鏽鋼水槽及沖孔蓋板（SI-A-136）3D 夾圖模型</h1>
-  <p class="sub">整合 SFK 工程指示《SI-A-136》、建築原圖《KL82/OFF/A/LO-03/D》（Section C Typical Planter）、《LO-05/E》及 2026-12-02 判頭手繪大樣 · 2m 尾段連去水位，支援切換對比「判頭懸空平底槽」與「原圖 325×435 深 U 槽」、拿起沖孔蓋板及透視石屎結構</p>
+  <p class="sub">整合 SFK《SI-A-136》、建築原圖《KL82/OFF/A/LO-03/D》（Section C）、《LO-05/E》及判頭手繪大樣，並加入<strong>防颱風吹起加強細部</strong>：<code>30×50×3mm</code> 不等邊角碼（避開爆石屎邊）、沖孔板下摺 15mm 加勁、每塊 6 粒 M6 防鬆沉頭螺絲（角碼底預焊螺母）及 Ø3mm S.S.316 防墜安全繩</p>
 
   <div class="fig" id="fig">
     <div class="load" id="load">載入 3D 模型中…</div>
@@ -73,13 +78,14 @@ h2{font-size:18px;margin:26px 0 4px;font-weight:700}
 
   <div class="controls">
     <div class="bar">
-      <span class="bar-label">方案對比：</span>
-      <button id="mPlanB" class="on" aria-pressed="true">方案 B · 判頭懸空平底槽（2026-12-02）</button>
+      <span class="bar-label">水槽方案：</span>
+      <button id="mPlanB" class="on" aria-pressed="true">方案 B · 判頭懸空平底槽（優化防風版）</button>
       <button id="mPlanA" aria-pressed="false">方案 A · 原 SI-A-136 深 U 槽（325×435, 1mm）</button>
     </div>
     <div class="bar">
-      <span class="bar-label">互動操作：</span>
-      <button id="bLift" aria-pressed="false">拿起 A 蓋板（清潔）</button>
+      <span class="bar-label">防風及互動：</span>
+      <button id="bWind" class="acc on" aria-pressed="true">防颱風防墜加強（開）</button>
+      <button id="bLift" aria-pressed="false">拿起 A 蓋板（睇安全繩）</button>
       <button id="bCon" aria-pressed="false">石屎透明</button>
       <button id="bCtx" aria-pressed="false">外牆／窗台參考</button>
       <button id="bWater" class="on" aria-pressed="true">落水示意</button>
@@ -88,85 +94,96 @@ h2{font-size:18px;margin:26px 0 4px;font-weight:700}
     <div class="bar">
       <span class="bar-label">預設視角：</span>
       <button id="vIso">斜看整體</button>
-      <button id="vSec">上游剖面</button>
+      <button id="vSec">上游剖面（睇角碼／錨栓）</button>
+      <button id="vFix">防風鎖固特寫</button>
       <button id="vDrain">去水位特寫</button>
       <button id="vSlope">側看（1:100 坡度）</button>
       <button id="vTop">俯視平面</button>
     </div>
   </div>
-  <p class="hint">操作提示：左鍵／單指拖動旋轉，滾輪／雙指縮放，右鍵／Shift＋拖動／雙指拖動平移。板厚在模型中略為加粗以利檢視。</p>
+  <p class="hint">操作提示：左鍵／單指拖動旋轉，滾輪／雙指縮放，右鍵／Shift＋拖動／雙指拖動平移。點按「拿起 A 蓋板」可檢視防墜安全鋼絲繩隨板展開及 M6 預焊螺母位置；切換「防颱風防墜加強」可對比原 25×25 角碼與改良 30×50×3mm 不等邊角碼。</p>
 
   <div class="key">
-    <span><i style="background:#cfd5d9"></i>A：1.5mm S.S. 沖孔蓋板（Ø15 @50）</span>
-    <span><i style="background:#8fb3ad"></i>B：S.S. 水槽（方案 B 懸空 1.5mm / 方案 A 深 U 槽 1mm）</span>
-    <span><i style="background:#6d7c84"></i>25×25 S.S. 承托角碼</span>
+    <span><i style="background:#cfd5d9"></i>A：1.5mm S.S.316 沖孔蓋板（長邊下摺 15mm 加勁）</span>
+    <span><i style="background:#8fb3ad"></i>B：S.S.316 水槽（方案 B 懸空 1.5mm / 方案 A 深 U 槽 1mm）</span>
+    <span><i style="background:#5c707a"></i>30×50×3mm 不等邊角碼（配底焊 M6 螺母）</span>
+    <span><i style="background:#d9483b"></i>M6 防鬆沉頭螺絲 &amp; Ø3mm 防墜安全繩</span>
     <span><i style="background:#b9b6ae"></i>R.C. 石屎花槽（內闊 325 / 外闊 475）</span>
     <span><i style="background:#c9c1b0"></i>55mm C/S 防水找平層（方案 A）</span>
     <span><i style="background:#e0a020"></i>Dow 791 耐候膠 &amp; EPDM 墊片</span>
-    <span><i style="background:#3a4a52"></i>M8 Hilti 錨栓 / Point Drain / Drain Guard</span>
+    <span><i style="background:#3a4a52"></i>M8 Hilti 錨栓（交錯佈置）/ Point Drain</span>
     <span><i style="background:#4a90c8"></i>雨水流向及落水示意</span>
   </div>
 
-  <div class="callout">
-    <strong>圖紙核對及待判頭／SFK 確認事項（請於正式落廠生產前定案）：</strong>
+  <div class="callout wind">
+    <strong>Rev. 2 防颱風吹起及高空防墜修改要點（針對臨海 2–8/F 負風壓吸力）：</strong>
     <ol>
-      <li><strong>花槽內闊核對（325mm vs 425mm）</strong>：建築原圖 <code>KL82/OFF/A/LO-03/D</code>（Section C Typical Planter）及 <code>SI-A-136</code> 均標明花槽總伸出 <strong>475mm</strong>、外壁厚 <strong>150mm</strong>，故理論內闊為 <strong>325mm</strong>；判頭手繪圖上標示「425」應為 B 槽底至 SFL 高度（425mm）抑或現場實測內闊，須先現場覆尺確認。</li>
-      <li><strong>採用方案確認（深 U 槽 vs 懸空平底槽）</strong>：東莞興和五金現有報價 <code>T2318-QUO-20261130</code>（HK$278,320，284m）係按原 <code>SI-A-136</code> 深 U 槽（展開 1,235mm、1mm 槽 + 1.5mm 蓋板，共 13.66 kg/m）計算；若改用 2026-12-02 判頭懸空平底槽（展開約 375mm），水槽鋼量大幅減半以上，需請廠方按新大樣將 A 板、B 槽及角碼分開重新報價，並先取得總承建商（SFK）／則師同意改動。</li>
-      <li><strong>角碼厚度及防鏽等級</strong>：判頭手繪 25×25 角碼寫 1.5mm 厚，打 M8 錨栓易變形，建議升級至 <strong>3mm 厚</strong>；室外臨海環境建議全部不鏽鋼（A、B、角碼、螺絲錨栓）列明採用 <strong>316 級</strong>。</li>
-      <li><strong>防水收口及去水位大樣</strong>：方案 B 的 B 槽上摺邊 25mm 接近水位，錨栓建議加 <strong>EPDM 防水墊片</strong> 並於<strong>左右兩邊</strong>與石屎壁交界均唧 Dow 791 耐候膠；同時需補畫去水位末端 500mm 滴水收口大樣，並確認 A 沖孔板採用「擱置＋防掉扣」抑或螺絲鎖死（影響日後清潔）。</li>
+      <li><strong>每塊板 6 粒 M6 防鬆沉頭螺絲 ＋ 角碼底預焊螺母（防跌螺母設計）</strong>：1.5mm 沖孔板（325×1200mm，Ø15 @50 開孔率僅 ~7.1%）自重約 4.6 kg，颱風吸力可逾 100 kg；每塊板兩邊各鎖 3 粒 M6 S.S.316 沉頭螺絲（@525mm c/c），角碼底預焊 M6 螺母／壓鉚拉帽，工人單面電批拆洗絕不掉螺母。</li>
+      <li><strong>沖孔板兩長邊向下摺 15mm 加勁摺邊</strong>：形成淺盤剛性截面，防止強負風壓下板面向上鼓起扯裂螺絲孔，同時遮蓋兩側縫隙。</li>
+      <li><strong>承托角碼升級為 <code>30×50×3mm</code> 不等邊 S.S.316 角碼（避開爆石屎邊）</strong>：原 25×25 角碼令 M8 錨栓只離花槽頂 29mm（極易崩邊）；改用 50mm 豎邊向下貼壁後，<strong>M8 錨栓下移至離花槽頂 52mm</strong>（符合 Hilti ≥45–50mm 安全邊距）。方案 B 的平底槽相應由距 A 60mm 微調至 <strong>80mm</strong>（B 底至 SFL 405mm），與 50mm 角碼豎邊完全避讓無碰撞，且兩排 M8 錨栓<strong>水平交錯（@600 錯開 150–300mm）</strong>避免 150mm 花槽壁出現垂直裂縫。</li>
+      <li><strong>每塊板配 Ø3mm S.S.316 防墜安全鋼絲繩（長 ~350mm，配快拆安全扣）</strong>：連接蓋板底耳環與角碼扣環，作第二重高空防墜保險，無論打風或工人探出窗外／吊船清潔失手均不會飛墜落街。</li>
     </ol>
   </div>
 
-  <h2>方案對比一覽：原 SI-A-136 深 U 槽 vs 2026-12-02 判頭懸空平底槽</h2>
+  <div class="callout">
+    <strong>圖紙核對及待判頭／SFK 確認事項（正式落廠前定案）：</strong>
+    <ol>
+      <li><strong>花槽內闊核對（325mm vs 425mm）</strong>：建築原圖 <code>KL82/OFF/A/LO-03/D</code>（Section C）及 <code>SI-A-136</code> 均標明花槽外伸 <strong>475mm</strong>、外壁厚 <strong>150mm</strong>，理論內闊 <strong>325mm</strong>；請現場覆尺核實判頭手繪圖上「425」是否指原高度（現已因避讓 50mm 角碼調為 405mm）。</li>
+      <li><strong>方案及重新報價</strong>：東莞興和現有報價 <code>T2318-QUO-20261130</code>（HK$278,320，284m）係按原 <code>SI-A-136</code> 深 U 槽（展開 1,235mm、1mm 槽 + 1.5mm 蓋板，13.66 kg/m）計；若改用「方案 B ＋ 防風加強版」，請廠方將 <strong>A 沖孔摺邊板、B 平底槽、30×50×3mm 預焊螺母角碼及 Ø3mm 安全繩</strong> 分項重報，並先獲 SFK／則師批核。</li>
+      <li><strong>開孔率檢討（選配）</strong>：如獲則師批准，將 Ø15 孔距由 @50 改為錯排 @35–40mm，開孔率可由 7.1% 升至約 15–18%，可進一步降低風吸壓差及樹葉阻塞風險。</li>
+    </ol>
+  </div>
+
+  <h2>方案對比一覽（含 Rev. 2 防風加強細部）</h2>
   <div class="table-wrap">
     <table>
       <thead>
         <tr>
           <th>比較項目</th>
-          <th>方案 B · 判頭懸空平底槽（2026-12-02）</th>
-          <th>方案 A · 原 SI-A-136 深 U 槽（興和報價版）</th>
+          <th>方案 B · 判頭懸空平底槽（Rev. 2 防風加強）</th>
+          <th>方案 A · 原 SI-A-136 深 U 槽（興和報價版＋防風）</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td>依據文件</td><td>2026-12-02 判頭手繪大樣 + 3D 示意圖</td><td>SFK ITSC 001172 /SI-（SI-A-136）+ 興和報價 T2318-QUO-20261130</td></tr>
-        <tr><td>A：沖孔蓋板</td><td>1.5mm S.S.（建議 316），Ø15 孔 @50，闊約 325，每件 1200L，面低於槽頂 15</td><td>1.5mm S.S.（拉絲），Ø15 孔 @50、邊距 35，闊 325，每件 1200L（3.87 kg/m）</td></tr>
-        <tr><td>蓋板承托</td><td>兩邊 25×25 S.S. 角碼通長（建議改 3mm），M8 Hilti 膠管螺絲 @600</td><td>兩邊 S.S. 角碼固定（角碼詳情原圖未細化，興和報價未單列角碼）</td></tr>
-        <tr><td>B：水槽截面及厚度</td><td><strong>1.5mm</strong> S.S. 平底槽，兩邊上摺 25mm；展開約 <strong>375mm</strong>（單重約 4.5 kg/m）</td><td>原印 1.5mm 手改 <strong>1.0mm</strong> S.S. 深 U 槽（325×435mm）；展開 <strong>1,235mm</strong>（單重 9.79 kg/m）</td></tr>
-        <tr><td>安裝高度及坡度</td><td>上游 B 底距 A 約 60mm（距 SFL 425mm），靠 M8 錨栓高度遞減做 1:100 坡度；A 及角碼水平</td><td>坐於 55mm C/S 防水找平層上（A 頂至槽底約 435mm），連水槽通長做 1:100 坡度</td></tr>
-        <tr><td>去水位處理</td><td>B 於 drain guard 前 500mm 完結開口，底板向下摺 15mm 滴水邊；雨水落石屎槽經 drain guard 排入 point drain</td><td>深 U 槽伸延至去水位開孔接 point drain，S.S. drain guard 置於槽底過濾</td></tr>
-        <tr><td>封口與防水</td><td>B 上摺邊 M8 錨栓加 EPDM 墊片 @600，左右兩邊與石屎壁唧 Dow 791 耐候膠</td><td>依賴底層 55mm C/S screed w/ cementitious waterproofing 及不鏽鋼槽身接縫滿焊／打膠</td></tr>
-        <tr><td>總量／參考成本</td><td>淨長估算約 253m：B 槽約 1.1 噸 + 角碼約 506m（3mm 約 570kg）+ M8 錨栓約 1,740 粒 + 791 膠約 70–124 支；<strong>待廠方重報</strong></td><td>興和報價按 284m × HK$980/m = <strong>HK$278,320</strong>（淨料，總重 3,879.28 kg，含運費）；清哥報連唧膠人工 <strong>250 工</strong></td></tr>
+        <tr><td>依據文件</td><td>2026-12-02 判頭大樣 ＋ Rev. 2 防颱風抗拔加強細部</td><td>SFK ITSC 001172 /SI-（SI-A-136）＋ 興和報價 T2318-QUO-20261130</td></tr>
+        <tr><td>A：沖孔蓋板</td><td>1.5mm S.S. 316，Ø15 @50，闊 325×1200L，<strong>兩長邊下摺 15mm 加勁</strong></td><td>1.5mm S.S. 316（拉絲），Ø15 @50 邊距 35，闊 325×1200L（建議同加 15mm 摺邊）</td></tr>
+        <tr><td>蓋板防風鎖固</td><td>每塊 <strong>6 粒 M6 S.S.316 沉頭防鬆螺絲</strong>（@525）鎖入角碼底預焊螺母 ＋ <strong>Ø3mm 安全繩</strong></td><td>同左：6 粒 M6 防鬆沉頭螺絲鎖角碼預焊螺母 ＋ Ø3mm 安全繩</td></tr>
+        <tr><td>承托角碼</td><td><strong>30×50×3mm</strong> S.S.316 不等邊角碼，M8 Hilti @600 <strong>距花槽頂 52mm</strong>（避開爆邊）</td><td>30×50×3mm S.S.316 不等邊角碼壓緊深 U 槽上口，M8 Hilti @600 距頂 52mm</td></tr>
+        <tr><td>B：水槽截面及厚度</td><td><strong>1.5mm</strong> S.S.316 平底槽，兩邊上摺 25mm；展開約 <strong>375mm</strong>（~4.5 kg/m）</td><td>原印 1.5mm 手改 <strong>1.0mm</strong> S.S. 深 U 槽（325×435mm）；展開 <strong>1,235mm</strong>（9.79 kg/m）</td></tr>
+        <tr><td>安裝高度及錨栓</td><td>上游 B 底距 A <strong>80mm</strong>（距 SFL 405mm），上摺邊止於 -70mm 避開角碼；M8 @600 <strong>交錯佈置</strong>＋EPDM 墊片＋兩邊 791 膠</td><td>坐於 55mm C/S 防水找平層上（槽深 ~435mm），連槽底 1:100 坡度直通去水口</td></tr>
+        <tr><td>去水位處理</td><td>B 於 drain guard 前 500mm 完結開口＋下摺 15mm 滴水邊；雨水落石屎槽經 drain guard 排入 point drain</td><td>深 U 槽伸延至去水位開孔接 point drain，S.S. drain guard 置於深槽底過濾</td></tr>
+        <tr><td>總量／參考成本</td><td>淨長約 253m：B 槽 ~1.1 噸 ＋ 30×50×3 角碼 ~506m（~950 kg）＋ M8 約 1,740 粒 ＋ M6 約 1,300 粒 ＋ 安全繩 ~220 條；<strong>待廠方重報</strong></td><td>原興和報價 284m × HK$980/m = <strong>HK$278,320</strong>（淨料 3.88 噸，未計加強角碼與安全繩）；清哥人工估算 <strong>250 工</strong></td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="grid">
     <div>
-      <h2>A：1.5mm 沖孔蓋板與承托角碼</h2>
+      <h2>A：沖孔蓋板、防風鎖固與不等邊角碼</h2>
       <table class="spec">
-        <tr><th>蓋板規格</th><td>1.5mm 厚不鏽鋼沖孔板（拉絲飾面，建議 316 級）；Ø15mm 圓孔 @50mm 中心距、邊距 35mm</td></tr>
-        <tr><th>分件長度</th><td>標準件 1,200mm 長；尾段模型按 1,200 + 800 = 2,000mm 示意</td></tr>
-        <tr><th>標高位置</th><td>A 頂面低於花槽頂 15mm（A 面至花槽內底 485mm；花槽總高 500mm）</td></tr>
-        <tr><th>承托角碼</th><td>兩邊 25×25 S.S. 角碼通長（判頭寫 1.5mm，建議 3mm），M8 Hilti 膠管螺絲 @600 鎖牆及花槽壁</td></tr>
-        <tr><th>清潔與固定</th><td>待確認 A 採「螺絲鎖角碼」抑或「擱置＋防掉扣」，以便定期提起清理泥沙落葉</td></tr>
+        <tr><th>蓋板規格</th><td>1.5mm S.S. 316（拉絲），Ø15 孔 @50、邊距 35；標準 1,200L（尾段 1,200 + 800）；<strong>兩長邊向下摺 15mm 加勁</strong>（內縮避讓 30mm 角碼邊）</td></tr>
+        <tr><th>鎖固螺絲</th><td>每塊 1,200mm 板鎖 <strong>6 粒 M6 S.S.316 沉頭防鬆螺絲</strong>（每邊 3 粒：離端 75mm、中位 600mm），角碼底預焊 M6 螺母／拉帽，單面電批拆裝不掉件</td></tr>
+        <tr><th>防墜安全繩</th><td>每塊板 1 條 <strong>Ø3mm S.S.316 鋼絲繩</strong>（長約 350mm，兩端壓套＋快拆安全扣），連接蓋板底吊耳與內側角碼耳環</td></tr>
+        <tr><th>不等邊角碼</th><td><strong>30×50×3mm</strong> S.S.316（30mm 水平托板、50mm 豎邊貼壁）；M8 Hilti 錨栓 @600 設於<strong>花槽頂下 52mm</strong>，確保 ≥50mm 安全邊距不爆石屎邊</td></tr>
+        <tr><th>減半螺絲選配</th><td>如靠窗牆側手位偏窄，內側可改為「倒 U 插槽壓邊」免擰螺絲，只鎖外側 3 粒 M6 沉頭螺絲（清潔更快捷）</td></tr>
       </table>
 
       <h2>石屎花槽與建築介面（LO-03/D Section C）</h2>
       <table class="spec">
-        <tr><th>花槽寬度</th><td>總外伸 475mm = 內淨闊 <strong>325mm</strong> + 外側 R.C. 壁厚 150mm</td></tr>
-        <tr><th>花槽高度</th><td>花槽結構底板頂至花槽頂 <strong>500mm</strong>（花槽頂高於室內 SFL 1,200mm；窗台高於花槽頂 100mm）</td></tr>
-        <tr><th>防水找平層</th><td>原有 55mm C/S screed w/ cementitious waterproofing，扣減後淨高約 445mm（與 SI-A-136 紅字 435mm 脗合）</td></tr>
+        <tr><th>花槽寬度</th><td>總外伸 475mm ＝ 內淨闊 <strong>325mm</strong> ＋ 外側 R.C. 壁厚 150mm</td></tr>
+        <tr><th>花槽高度</th><td>結構底板頂至花槽頂 <strong>500mm</strong>（花槽頂高於室內 SFL 1,200mm；窗台高於花槽頂 100mm）</td></tr>
+        <tr><th>防水找平層</th><td>原有 55mm C/S screed w/ cementitious waterproofing，扣減後淨高約 445mm（脗合 SI-A-136 紅字 435mm）</td></tr>
         <tr><th>外牆淨空</th><td>SI-A-136 標示窗邊操作淨空 420 / 600 CLEAR；外牆飾面為米白色瓷磚（Off-white ceramic wall tiles）</td></tr>
       </table>
     </div>
     <div>
       <h2>B：不鏽鋼水槽規格詳情</h2>
       <table class="spec">
-        <tr><th>方案 B（判頭）</th><td>1.5mm S.S.（建議 316）平底槽，兩邊上摺 25mm，展開約 375mm；上游距 A 約 60mm（距槽底 425mm）</td></tr>
-        <tr><th>方案 B 固定</th><td>上摺邊以 M8 Hilti 膠管螺絲 @600 鎖入左右牆壁，建議加 EPDM 防水墊片及左右兩邊唧 Dow 791</td></tr>
+        <tr><th>方案 B（防風版）</th><td>1.5mm S.S.316 平底槽，兩邊上摺 25mm，展開約 375mm；上游底面距 A <strong>80mm</strong>（距槽底 405mm），上摺頂停於 -70mm，與 50mm 角碼（-66.5mm）保留 3.5mm 淨隙</td></tr>
+        <tr><th>方案 B 固定</th><td>上摺邊以 M8 Hilti 膠管螺絲 @600（與角碼錨栓<strong>水平交錯 150–300mm</strong>）鎖壁，配 EPDM 防水墊片及左右兩邊唧 Dow 791</td></tr>
         <tr><th>方案 B 末端</th><td>於 drain guard 前 500mm 完結開口，底板向下摺 15mm 作滴水邊，與槽底 drain guard 互不連接</td></tr>
-        <tr><th>方案 A（SI-A-136）</th><td>原圖 1.5mm 手改 <strong>1.0mm</strong> S.S. 深 U 槽（325×435mm，兩邊頂摺 20mm，展開 1,235mm），1:100 坡度直通去水口</td></tr>
-        <tr><th>去水配件</th><td>不鏽鋼圓拱濾水罩（S.S. Drain Guard）覆蓋 Point Drain，經隔氣／去水管接駁至 P.D.（Pipe Duct）</td></tr>
+        <tr><th>方案 A（SI-A-136）</th><td>原圖 1.5mm 手改 <strong>1.0mm</strong> S.S. 深 U 槽（325×435mm，展開 1,235mm），1:100 坡度直通去水口</td></tr>
+        <tr><th>去水配件</th><td>不鏽鋼圓拱濾水罩（S.S. Drain Guard）覆蓋 Point Drain，經去水管接駁至 P.D.（Pipe Duct）</td></tr>
       </table>
 
       <h2>涵蓋樓層與參考圖紙清單</h2>
@@ -179,7 +196,7 @@ h2{font-size:18px;margin:26px 0 4px;font-weight:700}
     </div>
   </div>
 
-  <p class="note">本 3D 模型供立基恒利工程、總承建商（新福港 SFK）、安裝判頭及五金加工廠夾圖對比方案之用，並非正式施工圖。所有最終尺寸、不鏽鋼厚度／等級及去水收口，須以建築師批核、現場覆尺及確認後之 shop drawing 為準。</p>
+  <p class="note">本 3D 模型（Rev. 2 防颱風加強版）供立基恒利工程、總承建商（新福港 SFK）、安裝判頭及五金加工廠夾圖對比與重新報價之用，並非正式施工圖。所有最終尺寸、不鏽鋼厚度／等級、錨栓邊距及結構計算，須以建築師／結構工程師批核及現場覆尺為準。</p>
 </div>
 
 <script>
@@ -213,7 +230,7 @@ function Orbit(cam,el){
   };
   const zoom=f=>{
     const off=cam.position.clone().sub(o.target);
-    const r=Math.min(11000,Math.max(220,off.length()*f));
+    const r=Math.min(11000,Math.max(200,off.length()*f));
     off.setLength(r);
     cam.position.copy(o.target).add(off);
   };
@@ -252,7 +269,9 @@ function main(){
 
   // Dimensions in mm; Y=0 at top of R.C. planter curb wall
   const L=2000,W=325,DEP=500,OUT_W=150,IN_W=150,SLAB=150,DX=1750;
-  const FALL=Math.atan(0.01),UP=25,TB=2.5,TA=2,AT=3.5,AA=25,AY=-15,BY=-75,NB=500,BE=L-NB,SCREED=55;
+  const FALL=Math.atan(0.01),UP=25,TB=2.5,TA=2,AT=3.5,AY=-15,NB=500,BE=L-NB,SCREED=55;
+  // Angle cleat geometries: Old (25x25) vs Wind-Upgraded (30x50x3mm unequal angle, M8 @ -52mm)
+  const BY_WIND=-95, BY_OLD=-75;
 
   const renderer=new THREE.WebGLRenderer({antialias:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -277,8 +296,12 @@ function main(){
   const mScreed=new THREE.MeshStandardMaterial({color:0xc9c1b0,roughness:0.92,transparent:true,opacity:1});
   const mB=new THREE.MeshStandardMaterial({color:0x8fb3ad,metalness:0.38,roughness:0.32,side:THREE.DoubleSide});
   const mDeep=new THREE.MeshStandardMaterial({color:0x7ea6a0,metalness:0.42,roughness:0.30,side:THREE.DoubleSide});
-  const mAng=new THREE.MeshStandardMaterial({color:0x6d7c84,metalness:0.45,roughness:0.38});
+  const mAngOld=new THREE.MeshStandardMaterial({color:0x76858d,metalness:0.45,roughness:0.4});
+  const mAngWind=new THREE.MeshStandardMaterial({color:0x5c707a,metalness:0.5,roughness:0.35});
+  const mLip=new THREE.MeshStandardMaterial({color:0xbac3c8,metalness:0.48,roughness:0.3,side:THREE.DoubleSide});
   const mDark=new THREE.MeshStandardMaterial({color:0x3a4a52,metalness:0.4,roughness:0.5});
+  const mBoltRed=new THREE.MeshStandardMaterial({color:0xd9483b,metalness:0.35,roughness:0.35});
+  const mNut=new THREE.MeshStandardMaterial({color:0xc43c30,metalness:0.45,roughness:0.38});
   const mSeal=new THREE.MeshStandardMaterial({color:0xe0a020,roughness:0.55});
   const mPD=new THREE.MeshStandardMaterial({color:0x22303a,roughness:0.8,side:THREE.DoubleSide});
   const mWater=new THREE.MeshStandardMaterial({color:0x4a90c8,transparent:true,opacity:0.38,side:THREE.DoubleSide,depthWrite:false});
@@ -306,7 +329,7 @@ function main(){
   conMeshes.push(wIn,wOut);
 
   const slabShape=new THREE.Shape();
-  slabShape.moveTo(0,-W/2);slabShape.lineTo(L,-W/2);slabShape.lineTo(L,W/2);slabShape.lineTo(0,W/2);slabShape.lineTo(0,-W/2);
+  slabShape.moveTo(0,-W/2);slabShape.lineTo(L,-W/2);slabShape.lineTo(L,W/2);slabShape.lineTo(0,W/2);slabShape.closePath();
   const hole=new THREE.Path();hole.absarc(DX,0,50,0,Math.PI*2,true);
   slabShape.holes.push(hole);
   const slab=new THREE.Mesh(new THREE.ExtrudeGeometry(slabShape,{depth:SLAB,bevelEnabled:false}),mCon);
@@ -321,37 +344,64 @@ function main(){
 
   // --- Optional Building Facade / Window Reference (LO-03/D Section C: sill +100 above planter top) ---
   const ctxG=new THREE.Group();ctxG.visible=false;scene.add(ctxG);
-  // Tiled wall up to window sill (+100) and side wall pillars
   const sillWall=box(L,100,IN_W,mTile,L/2,50,-(W/2+IN_W/2),ctxG);edge(sillWall,0x8d887c);
-  // Window sill coping + aluminum frame (clipped at Y=+950)
   const sillFrame=box(L,45,90,mAlu,L/2,122,-(W/2+55),ctxG);edge(sillFrame,0x343c42);
-  [20,990,1980].forEach(x=>{
-    const mul=box(40,800,70,mAlu,x,545,-(W/2+55),ctxG);edge(mul,0x343c42);
-  });
+  [20,990,1980].forEach(x=>{const mul=box(40,800,70,mAlu,x,545,-(W/2+55),ctxG);edge(mul,0x343c42);});
   const topBar=box(L,45,70,mAlu,L/2,945,-(W/2+55),ctxG);edge(topBar,0x343c42);
-  const glass=box(L-80,780,10,mGlass,L/2,545,-(W/2+55),ctxG);
-  // Dashed swing arc hint for outward-opening top-hung window (420/600 CLEAR)
+  box(L-80,780,10,mGlass,L/2,545,-(W/2+55),ctxG);
   const swingPts=[];
   for(let k=0;k<=16;k++){
     const a=k/16*0.42;
     swingPts.push(new THREE.Vector3(600,945-Math.cos(a)*780,-(W/2+55)+Math.sin(a)*780));
   }
-  const swingLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints(swingPts),new THREE.LineBasicMaterial({color:0xd9483b,transparent:true,opacity:0.7}));
-  ctxG.add(swingLine);
+  ctxG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(swingPts),new THREE.LineBasicMaterial({color:0xd9483b,transparent:true,opacity:0.7})));
 
-  // --- Shared Perforated Panel A (1.5mm S.S., 1200 + 800, Ø15 @50mm) & 25x25 Support Angles ---
-  const angG=new THREE.Group();scene.add(angG);
+  // =========================================================================
+  // SUPPORT ANGLES: Old 25x25 vs Rev.2 Wind-Upgraded 30x50x3mm (with welded M6 nuts)
+  // =========================================================================
+  const angOldG=new THREE.Group();angOldG.visible=false;scene.add(angOldG);
   [-1,1].forEach(s=>{
-    const ah=box(L,AT,AA,mAng,L/2,AY-TA-AT/2,s*(W/2-AA/2),angG);edge(ah);
-    const av=box(L,AA,AT,mAng,L/2,AY-TA-AA/2,s*(W/2-AT/2),angG);edge(av);
+    const ah=box(L,AT,25,mAngOld,L/2,AY-TA-AT/2,s*(W/2-12.5-0.5),angOldG);edge(ah);
+    const av=box(L,25,AT,mAngOld,L/2,AY-TA-12.5,s*(W/2-AT/2-0.5),angOldG);edge(av);
     for(const x of [300,900,1500,1900]){
       const ab=new THREE.Mesh(new THREE.CylinderGeometry(4,4,70,12),mDark);
-      ab.rotation.x=Math.PI/2;
-      ab.position.set(x,AY-TA-AA/2,s*(W/2+25));
-      angG.add(ab);
+      ab.rotation.x=Math.PI/2;ab.position.set(x,AY-TA-12.5,s*(W/2+25));angOldG.add(ab);
     }
   });
 
+  // Rev.2 30x50x3mm Unequal S.S.316 Angle: 30mm horizontal leg, 50mm vertical leg down wall (-17 to -67)
+  // M8 Hilti anchors at Y = -52 (safe 52mm concrete edge distance from curb top!)
+  // Pre-welded M6 S.S.316 hex nuts underneath the 30mm horizontal flange at screw positions
+  const screwXs=[75,600,1125,1275,1600,1925];
+  const angWindG=new THREE.Group();scene.add(angWindG);
+  [-1,1].forEach(s=>{
+    const ah=box(L,AT,30,mAngWind,L/2,AY-TA-AT/2,s*(W/2-15-0.5),angWindG);edge(ah);
+    const av=box(L,50,AT,mAngWind,L/2,AY-TA-25,s*(W/2-AT/2-0.5),angWindG);edge(av);
+    // M8 anchors @600 at Y=-52
+    for(const x of [300,900,1500,1900]){
+      const ab=new THREE.Mesh(new THREE.CylinderGeometry(4.2,4.2,76,12),mDark);
+      ab.rotation.x=Math.PI/2;ab.position.set(x,-52,s*(W/2+26));angWindG.add(ab);
+      const head=new THREE.Mesh(new THREE.CylinderGeometry(7.5,7.5,5,6),mDark);
+      head.rotation.x=Math.PI/2;head.position.set(x,-52,s*(W/2-AT-3));angWindG.add(head);
+    }
+    // Pre-welded M6 hex nuts under the 30mm horizontal leg (no loose nuts dropped during cleaning!)
+    for(const x of screwXs){
+      const nut=new THREE.Mesh(new THREE.CylinderGeometry(6.5,6.5,6,6),mNut);
+      nut.position.set(x,AY-TA-AT-3,s*(W/2-16));angWindG.add(nut);
+    }
+  });
+  // Safety lanyard anchor lugs on inner wall angle (-Z side) at x=500 and x=1500
+  const lanyardXs=[500,1500];
+  lanyardXs.forEach(x=>{
+    const lug=new THREE.Mesh(new THREE.TorusGeometry(8,2.2,8,20),mBoltRed);
+    lug.position.set(x,-46,-(W/2-AT-10));
+    angWindG.add(lug);
+  });
+
+  // =========================================================================
+  // PERFORATED COVER PANEL A (1.5mm S.S.316, 1200 + 800, Ø15 @50)
+  // + Rev.2 Wind-Upgraded 15mm Downturned Stiffener Lips & 6x M6 Locking Screws
+  // =========================================================================
   const cv=document.createElement('canvas');cv.width=cv.height=128;
   const cx=cv.getContext('2d');
   cx.fillStyle='#fff';cx.fillRect(0,0,128,128);
@@ -360,6 +410,8 @@ function main(){
   const baseTex=new THREE.CanvasTexture(cv);baseTex.wrapS=baseTex.wrapT=THREE.RepeatWrapping;
 
   const aG=new THREE.Group();aG.position.y=AY;scene.add(aG);
+  const aWindG=new THREE.Group();aG.add(aWindG);
+
   [[0,1200],[1200,800]].forEach(([x0,len])=>{
     const t=baseTex.clone();t.needsUpdate=true;t.repeat.set(len/50,W/50);
     const m=new THREE.MeshStandardMaterial({color:0xcfd5d9,metalness:0.45,roughness:0.28,alphaMap:t,alphaTest:0.5,side:THREE.DoubleSide});
@@ -367,27 +419,94 @@ function main(){
     p.rotation.x=-Math.PI/2;p.position.set(x0+len/2,0,0);aG.add(p);
     const fr=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(len-4,3,W-8)),new THREE.LineBasicMaterial({color:0x52626a}));
     fr.position.set(x0+len/2,-1.5,0);aG.add(fr);
+
+    // Rev.2 15mm downturned longitudinal stiffener lips tucked inside 30mm angle flange (z = +/-(W/2 - 33))
+    [-1,1].forEach(s=>{
+      const lip=box(len-8,15,2.5,mLip,x0+len/2,-8.5,s*(W/2-33),aWindG);
+      edge(lip,0x52626a);
+    });
+    // Transverse center stiffener rib under 1200mm panel for wind uplift rigidity
+    if(len>=1000){
+      const rib=box(3,12,W-70,mLip,x0+len/2,-7,0,aWindG);
+      edge(rib,0x52626a);
+    }
   });
 
+  // 6x M6 S.S.316 countersunk locking screws per panel (shown on cover A in Rev.2 mode)
+  screwXs.forEach(x=>{
+    [-1,1].forEach(s=>{
+      const cap=new THREE.Mesh(new THREE.CylinderGeometry(7,4.2,2.5,16),mBoltRed);
+      cap.position.set(x,0.6,s*(W/2-16));aWindG.add(cap);
+      const shank=new THREE.Mesh(new THREE.CylinderGeometry(3,3,16,12),mDark);
+      shank.position.set(x,-8,s*(W/2-16));aWindG.add(shank);
+    });
+  });
+
+  // Panel underside safety lanyard eye-lugs
+  lanyardXs.forEach(x=>{
+    const pLug=new THREE.Mesh(new THREE.TorusGeometry(7,2,8,18),mBoltRed);
+    pLug.position.set(x,-8,-(W/2-52));
+    aWindG.add(pLug);
+  });
+
+  // Dynamic Ø3mm S.S.316 Safety Lanyards (update smoothly as Cover A is lifted!)
+  const lanyardGroup=new THREE.Group();scene.add(lanyardGroup);
+  const SEGS=20;
+  const lanyards=lanyardXs.map(x=>{
+    const pos=new Float32Array((SEGS+1)*3);
+    const geom=new THREE.BufferGeometry();
+    geom.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    const line=new THREE.Line(geom,new THREE.LineBasicMaterial({color:0xd9483b}));
+    lanyardGroup.add(line);
+    // Second slightly offset strand for better visual thickness in WebGL
+    const pos2=new Float32Array((SEGS+1)*3);
+    const geom2=new THREE.BufferGeometry();
+    geom2.setAttribute('position',new THREE.BufferAttribute(pos2,3));
+    const line2=new THREE.Line(geom2,new THREE.LineBasicMaterial({color:0xa82e24}));
+    lanyardGroup.add(line2);
+    return {x,pos,geom,pos2,geom2};
+  });
+
+  const updateLanyards=liftY=>{
+    lanyards.forEach(ly=>{
+      const p0x=ly.x, p0y=-46, p0z=-(W/2-AT-10);
+      const p2x=ly.x, p2y=AY+liftY-8, p2z=-(W/2-52);
+      // Slack loop sags cleanly above B gutter when closed, pulls tauter when lifted
+      const sag=Math.max(8, 36 - liftY*0.11);
+      const bulgeZ=Math.max(12, 48 - liftY*0.13);
+      const cpx=ly.x, cpy=Math.min(p0y,p2y)-sag, cpz=(p0z+p2z)/2+bulgeZ;
+      for(let i=0;i<=SEGS;i++){
+        const t=i/SEGS, u=1-t;
+        const vx=u*u*p0x+2*u*t*cpx+t*t*p2x;
+        const vy=u*u*p0y+2*u*t*cpy+t*t*p2y;
+        const vz=u*u*p0z+2*u*t*cpz+t*t*p2z;
+        ly.pos[i*3]=vx; ly.pos[i*3+1]=vy; ly.pos[i*3+2]=vz;
+        ly.pos2[i*3]=vx+1.8; ly.pos2[i*3+1]=vy; ly.pos2[i*3+2]=vz+1.2;
+      }
+      ly.geom.attributes.position.needsUpdate=true;
+      ly.geom2.attributes.position.needsUpdate=true;
+    });
+  };
+
   // =========================================================================
-  // SCHEME B: 2026-12-02 判頭手繪大樣 (Suspended Flat Gutter B, 1.5mm, +25 upstand)
+  // SCHEME B: 判頭懸空平底槽 (1.5mm S.S.316, +25 upstand, 1:100 fall, staggered M8)
   // =========================================================================
   const planBG=new THREE.Group();scene.add(planBG);
-  const gB=new THREE.Group();gB.position.y=BY;gB.rotation.z=-FALL;planBG.add(gB);
+  const gB=new THREE.Group();gB.position.y=BY_WIND;gB.rotation.z=-FALL;planBG.add(gB);
   const bBot=box(BE,TB,W-2*TB,mB,BE/2,TB/2,0,gB);edge(bBot);
   const drip=box(TB,15,W-2*TB,mB,BE-TB/2,-7,0,gB);edge(drip);
   [-1,1].forEach(s=>{
     const side=box(BE,UP,TB,mB,BE/2,UP/2,s*(W/2-TB/2),gB);edge(side);
     const seal=new THREE.Mesh(new THREE.CylinderGeometry(4,4,BE,8),mSeal);
     seal.rotation.z=Math.PI/2;seal.position.set(BE/2,UP,s*(W/2+1));gB.add(seal);
-    for(const x of [300,900,1400]){
+    // Staggered M8 anchors @600 (x = 150, 750, 1350) offset from angle anchors (300, 900, 1500)!
+    for(const x of [150,750,1350]){
       const bolt=new THREE.Mesh(new THREE.CylinderGeometry(4,4,70,12),mDark);
       bolt.rotation.x=Math.PI/2;bolt.position.set(x,UP/2,s*(W/2+25));gB.add(bolt);
       const wash=new THREE.Mesh(new THREE.CylinderGeometry(11,11,3,20),mSeal);
       wash.rotation.x=Math.PI/2;wash.position.set(x,UP/2,s*(W/2-TB-2));gB.add(wash);
     }
   });
-  // Drain guard sitting on concrete trough bottom (-DEP)
   const guardB=new THREE.Mesh(new THREE.SphereGeometry(65,24,12,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0x7d8b92,metalness:0.45,roughness:0.35,wireframe:true}));
   guardB.scale.y=70/65;guardB.position.set(DX,-DEP,0);planBG.add(guardB);
   const ringB=new THREE.Mesh(new THREE.TorusGeometry(65,4,8,32),mDark);
@@ -396,17 +515,22 @@ function main(){
   // Water flow visual for Scheme B
   const waterBG=new THREE.Group();planBG.add(waterBG);
   const bStream=box(BE-30,4,W-60,mWater,BE/2,5,0,gB);
-  const wTop=BY-BE/100-12,wBot=-DEP+70;
-  const fallW=new THREE.Mesh(new THREE.BoxGeometry(10,wTop-wBot,W-80),mWater);
-  fallW.position.set(BE+20,(wTop+wBot)/2,0);waterBG.add(fallW);
-  const floorStream=box(DX-BE+40,5,W-90,mWater,(BE+DX)/2,-DEP+3,0,waterBG);
+  const fallW=new THREE.Mesh(new THREE.BoxGeometry(10,1,W-80),mWater);
+  waterBG.add(fallW);
+  const updateFallW=()=>{
+    const by=gB.position.y;
+    const wTop=by-BE/100-12, wBot=-DEP+70;
+    fallW.scale.y=Math.max(10,wTop-wBot);
+    fallW.position.set(BE+20,(wTop+wBot)/2,0);
+  };
+  updateFallW();
+  box(DX-BE+40,5,W-90,mWater,(BE+DX)/2,-DEP+3,0,waterBG);
 
   // =========================================================================
   // SCHEME A: 原 SI-A-136 深 U 槽 + 興和報價版 (325 x 435mm, 1mm S.S., girth 1235mm)
   // =========================================================================
   const planAG=new THREE.Group();planAG.visible=false;scene.add(planAG);
 
-  // 55mm C/S screed w/ cementitious waterproofing at trough bottom (-500 to -445)
   const screedShape=new THREE.Shape();
   screedShape.moveTo(0,-(W/2-0.5));screedShape.lineTo(L,-(W/2-0.5));screedShape.lineTo(L,W/2-0.5);screedShape.lineTo(0,W/2-0.5);screedShape.closePath();
   const sHole=new THREE.Path();sHole.absarc(DX,0,50,0,Math.PI*2,true);
@@ -416,12 +540,10 @@ function main(){
   edge(screedMesh,0x857f73);
   planAG.add(screedMesh);
 
-  // Deep U-gutter: top sits under support angles (-20.5), bottom slopes 1:100 to -445 at x=L (-442.5 at DX)
   const gTopY=AY-TA-AT;
-  const gBotY0=-DEP+SCREED+L*0.01; // -425.0 at x=0
-  const gBotYDrain=gBotY0-DX*0.01; // -442.5 at x=DX
+  const gBotY0=-DEP+SCREED+L*0.01;
+  const gBotYDrain=gBotY0-DX*0.01;
 
-  // Sloped gutter bottom plate with circular cutout at DX
   const uBotShape=new THREE.Shape();
   uBotShape.moveTo(0,-(W/2-TB-0.5));uBotShape.lineTo(L,-(W/2-TB-0.5));uBotShape.lineTo(L,W/2-TB-0.5);uBotShape.lineTo(0,W/2-TB-0.5);uBotShape.closePath();
   const uHole=new THREE.Path();uHole.absarc(DX,0,48,0,Math.PI*2,true);
@@ -435,39 +557,28 @@ function main(){
   edge(uBot);
   planAG.add(uBotWrap);
 
-  // Deep U-gutter vertical side walls (~435mm) + 20mm top folded lips (girth = 20+435+325+435+20 = 1235mm)
   [-1,1].forEach(s=>{
     const sw=new THREE.Shape();
-    sw.moveTo(0,gBotY0);
-    sw.lineTo(L,gBotY0-L*0.01);
-    sw.lineTo(L,gTopY);
-    sw.lineTo(0,gTopY);
-    sw.closePath();
+    sw.moveTo(0,gBotY0);sw.lineTo(L,gBotY0-L*0.01);sw.lineTo(L,gTopY);sw.lineTo(0,gTopY);sw.closePath();
     const wallMesh=new THREE.Mesh(new THREE.ExtrudeGeometry(sw,{depth:TB,bevelEnabled:false}),mDeep);
     wallMesh.position.z=s===1?(W/2-TB-0.5):(-W/2+0.5);
     edge(wallMesh);
     planAG.add(wallMesh);
-
-    // 20mm top horizontal flange/fold
     const fl=box(L,TB,20,mDeep,L/2,gTopY-TB/2,s*(W/2-10.5),planAG);edge(fl);
-    // Sealant bead along top wall junction
     const sealA=new THREE.Mesh(new THREE.CylinderGeometry(3.5,3.5,L,8),mSeal);
     sealA.rotation.z=Math.PI/2;sealA.position.set(L/2,AY+1,s*(W/2+1));planAG.add(sealA);
   });
 
-  // Drain guard sitting on deep U-gutter bottom at DX
   const guardA=new THREE.Mesh(new THREE.SphereGeometry(65,24,12,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0x7d8b92,metalness:0.45,roughness:0.35,wireframe:true}));
   guardA.scale.y=70/65;guardA.position.set(DX,gBotYDrain+TB,0);planAG.add(guardA);
   const ringA=new THREE.Mesh(new THREE.TorusGeometry(65,4,8,32),mDark);
   ringA.rotation.x=Math.PI/2;ringA.position.set(DX,gBotYDrain+TB+3,0);planAG.add(ringA);
 
-  // Water flow visual for Scheme A
   const aStream=box(DX-40,5,W-50,mWater,DX/2,5,0,uBotWrap);
-
   const waterItems=[waterBG,bStream,aStream];
 
   // =========================================================================
-  // LABELS PER SCHEME
+  // LABELS PER SCHEME & WIND MODE
   // =========================================================================
   const V=(x,y,z,local)=>{
     const v=new THREE.Vector3(x,y,z);
@@ -476,52 +587,71 @@ function main(){
     return v;
   };
 
-  const labsB=[
-    ['A：1.5mm S.S. 沖孔板（面低於槽頂 15）',()=>V(420,2,60,2)],
-    ['A 接縫（1200 + 800）',()=>V(1200,2,-120,2)],
-    ['25×25 S.S. 角碼（建議 3mm）+ M8 錨栓',()=>V(620,AY-22,W/2)],
-    ['B：1.5mm 平底槽，兩邊上摺 25（展開 375）',()=>V(1250,6,-50,1)],
-    ['Dow 791 耐候膠（建議左右兩邊）',()=>V(420,UP,-W/2-2,1)],
-    ['M8 Hilti 錨栓 + EPDM 墊片 @600',()=>V(900,UP/2,W/2,1)],
-    ['A 與 B 距離約 60（上游端）',()=>V(100,28,0,1)],
-    ['B 坡度 1:100 → 去水位',()=>V(1050,5,55,1)],
-    ['B 末端開口 + 向下 15 滴水邊',()=>V(BE,-16,-85,1)],
-    ['無 B 段 500（A 仍由角碼承托）',()=>V(BE+240,-150,40)],
-    ['S.S. Drain Guard（石屎槽底）',()=>V(DX+60,-DEP+55,0)],
-    ['Point Drain → P.D.',()=>V(DX+50,-DEP-80,0)],
-    ['石屎槽：內闊 325 / 外闊 475 / 深 500',()=>V(1960,-180,W/2+OUT_W)]
-  ];
-
-  const labsA=[
-    ['A：1.5mm S.S. 沖孔板（1200L 拉絲，Ø15 @50）',()=>V(420,2,60,2)],
-    ['A 接縫（1200 + 800）',()=>V(1200,2,-120,2)],
-    ['S.S. 承托角碼（固定沖孔板）',()=>V(520,AY-22,W/2)],
-    ['深 U 形 S.S. 水槽（原 1.5mm 手改 1mm）',()=>V(620,-160,-W/2+15)],
-    ['截面 325×435（展開總闊 1,235，9.79 kg/m）',()=>V(1450,-220,W/2-10)],
-    ['槽底 1:100 坡度直通去水口',()=>V(780,-425,0)],
-    ['55mm C/S Screed w/ 防水層',()=>V(260,-472,W/2-20)],
-    ['S.S. Drain Guard（置於深槽底）',()=>V(DX+60,gBotYDrain+55,0)],
-    ['Point Drain → P.D.',()=>V(DX+50,-DEP-80,0)],
-    ['石屎花槽：外闊 475（內闊 325 + 外壁 150）',()=>V(1960,-180,W/2+OUT_W)]
-  ];
-
   let activePlan='B';
-  let activeLabs=labsB;
+  let windOn=true;
+  let activeLabs=[];
   let labNodes=[];
 
+  const getLabs=()=>{
+    const w=windOn;
+    const baseB=[
+      [w?'A：1.5mm 沖孔板（長邊下摺 15 加勁）':'A：1.5mm S.S. 沖孔板（面低於槽頂 15）',()=>V(380,2,50,2),w],
+      [w?'M6 防鬆沉頭螺絲 ×6 ＋ 角碼底預焊螺母':'A 接縫（1200 + 800）',()=>w?V(1125,3,W/2-16,2):V(1200,2,-120,2),w],
+      [w?'30×50×3mm 不等邊角碼（M8 距頂 52 防爆邊）':'25×25 角碼（M8 距頂僅 29 易爆邊）',()=>V(w?1500:900,w?-52:AY-22,W/2),w],
+      ...(w?[['Ø3mm S.S.316 防墜安全繩（每塊 1 條）',()=>V(500,-42+lift*0.45,-(W/2-35)),true]]:[]),
+      [w?'B：1.5mm 平底槽（距 A 80，避讓角碼）':'B：1.5mm 平底槽（上摺 25，展開 375）',()=>V(1250,6,-50,1),false],
+      ['Dow 791 耐候膠（左右兩邊）',()=>V(320,UP,-W/2-2,1),false],
+      [w?'B 錨栓 M8＋EPDM（與角碼交錯 @600）':'B 錨栓 M8＋EPDM 墊片 @600',()=>V(750,UP/2,W/2,1),false],
+      ['B 坡度 1:100 → 去水位',()=>V(1050,5,55,1),false],
+      ['B 末端開口 ＋ 向下 15 滴水邊',()=>V(BE,-16,-85,1),false],
+      ['無 B 段 500（A 仍由角碼鎖固）',()=>V(BE+240,-150,40),false],
+      ['S.S. Drain Guard（石屎槽底）',()=>V(DX+60,-DEP+55,0),false],
+      ['Point Drain → P.D.',()=>V(DX+50,-DEP-80,0),false],
+      ['石屎花槽：內闊 325 / 外闊 475 / 深 500',()=>V(1960,-180,W/2+OUT_W),false]
+    ];
+    const baseA=[
+      [w?'A：1.5mm 沖孔板（長邊下摺 15 加勁）':'A：1.5mm S.S. 沖孔板（1200L 拉絲，Ø15 @50）',()=>V(380,2,50,2),w],
+      [w?'M6 防鬆沉頭螺絲 ×6 ＋ 角碼底預焊螺母':'A 接縫（1200 + 800）',()=>w?V(1125,3,W/2-16,2):V(1200,2,-120,2),w],
+      [w?'30×50×3mm 不等邊角碼（M8 距頂 52 防爆邊）':'S.S. 承托角碼（固定沖孔板）',()=>V(w?1500:900,w?-52:AY-22,W/2),w],
+      ...(w?[['Ø3mm S.S.316 防墜安全繩（每塊 1 條）',()=>V(500,-42+lift*0.45,-(W/2-35)),true]]:[]),
+      ['深 U 形 S.S. 水槽（原 1.5mm 手改 1mm）',()=>V(620,-175,-W/2+15),false],
+      ['截面 325×435（展開總闊 1,235，9.79 kg/m）',()=>V(1450,-225,W/2-10),false],
+      ['槽底 1:100 坡度直通去水口',()=>V(780,-425,0),false],
+      ['55mm C/S Screed w/ 防水層',()=>V(260,-472,W/2-20),false],
+      ['S.S. Drain Guard（置於深槽底）',()=>V(DX+60,gBotYDrain+55,0),false],
+      ['Point Drain → P.D.',()=>V(DX+50,-DEP-80,0),false],
+      ['石屎花槽：外闊 475（內闊 325 ＋ 外壁 150）',()=>V(1960,-180,W/2+OUT_W),false]
+    ];
+    return activePlan==='B'?baseB:baseA;
+  };
+
   const rebuildLabs=()=>{
-    activeLabs=activePlan==='B'?labsB:labsA;
-    labsEl.innerHTML=activeLabs.map(()=>'<div class="lab"></div>').join('');
+    activeLabs=getLabs();
+    labsEl.innerHTML=activeLabs.map(l=>'<div class="lab'+(l[2]?' wind':'')+'"></div>').join('');
     labNodes=[...labsEl.children];
     labNodes.forEach((n,i)=>n.textContent=activeLabs[i][0]);
   };
 
   const updateHud=()=>{
+    const wTag=windOn?' · 防風加強開（30×50×3 角碼 + M6×6 + 安全繩）':' · 原圖基本版（25×25 角碼，未加防風鎖固）';
     if(activePlan==='B'){
-      hud.innerHTML='<b>方案 B · 判頭懸空平底槽（2026-12-02）</b><br>A 1.5mm 沖孔板 ＋ 25×25 角碼 ＋ B 1.5mm 平底槽（上摺 25，展開 ~375mm）<div class="dim">B 槽約 4.5 kg/m · 1:100 坡度 · Drain Guard 前 500 完結滴水 · 待廠方重報</div>';
+      hud.innerHTML='<b>方案 B · 判頭懸空平底槽</b>'+wTag+'<br>A 1.5mm 沖孔板（下摺 15）＋ B 1.5mm 平底槽（上摺 25，展開 ~375mm）<div class="dim">M8 錨栓距頂 52mm 且交錯佈置 · B 槽距 A '+(windOn?'80mm（無碰撞）':'60mm')+' · Drain Guard 前 500 完結</div>';
     }else{
-      hud.innerHTML='<b>方案 A · 原 SI-A-136 深 U 槽（興和報價版）</b><br>A 1.5mm 沖孔板 ＋ 1mm 深 U 槽（325×435mm，展開 1,235mm）坐 55mm 防水找平層<div class="dim">總重 13.66 kg/m（284m = 3.88 噸）· 報價 HK$980/m（HK$278,320 淨料）</div>';
+      hud.innerHTML='<b>方案 A · 原 SI-A-136 深 U 槽（興和報價版）</b>'+wTag+'<br>A 1.5mm 沖孔板 ＋ 1mm 深 U 槽（325×435mm，展開 1,235mm）坐 55mm 防水層<div class="dim">原報價 13.66 kg/m（284m = 3.88 噸，HK$278,320 淨料）· 建議另加防風加強角碼及安全繩</div>';
     }
+  };
+
+  const applyWindMode=()=>{
+    angWindG.visible=windOn;
+    angOldG.visible=!windOn;
+    aWindG.visible=windOn;
+    lanyardGroup.visible=windOn;
+    gB.position.y=windOn?BY_WIND:BY_OLD;
+    updateFallW();
+    bWind.textContent=windOn?'防颱風防墜加強（開）':'防颱風防墜加強（關：對比原圖）';
+    tog(bWind,windOn);
+    rebuildLabs();
+    updateHud();
   };
 
   const setPlan=p=>{
@@ -537,7 +667,8 @@ function main(){
   // Camera Views
   const views={
     iso:[[2950,520,1200],[1080,-230,0]],
-    sec:[[3300,-180,30],[2000,-240,0]],
+    sec:[[3150,-140,40],[1950,-220,0]],
+    fix:[[1550,240,760],[820,-65,-40]],
     drain:[[2550,140,860],[1680,-340,0]],
     slope:[[1000,-180,2200],[1000,-230,0]],
     top:[[1000,2600,320],[1000,-120,0]]
@@ -552,16 +683,20 @@ function main(){
   let lift=0,liftT=0;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mPlanB=document.getElementById('mPlanB'),mPlanA=document.getElementById('mPlanA');
-  const bLift=document.getElementById('bLift'),bCon=document.getElementById('bCon'),bCtx=document.getElementById('bCtx'),bWater=document.getElementById('bWater'),bLab=document.getElementById('bLab');
+  const bWind=document.getElementById('bWind'),bLift=document.getElementById('bLift'),bCon=document.getElementById('bCon'),bCtx=document.getElementById('bCtx'),bWater=document.getElementById('bWater'),bLab=document.getElementById('bLab');
   const tog=(b,on)=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));};
 
   mPlanB.onclick=()=>setPlan('B');
   mPlanA.onclick=()=>setPlan('A');
 
+  bWind.onclick=()=>{
+    windOn=!windOn;
+    applyWindMode();
+  };
   bLift.onclick=()=>{
-    liftT=liftT?0:270;
+    liftT=liftT?0:240;
     tog(bLift,!!liftT);
-    bLift.textContent=liftT?'放回 A 蓋板':'拿起 A 蓋板（清潔）';
+    bLift.textContent=liftT?'放回 A 蓋板':'拿起 A 蓋板（睇安全繩）';
   };
   bCon.onclick=()=>{
     const on=mCon.opacity===1;
@@ -586,11 +721,14 @@ function main(){
 
   document.getElementById('vIso').onclick=()=>go('iso');
   document.getElementById('vSec').onclick=()=>go('sec');
+  document.getElementById('vFix').onclick=()=>go('fix');
   document.getElementById('vDrain').onclick=()=>go('drain');
   document.getElementById('vSlope').onclick=()=>go('slope');
   document.getElementById('vTop').onclick=()=>go('top');
 
+  applyWindMode();
   setPlan('B');
+  updateLanyards(0);
 
   const size=()=>{
     const w=fig.clientWidth,h=fig.clientHeight;
@@ -611,6 +749,7 @@ function main(){
     }
     lift+=reduce?(liftT-lift):(liftT-lift)*0.12;
     aG.position.y=AY+lift;
+    if(windOn)updateLanyards(lift);
     ctl.update();
     renderer.render(scene,cam);
     if(!labsEl.classList.contains('off')){
