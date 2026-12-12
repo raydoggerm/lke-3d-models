@@ -124,7 +124,7 @@ h2{font-size:18px;margin:26px 0 4px;font-weight:700}
   <h2>現場狀況（2026-12-10 相片）及 Panel 1 燈箱修正方案</h2>
   <div class="callout">
     <strong>現場情況：</strong>Panel 1 燈箱 1 / 3 / 4 位（燈箱 2 無）鋼架中間已裝一支<strong>斜撐 RHS</strong>（已批結構，<strong>不可移位／改動</strong>）。原設計（AS-03 Section A/B：150 | 200 | 150 = 500 深，3mm LED 背光開啟板喺鋼架中間、後面 30mm 蜂巢檢修板）會同斜撐相撞：LED 背光板裝唔落，後面檢修板打開後亦俾斜撐擋住。
-    <br><strong>斜撐資料（按工廠生產圖 ASF-101 / ASF-108，B座廣告牌鐵架，2025-06-16）：</strong>散通2（2 條，長 2421）喺燈箱 3（左下，由左上斜落右下）同燈箱 1（右下，由左下斜上右上）；散通3（1 條，長 2501）喺燈箱 4（左上，由左下斜上右上）。全部係 <strong>B4 80×80×6.3mm 方通</strong>，斜切後直接焊喺 C1 柱（200×100×8 扁通）同 B1 散通之間。B1 中線 +11.75 / +13.10 / +14.60，柱 @2250。斜撐垂直及水平都置中於 B1 散通（即喺 200 深鋼架正中，兩端坐喺 B1 / C1 面中間）。上層右格（燈箱 1 上面）暫未列入燈箱範圍。
+    <br><strong>斜撐資料（按工廠生產圖 ASF-101 / ASF-108，B座廣告牌鐵架，2025-06-16）：</strong>散通2（2 條，長 2421）喺燈箱 3（左下，由左上斜落右下）同燈箱 1（右下，由左下斜上右上）；散通3（1 條，長 2501）喺燈箱 4（左上，由左下斜上右上）。全部係 <strong>B4 80×80×6.3mm 方通</strong>，斜切後直接焊喺 C1 柱（200×100×8 扁通）同 B1 散通之間。B1 中線 +11.75 / +13.10 / +14.60，柱 @2250。斜撐置中於 B1 散通（200 深正中）：低端坐喺底 B1 扁通上面（平切，頂住 C1），高端切平頂住另一邊 C1、收喺上面 B1 底。上層右格（燈箱 1 上面）暫未列入燈箱範圍。
   </div>
   <div class="table-wrap">
     <table>
@@ -646,7 +646,14 @@ function main(){
     BOX.forEach((b,k)=>{if(!b)return;const r=k===4?1:0,i=k===1?2:k===2?1:0;b.ss0=pc(i)+50;b.ss1=pc(i+1)-50;b.sy0=SY[r][0];b.sy1=SY[r][1];b.tag=k===4?'散通3':'散通2';});
     // Diagonal runs corner-to-corner of the bay, cut square against the B1 rail faces and C1 post faces,
     // centred on B1 both ways (vertical plane = B1 depth centre n -175; ends sit centrally on the B1 faces).
-    const dEnds=b=>{const up=b.dg==='/';return[[b.s0,up?b.y0:b.y1],[b.s1,up?b.y1:b.y0]];};
+    // Site / mark-up: the low end bears ON TOP of the bottom B1 flat (horizontal cut, end plate against C1),
+    // the high end is cut against the far C1 face tucked under the upper B1. Tube centred on B1 depth (n -175).
+    // => the tube's upper edge runs corner-to-corner of the bay; centre line is offset half the tube width below it.
+    const dEnds=b=>{
+      const up=b.dg==='/',sa=b.s0,sb=b.s1,ya=up?b.y0:b.y1,yb=up?b.y1:b.y0;
+      const dx=sb-sa,dy=yb-ya,l=Math.hypot(dx,dy),ox=dy/l*DG_W/2,oy=-dx/l*DG_W/2;
+      return[[sa+ox,ya+oy],[sb+ox,yb+oy]];
+    };
     const dLine=b=>{const [[sa,ya],[sb,yb]]=dEnds(b);return s=>ya+(s-sa)/(sb-sa)*(yb-ya);};
     // band of half-width hw (perpendicular) around the diagonal, clipped to the bay rectangle (Sutherland-Hodgman)
     const diagPoly=(b,hw)=>{
@@ -890,6 +897,7 @@ function main(){
     anim={p0:cam.position.clone(),t0:ctl.target.clone(),p1:p.clone(),t1:t.clone(),s:performance.now()};
   };
 
+  window._lke={go:k=>{const [p,t]=panels[cur].views()[k];cam.position.copy(p);ctl.target.copy(t);anim=null;}};
   const tog=(b,on)=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);};
   const mBtns=[document.getElementById('mP1'),document.getElementById('mP2')];
   const siteBar=document.getElementById('siteBar');
