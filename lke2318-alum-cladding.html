@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LKE2318 Architectural Feature 鋁板系統及次鋼架（AP1–AP19 / BK2–BK6）3D 夾圖模型</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f8f6,#0f1619);--ink:light-dark(#13242e,#e4ecef);--mute:light-dark(#55656e,#9fb0b8);--line:light-dark(#d6dcdf,#2a383e);--panel:light-dark(#ffffff,#162127);--acc:#d9483b;--warn:#e0a020;--scene:light-dark(#e9eef0,#1a252b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px);max-width:1360px;margin:0 auto}
+.top-meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:6px}
+.back{color:var(--ink);text-decoration:none;font-weight:600;padding:2px 10px;border-radius:99px;border:1px solid var(--line);background:var(--panel);transition:border-color .15s}
+.back:hover{border-color:var(--acc)}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-weight:600;color:var(--ink)}
+.badge.rev{border-color:var(--acc);color:var(--acc)}
+h1{font-size:clamp(22px,3.2vw,33px);line-height:1.18;margin:0 0 6px;font-weight:700;text-wrap:balance}
+.sub{color:var(--mute);margin:0;font-size:14.5px}
+.fig{position:relative;height:min(74vh,690px);min-height:420px;background:var(--scene);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:16px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.fig canvas:active{cursor:grabbing}
+.hud{position:absolute;left:12px;top:12px;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:13px;line-height:1.45;pointer-events:none;max-width:360px;z-index:2}
+.hud b{font-weight:700}
+.pick{position:absolute;right:12px;top:12px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:10px 13px;font-size:12.8px;line-height:1.45;max-width:320px;z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.pick.empty{border-left-color:var(--line);color:var(--mute)}
+.pick .pk-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.pick .pk-code{font-weight:700;font-size:14px;color:var(--ink)}
+.pick .pk-x{border:none;background:transparent;color:var(--mute);cursor:pointer;font-size:16px;min-height:auto;padding:0 4px;line-height:1}
+.pick dl{margin:4px 0 0;display:grid;grid-template-columns:4.6em 1fr;gap:2px 6px}
+.pick dt{color:var(--mute);font-weight:600}
+.pick dd{margin:0}
+.lab{position:absolute;left:0;top:0;pointer-events:none;font-size:12px;line-height:1.25;white-space:nowrap;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 7px;box-shadow:0 2px 6px rgba(0,0,0,.08);z-index:1}
+.lab::before{content:"";position:absolute;left:-10px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--acc);border:2px solid var(--panel)}
+.labs.off{display:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+.controls{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.bar{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.bar.hide{display:none}
+.bar-label{font-size:13px;font-weight:600;color:var(--mute);margin-right:2px}
+button{font:inherit;font-size:13.5px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+button:hover{border-color:var(--mute)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.acc.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.pill{min-height:31px;padding:0 9px;font-size:12.5px;font-weight:600}
+.hint{color:var(--mute);font-size:13px;margin:2px 0 0}
+.key{display:flex;flex-wrap:wrap;gap:10px 15px;font-size:12.5px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px;border:1px solid rgba(0,0,0,.18)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px;margin-top:10px}
+.table-wrap{overflow-x:auto;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px 7px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);white-space:nowrap}
+tr.clickable{cursor:pointer;transition:background .12s}
+tr.clickable:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.2)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag-del{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc);margin-left:4px}
+.tag-hi{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;background:color-mix(in srgb,var(--warn) 22%,transparent);color:light-dark(#8a5a00,#f2c96b)}
+h2{font-size:18px;margin:26px 0 4px;font-weight:700}
+.callout{margin-top:16px;padding:12px 14px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--warn);background:var(--panel);font-size:14px}
+.callout ol{margin:6px 0 0;padding-left:20px}
+.callout li{margin:4px 0}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:780px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .fig{height:60vh;min-height:360px}
+  .lab{font-size:11px}
+  .hud{max-width:220px;font-size:11.5px;padding:7px 9px}
+  .pick{max-width:210px;font-size:11.5px;padding:8px 10px}
+}
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="top-meta">
+    <a class="back" href="./index.html">← 3D 夾圖目錄</a>
+    <a class="back" href="./lke2318-adv-panel.html">⇄ 廣告板及燈箱斜撐頁</a>
+    <span class="badge">Job No. LKE2318</span>
+    <span class="badge rev">KL82/-/ALC/S (Rev. A · ICU 批核)</span>
+    <span>鋁板判頭 CAD：《ICU_Alum. Cladding_20260821.dxf》</span>
+    <span>西九龍填海區第一號（東）· Block A &amp; Block B 1/F</span>
+  </div>
+  <h1>Architectural Feature 鋁板系統及次鋼架（AP1–AP19 / BK2–BK6）3D 夾圖模型</h1>
+  <p class="sub">按鋁板判頭 CAD 圖《<code>ICU_Alum. Cladding_20260821.dxf</code>》及 ICU 批核結構圖《<code>KL82/-/ALC/S/GN-01~03, EL-01/01a/02, P-01/02, S-01~04, D-01~04</code>》建立 · 涵蓋 <strong>19 款標準氟碳鋁板（AP1–AP19）</strong>、<strong>板背 AL01 加勁骨</strong>、<strong>ST1–ST12 次鋼架</strong>、<strong>BK2–BK6 鋼碼及 Hilti 錨栓</strong>，並提供爆炸展開及 1:1 節點剖切</p>
+
+  <div class="fig" id="fig">
+    <div class="load" id="load">載入 3D 鋁板模型中…</div>
+    <div class="hud" id="hud"></div>
+    <div class="pick empty" id="pick">點擊任何鋁板、次鋼架或鋼碼查看編號、尺寸、加勁骨間距及圖號。</div>
+    <div class="labs" id="labs"></div>
+  </div>
+
+  <div class="controls">
+    <div class="bar">
+      <span class="bar-label">檢視模式：</span>
+      <button id="mP1" class="on" aria-pressed="true">Panel 1 · 東京街（Block B）鋁板</button>
+      <button id="mP2" aria-pressed="false">Panel 2 · 荔枝角道（Block A）鋁板</button>
+      <button id="mLib" aria-pressed="false">標準鋁板大樣庫（AP1–AP19 單件）</button>
+      <button id="mDet" aria-pressed="false">關鍵節點 3D 剖切（D-01 ~ D-04）</button>
+    </div>
+
+    <div class="bar" id="asmBar">
+      <span class="bar-label">鋁板圖層：</span>
+      <button id="bColor" class="acc on" aria-pressed="true">按 AP 板號分色</button>
+      <button id="bExplode" class="acc" aria-pressed="false">爆炸展開（睇板背加勁＋次鋼架）</button>
+      <button id="bClad" aria-pressed="false">鋁板透明</button>
+      <button id="bStiff" class="on" aria-pressed="true">AL01 加勁骨</button>
+      <button id="bSub" class="on" aria-pressed="true">次鋼架 ST</button>
+      <button id="bBk" class="on" aria-pressed="true">鋼碼 BK</button>
+      <button id="bMain" class="on" aria-pressed="true">主鋼架／斜撐（參考）</button>
+      <button id="bRc" class="on" aria-pressed="true">R.C. 結構</button>
+      <button id="bLab" class="on" aria-pressed="true">標註</button>
+    </div>
+
+    <div class="bar hide" id="libBar">
+      <span class="bar-label">選擇鋁板（GN-01~03）：</span>
+      <span id="apPills" style="display:inline-flex;flex-wrap:wrap;gap:5px"></span>
+      <button id="bLibFlip" class="acc">背面／正面翻轉（AL01 / AL07）</button>
+    </div>
+
+    <div class="bar hide" id="detBar">
+      <span class="bar-label">選擇 1:1 節點剖切：</span>
+      <button id="d1" class="on" aria-pressed="true">① 廣告框底／R.C. 牆（D-01 #4 · BK2a + BK3 + AP11）</button>
+      <button id="d2" aria-pressed="false">② 廣告框直柱（D-03 #2 · BK2 + ST10 + AL02）</button>
+      <button id="d3" aria-pressed="false">③ 20mm 膠縫及眉底 LED 槽（D-01 #1/#5 · AP1 + AP6 + AP12）</button>
+      <button id="d4" aria-pressed="false">④ 企柱包板及矮牆碼（D-02 #6 / D-03 #4 / D-04 #4 · BK4/5/6 + AP3）</button>
+    </div>
+
+    <div class="bar">
+      <span class="bar-label">預設視角：</span>
+      <button id="vIso">斜看正面</button>
+      <button id="vFront">正立面</button>
+      <button id="vBack">背面（加勁骨／次鋼架）</button>
+      <button id="vSec">側看剖面</button>
+      <button id="vTop">俯視平面</button>
+    </div>
+  </div>
+  <p class="hint">操作提示：左鍵／單指拖動旋轉，滾輪／雙指縮放，右鍵／Shift＋拖動平移；<strong>點擊模型構件</strong>可高亮並顯示詳細加工與固定規格。亦可直接點擊下方 AP1–AP19 清表任何一行，即時在 3D 大樣庫檢視單件折邊及加勁骨。</p>
+
+  <div class="key" id="legend">
+    <span><i style="background:#8a5a3c"></i>3mm 氟碳鋁板（實色 NCS S 2040-Y70R）</span>
+    <span><i style="background:#c4ccd2"></i>板背加勁骨 AL01（40×65×40×3）＋ AL07 鋁碼</span>
+    <span><i style="background:#38a3a5"></i>鋁板次鋼架 ST1 / ST3 / ST4 / ST5 / ST10 / ST11</span>
+    <span><i style="background:#f59e0b"></i>鋼碼 BK2 / BK2a（接主鋼架）</span>
+    <span><i style="background:#ef4444"></i>鋼碼 BK3 / BK4 / BK5 / BK6（Hilti M8 接石屎）</span>
+    <span><i style="background:#4b4e52"></i>鋁框 AL02 / AL03（深灰 S 6000-N）</span>
+    <span><i style="background:#64748b"></i>200×100×8 主鋼架（含現場斜撐參考）</span>
+    <span><i style="background:#ffd27a"></i>暗藏 LED 燈帶（AP11 / AP12）</span>
+  </div>
+
+  <div class="callout">
+    <strong>鋁板判頭圖紙核對及地盤介面重點（工廠加工／地盤安裝前請核實）：</strong>
+    <ol>
+      <li><strong>BK1 已於 ICU Rev. A 刪除：</strong><code>D-01</code> Detail 9 及 <code>D-02</code> Detail 5 原設計之 <code>BK1</code>（<code>ST7</code> 60×60×5 SHS + <code>P1</code> 8mm 鋼板 + M10 錨栓）已於 ICU 批核圖蓋印 <strong>DELETE</strong>，改由 <code>BK5</code>（R.C. 矮牆頂）及 <code>BK6</code>（Panel 2 廣告框下槽鐵）取代。判頭 <code>20260821</code> CAD 原檔未刪走該圖塊，生產及落單時切勿重複製作 BK1。</li>
+      <li><strong>與現場鐵架（ASF-101）前後位置核對：</strong>鋁板圖 <code>D-01</code>~<code>D-04</code> 假設主鋼架 <code>200×100×8 RHS</code> 位於 500 深廣告框正中（前後各留 150mm），並以此定出 <code>BK2</code>、<code>BK2a</code>（150×75×10 角鐵）及 <code>ST10</code>（150×50×5 槽鐵）長度。現場所見 B 座鐵架 C1 柱及散通2/3 斜撐偏後，燒焊 <code>BK2/BK2a/ST10</code> 前須按地盤實尺覆核前伸距離。</li>
+      <li><strong>板背加勁骨分級（@300 vs @150 c/c）：</strong>大多數鋁板用 <code>AL01</code>（40×65×40×3）<strong>@300 c/c max</strong>，但 <strong><code>AP4</code>、<code>AP5</code>、<code>AP7</code>（橫向）、<code>AP18</code> 及 <code>AP19</code>（局部）</strong>須加密至 <strong>@150 c/c max</strong>；所有 M6 鋁螺柱（5754-H14）須用拉弧螺柱焊（BS EN ISO 14555）@300 c/c max。</li>
+      <li><strong>異種金屬隔離、防鏽及錨栓：</strong>3mm 鋁板／鋁碼與鍍鋅鋼之間須墊 <strong>PVC 片</strong>；鋁／鋼與混凝土接觸面髹瀝青漆；現場焊口（3mm / 4mm / 6mm F.W.）須補塗兩層富鋅底漆。R.C. 錨栓為 <strong>Hilti HST3-R M8</strong>（有效埋深 47、最小邊距 40、間距 35，C45 混凝土，拉拔測試 5.628 kN）及 <strong>M10</strong>（埋深 60、邊距 45，拉拔測試 10.05 kN）。</li>
+      <li><strong>20mm 膠縫及燈槽收口：</strong>鋁板間預留 15–20mm 接縫，填 <strong>Dow 791</strong> 耐候膠（配背襯棒）；<code>AP11</code>（下層底）及 <code>AP12</code>（上層眉底）均折成暗藏 LED 燈槽（預留 Perspex 燈罩位），安裝前須與電氣判頭核對出線口及火牛位置。</li>
+    </ol>
+  </div>
+
+  <h2>標準鋁板清表（AP1 – AP19 · 點擊任一行即時在 3D 大樣庫檢視）</h2>
+  <div class="table-wrap">
+    <table id="apTable">
+      <thead>
+        <tr><th>板號</th><th>用途及形狀</th><th>最大加工尺寸 (mm)</th><th>折邊／深度</th><th>板背加勁 AL01</th><th>固定件及螺絲</th><th class="num">P1 標註</th><th class="num">P2 標註</th><th>大樣圖號</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="note">註：P1／P2 標註數目按 CAD <code>EL-01</code>、<code>EL-02</code>、<code>P-01</code>、<code>P-02</code> 圖面標記統計（含平面壓頂及底板；實際下單數量須按現場複尺及分格表作準）。</p>
+
+  <h2>鋼碼及固定系統清表（BK1 – BK6 · 詳 EL-01a / EL-02 / D-01 ~ D-04）</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>鋼碼</th><th>位置及用途</th><th>構件組合</th><th>連接方式（焊／栓／錨栓）</th><th>間距</th><th class="num">P1 數</th><th class="num">P2 數</th><th>大樣圖號</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>BK1</strong><span class="tag-del">已刪除</span></td><td>原 R.C. 牆懸臂托碼（已由 BK5 / BK6 取代）</td><td>ST7 60×60×5 SHS + P1 150×200×8 底板</td><td>2× Hilti HST3-R M10 + 5mm 圍焊</td><td>—</td><td class="num">0</td><td class="num">0</td><td>D-01 #9, D-02 #5</td></tr>
+        <tr><td><strong>BK2</strong></td><td>廣告框 AL02 / AL03 與主鋼架側向連接</td><td>ST2 25×50×4 角鐵 (L=100)</td><td>4mm F.W. 焊至 200×100×8 RHS + M6 S.S. A4-70 通心螺絲 + 4×M5 S.S.</td><td>≤1000 c/c</td><td class="num">6 處</td><td class="num">6 處</td><td>D-01 #2/#3/#7, D-03 #1/#2</td></tr>
+        <tr><td><strong>BK2a</strong></td><td>廣告框底承托重型碼（傳力至主鋼架）</td><td>ST9 150×75×10 角鐵 (L=150) + 5mm 加勁板 + ST2</td><td>6mm F.W. 3 邊焊至 200×100×8 RHS + M6 S.S. 通心螺絲</td><td>≤1000 c/c</td><td class="num">9</td><td class="num">3</td><td>D-01 #4, D-02 #2, D-04 #6</td></tr>
+        <tr><td><strong>BK3</strong></td><td>下層鋁板固定至 200mm R.C. 牆／橫樑</td><td>ST3 50×50×5 角鐵 (L=150) + ST1 25×25×3 橫通</td><td>2× Hilti HST3-R M8 錨栓 + 3mm F.W. + 3×M5 S.S.</td><td>≤600 c/c</td><td class="num">38</td><td class="num">24–33</td><td>D-01 #4/#8 Sec C, D-02 #4</td></tr>
+        <tr><td><strong>BK4</strong></td><td>Panel 1 右柱 R.C. 牆次鋼架固定碼</td><td>ST3 50×50×5 角鐵 (L=150) + ST5 40×40×5 直通</td><td>2× Hilti HST3-R M8×75 錨栓 + 2×M8 S.S. 通心螺絲</td><td>≤1250 c/c</td><td class="num">8</td><td class="num">0</td><td>D-04 #4/#5 Sec A/B</td></tr>
+        <tr><td><strong>BK5</strong></td><td>R.C. 矮牆頂（+11.90/+12.00/+12.30）壓頂碼</td><td>ST3 50×50×5 角鐵 (L=100) + ST1 25×25×3 (L=200)</td><td>2× Hilti HST3-R M8 + M6 S.S. 通心螺絲 + 3mm F.W.</td><td>≤600 c/c</td><td class="num">15</td><td class="num">22</td><td>D-02 #6 Sec D</td></tr>
+        <tr><td><strong>BK6</strong></td><td>Panel 2 廣告框下 R.C. 牆槽鐵托碼</td><td>ST8 100×50×9.36kg/m 槽鐵 (L=150) + ST3 + ST1</td><td>2× Hilti HST3-R M8 錨栓 + 3mm F.W. + M5 S.S.</td><td>≤600 c/c</td><td class="num">0</td><td class="num">7</td><td>D-02 #2 Sec A</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>次鋼架鋼材（ST1–ST12, P1）及鋁型材（AL01–AL07）清單（GN-01）</h2>
+  <div class="grid">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>編號</th><th>鍍鋅鋼材規格（HDG ≥85µm）</th><th>等級</th><th>主要位置</th></tr></thead>
+        <tbody>
+          <tr><td><strong>ST1</strong></td><td>25×25×3 G.M.S. SHS</td><td>S275 JOH</td><td>鋁板接縫底龍骨（連續／燒焊）</td></tr>
+          <tr><td><strong>ST2</strong></td><td>50×25×4 G.M.S. 角鐵（由 50×50×4 切出）</td><td>S275 J0</td><td>BK2 / BK2a 連接 AL02/AL03</td></tr>
+          <tr><td><strong>ST3</strong></td><td>50×50×5 G.M.S. 角鐵</td><td>S275 J0</td><td>BK3 / BK4 / BK5 角碼</td></tr>
+          <tr><td><strong>ST4</strong></td><td>25×25×4 G.M.S. 角鐵（由 50×50×4 切出）</td><td>S275 J0</td><td>廣告框頂及中柱 AP13/AP14 托角</td></tr>
+          <tr><td><strong>ST5</strong></td><td>40×40×5 G.M.S. SHS</td><td>S355 J2H</td><td>BK4 柱龍骨、Panel 2 凹位直／橫架</td></tr>
+          <tr><td><strong>ST6</strong></td><td>100×60×6 G.M.S. 角鐵（由 100×75×6 切出）</td><td>S355 J0</td><td>Panel 2 凹位頂板（D-02 #4）</td></tr>
+          <tr><td><strong>ST7</strong></td><td>60×60×5 G.M.S. SHS <span class="tag-del">原 BK1 已刪</span></td><td>S355 J2H</td><td>原設計懸臂托架（已刪除）</td></tr>
+          <tr><td><strong>ST8</strong></td><td>100×50 9.36 kg/m G.M.S. 槽鐵</td><td>S275 J0</td><td>BK6（Panel 2 廣告框底）</td></tr>
+          <tr><td><strong>ST9</strong></td><td>150×75×10 G.M.S. 角鐵</td><td>S355 J0</td><td>BK2a 承托重型角碼（L=150）</td></tr>
+          <tr><td><strong>ST10</strong></td><td>150×50×5 G.M.S. 槽鐵（由 150×100×5 切出）</td><td>S355 J2H</td><td>廣告框直柱背撐（支承 AP15/AP16）</td></tr>
+          <tr><td><strong>ST11</strong></td><td>40×80×4 G.M.S. RHS</td><td>S275 JOH</td><td>Panel 1 右 1000 柱包板側龍骨</td></tr>
+          <tr><td><strong>ST12</strong></td><td>50×50×5 G.M.S. SHS</td><td>S355 J2H</td><td>Panel 2 1025 深入位／斜角柱支撐</td></tr>
+          <tr><td><strong>P1</strong></td><td>8mm G.M.S. 鋼板 <span class="tag-del">原 BK1 已刪</span></td><td>S275 J0</td><td>原 BK1 底板（已刪除）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>編號</th><th>鋁型材／折件（PVF-2）</th><th>合金</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td><strong>AL01</strong></td><td>40×65×40×3 鋁屈形加勁骨</td><td>3003-H14</td><td>焊於鋁板背面（@300 或 @150 c/c）</td></tr>
+          <tr><td><strong>AL02</strong></td><td>150×100 鋁框（邊框）</td><td>6063-T6</td><td>廣告位外框（深灰 NCS S 6000-N）</td></tr>
+          <tr><td><strong>AL03</strong></td><td>150×100 鋁框（中橫）</td><td>6063-T6</td><td>廣告位上下層中橫（深灰）</td></tr>
+          <tr><td><strong>AL04</strong></td><td>20×20×3 鋁角</td><td>6063-T6</td><td>AP11 燈槽底角收邊（連續）</td></tr>
+          <tr><td><strong>AL05</strong></td><td>75×50×5 鋁角（L=90）</td><td>6063-T6</td><td>AL06 裝飾直條頂底固定碼（D-01 #6/#7）</td></tr>
+          <tr><td><strong>AL06</strong></td><td>100×40×3 鋁通</td><td>6063-T6</td><td>Panel 1 上層格直條裝飾（距柱 270）</td></tr>
+          <tr><td><strong>AL07</strong></td><td>34×59×34×3 鋁槽碼（L=15–25）</td><td>3003-H14</td><td>大板側邊／轉角加強連接碼</td></tr>
+        </tbody>
+      </table>
+      <h2 style="margin-top:20px">圖紙來源（全套 16 張）</h2>
+      <table>
+        <thead><tr><th>圖號</th><th>內容</th></tr></thead>
+        <tbody>
+          <tr><td><code>KL82/-/ALC/S/GN-01~03/A</code></td><td>總說明、材料截面表、標準鋁板 AP1–AP19 加工大樣</td></tr>
+          <tr><td><code>KL82/-/ALC/S/P-01~02/A</code></td><td>Panel 1（東京街）及 Panel 2（荔枝角道）平面佈置（含 _RHS mark up）</td></tr>
+          <tr><td><code>KL82/-/ALC/S/EL-01, 01a, 02/A</code></td><td>鋁板分格立面（AP 標記）及次鋼架／鋼碼立面（ST / BK 標記）</td></tr>
+          <tr><td><code>KL82/-/ALC/S/S-01~04/A</code></td><td>Panel 1 及 Panel 2 垂直剖面（共 12 個剖面）</td></tr>
+          <tr><td><code>KL82/-/ALC/S/D-01~04/A</code></td><td>直向及橫向 1:5 節點大樣、BK1–BK6 鋼碼詳圖</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="note">本 3D 鋁板模型按判頭 CAD《ICU_Alum. Cladding_20260821.dxf》及 ICU 批核圖《KL82/-/ALC/S (Rev. A)》建立，專供鋁板工場下料、地盤放線、次鋼架燒焊及總承建商（SFK）夾圖核對使用；正式落料以現場複尺為準。</p>
+</div>
+
+<script>
+{
+const SRC=[
+  'https://cdn.bootcdn.net/ajax/libs/three.js/r128/three.min.js',
+  'https://cdn.staticfile.net/three.js/r128/three.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
+  'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',
+  'https://unpkg.com/three@0.128.0/build/three.min.js'
+];
+const tryLoad=i=>{
+  if(i>=SRC.length){main();return;}
+  const sc=document.createElement('script');
+  sc.src=SRC[i];sc.onload=main;sc.onerror=()=>tryLoad(i+1);
+  document.head.appendChild(sc);
+};
+tryLoad(0);
+
+// === Complete AP1 - AP19 Engineering Data (KL82/-/ALC/S/GN-01 ~ 03) ===
+const AP_DATA={
+  AP1 :{col:0xc27746,name:'標準外牆／鋁眉平板',w:1210,h:1400,d:25,shape:'flat',stiff:'@300 c/c max',sPitch:300,fix:'AL07 (L=20) + M5 S.S. @300 + M6 鋁螺柱 @300',p1:'10',p2:'11',dwg:'GN-01',note:'上層眉板（頂斜切跟坡度）及下層標準牆板'},
+  AP2 :{col:0x4b89b8,name:'廣告框下牆板／柱底板',w:1248,h:1585,d:25,shape:'flat',stiff:'@300 c/c max',sPitch:300,fix:'AL07 (L=20) + M5 S.S. @300 + M6 鋁螺柱 @300',p1:'7',p2:'2',dwg:'GN-01',note:'Panel 1 廣告框底 6 塊＋右柱底 1 塊；Panel 2 凹位底 2 塊'},
+  AP3 :{col:0x7e64ab,name:'1000 闊企柱 U 形包板',w:1000,h:2250,d:143,shape:'uwrap',stiff:'@300 c/c max',sPitch:300,fix:'AL07 (L=25) + 3mm 鋼片 + 4×M5 S.S. + ST11 龍骨',p1:'2 (+背2)',p2:'0',dwg:'GN-01 / D-03 #4',note:'前後對合包住 1000×300 企柱，兩側留 15mm 膠縫'},
+  AP4 :{col:0xd9663d,name:'加強型外牆／角位眉板',w:1300,h:1477,d:25,shape:'flat',stiff:'@150 c/c max（加密）',sPitch:150,hi:true,fix:'AL07 (L=20) + M5 S.S. @300 + M6 鋁螺柱 @300',p1:'5',p2:'5',dwg:'GN-01',note:'受風較大或較高板位，AL01 加勁骨加密至 @150 c/c'},
+  AP5 :{col:0x2d9e85,name:'Panel 2 凹位大跨底／台板',w:1690,h:1212,d:240,shape:'tray240',stiff:'@150 c/c max（加密）',sPitch:150,hi:true,fix:'47×66×3 鋁角 + AL07 (L=15) + 3mm 鋼片 + M5 S.S.',p1:'0',p2:'2',dwg:'GN-01 / S-04',note:'Panel 2 +12.30 凹位平台封板，帶 240mm 側折邊'},
+  AP6 :{col:0xd4a234,name:'天面／矮牆鋁壓頂板',w:238,h:1221,d:20,shape:'coping',stiff:'無（210 淨闊折邊）',sPitch:0,fix:'M5 S.S. @300 c/c 鎖入 ST1（經 BK5）',p1:'13',p2:'19',dwg:'GN-02 / D-01 #1',note:'所有鋁眉頂及下層矮牆頂壓頂，兩邊下折 20mm'},
+  AP7 :{col:0xb8567e,name:'Panel 1 廣告框左側深回板',w:1215,h:1800,d:48,shape:'ap7',stiff:'直 @300 / 橫 @150',sPitch:150,hi:true,fix:'35×35×3 鋁角 + 35×20×27×3 槽鋁 + AL07 (L=20)',p1:'2',p2:'0',dwg:'GN-02 / S-03 #2',note:'包住廣告框左端全深 1215mm（上下兩件拼接）'},
+  AP8 :{col:0x5a994c,name:'廣告框外圍窄收口條',w:2690,h:30,d:125,shape:'trimL',stiff:'無（30×125 L 形折件）',sPitch:0,fix:'M5 S.S. @300 c/c 鎖入 AL02 / ST1',p1:'5',p2:'4',dwg:'GN-02 / D-01 #2/#4',note:'深灰 NCS S 6000-N，收口於 AL02 鋁框邊緣'},
+  AP9 :{col:0x788894,name:'鋁眉背底收口 L 板',w:2140,h:100,d:223,shape:'lrear',stiff:'無（100×223 L 形折件）',sPitch:0,fix:'M5 S.S. @300 c/c 鎖入 ST1',p1:'見剖面',p2:'見剖面',dwg:'GN-02 / D-01 #5/#10',note:'位於上層鋁眉背面底部，封住主鋼架底面'},
+  AP10:{col:0x3b9cb0,name:'500 深廣告框上格圍邊板',w:2140,h:105,d:500,shape:'c500',stiff:'無（500 深包邊）',sPitch:0,fix:'M5 S.S. @300 c/c 鎖入 ST4 / 鋼框',p1:'2–3',p2:'0',dwg:'GN-02 / D-01 #7',note:'貫穿整個 500mm 廣告框深度之橫向包板'},
+  AP11:{col:0xe08a2e,name:'下層底暗藏 LED 燈槽板',w:3800,h:100,d:130,shape:'led11',stiff:'無（多折梯級槽形）',sPitch:0,fix:'M5 S.S. @300 c/c + AL04 20×20×3 鋁角',p1:'13',p2:'14',dwg:'GN-02 / D-01 #4/#8',note:'下層鋁板底 +10.34 暗藏 LED 燈帶及 Perspex 罩'},
+  AP12:{col:0xe6b83c,name:'上層眉底暗藏 LED 燈槽板',w:1210,h:95,d:137,shape:'led12',stiff:'無（帶燈帶卡槽）',sPitch:0,fix:'M5 S.S. @300 c/c 鎖入 ST1',p1:'7',p2:'6',dwg:'GN-02 / D-01 #5/#10',note:'上層鋁板眉底 +15.25 / +13.685 暗藏 LED 燈槽'},
+  AP13:{col:0x5d6fd1,name:'廣告框中柱／頂橫前 U 包板',w:2140,h:110,d:130,shape:'u130',stiff:'無（110×130 U 槽）',sPitch:0,fix:'M5 S.S. @300 c/c 鎖入 ST4',p1:'4',p2:'0',dwg:'GN-02 / D-01 #6 / D-03 #3',note:'包住 110 闊廣告框直柱／頂橫之前半段 130mm'},
+  AP14:{col:0x8878c8,name:'廣告框中柱／頂橫後蓋板',w:1995,h:47,d:220,shape:'u220',stiff:'無（220 深蓋槽）',sPitch:0,fix:'M5 S.S. @300 c/c 鎖入 ST4',p1:'4',p2:'0',dwg:'GN-02 / D-01 #6 / D-03 #3',note:'設於 AP13 後方，封住 220mm 深柱身側面'},
+  AP15:{col:0x6a8f6b,name:'Panel 1 廣告框柱背槽蓋',w:1610,h:105,d:136,shape:'cback',stiff:'無（105×136 折槽）',sPitch:0,fix:'M5 S.S. @300 c/c 鎖入 ST10 槽鐵',p1:'見 P-01',p2:'0',dwg:'GN-02 / D-03 #2',note:'封住 ST10（150×50×5 槽鐵）及柱背位置'},
+  AP16:{col:0x4e8a7e,name:'Panel 2 全高柱背槽蓋',w:3105,h:105,d:126,shape:'cback',stiff:'無（105×126 折槽）',sPitch:0,fix:'M5 S.S. @300 c/c 鎖入 ST10 槽鐵',p1:'0',p2:'4',dwg:'GN-02 / D-04 #2/#3',note:'Panel 2 廣告框左右柱背全高封板'},
+  AP17:{col:0x9c7b56,name:'Panel 1 廣告框側回板',w:510,h:1995,d:47,shape:'ap17',stiff:'35×20×27×3 槽鋁',sPitch:0,fix:'M6 鋁螺柱 @300 + M5 S.S. @300',p1:'見 P-01',p2:'0',dwg:'GN-02 / D-03 #2',note:'500 深廣告框中間側壁收口板'},
+  AP18:{col:0xc25c82,name:'Panel 2 凹位背牆板',w:1305,h:1800,d:63,shape:'ap18',stiff:'@150 c/c max（加密）',sPitch:150,hi:true,fix:'AL07 (L=25/19) + 3mm 鋁條 + M5 P.H./F.H.',p1:'0',p2:'2',dwg:'GN-02 / D-02 #4',note:'Panel 2 左凹位內牆封板（D-02 Detail 4）'},
+  AP19:{col:0x8d5bb8,name:'Panel 2 窄柱及 1025 翼牆包板',w:300,h:1820,d:540,shape:'ap19',stiff:'@300 / @150 c/c',sPitch:150,hi:true,fix:'AL07 (L=17) + 3mm 鋁片 + 4×M5 S.S. + ST5/ST12',p1:'0',p2:'5+',dwg:'GN-03 / D-04 #1/#2/#3',note:'300–555 闊柱身及 1025 深回翼三面 U 形折板'}
+};
+
+function Orbit(cam,el){
+  const target=new THREE.Vector3(),sph=new THREE.Spherical(),off=new THREE.Vector3();
+  let mode=null,p0=[0,0],pts=new Map(),pinch=0,mid=[0,0];
+  const sync=()=>{off.copy(cam.position).sub(target);sph.setFromVector3(off);};
+  const apply=()=>{
+    sph.phi=Math.max(0.05,Math.min(Math.PI-0.05,sph.phi));
+    sph.radius=Math.max(250,Math.min(120000,sph.radius));
+    off.setFromSpherical(sph);cam.position.copy(target).add(off);cam.lookAt(target);
+  };
+  const pan=(dx,dy)=>{
+    const h=2*sph.radius*Math.tan(cam.fov*Math.PI/360)/el.clientHeight;
+    const x=new THREE.Vector3().setFromMatrixColumn(cam.matrix,0);
+    const y=new THREE.Vector3().setFromMatrixColumn(cam.matrix,1);
+    target.addScaledVector(x,-dx*h).addScaledVector(y,dy*h);
+    cam.position.addScaledVector(x,-dx*h).addScaledVector(y,dy*h);
+  };
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+  el.addEventListener('pointerdown',e=>{
+    el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pts.size===1){mode=(e.button===2||e.shiftKey)?'pan':'rot';p0=[e.clientX,e.clientY];}
+    else if(pts.size===2){mode='pinch';const[a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];}
+    sync();
+  });
+  el.addEventListener('pointermove',e=>{
+    if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pts.size===1&&mode){
+      const dx=e.clientX-p0[0],dy=e.clientY-p0[1];p0=[e.clientX,e.clientY];
+      if(mode==='rot'){sph.theta-=dx*0.0065;sph.phi-=dy*0.0065;apply();}else pan(dx,dy);
+    }else if(pts.size===2){
+      const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+      if(pinch>0)sph.radius*=pinch/Math.max(d,1);pan(m[0]-mid[0],m[1]-mid[1]);
+      pinch=d;mid=m;apply();
+    }
+  });
+  const end=e=>{pts.delete(e.pointerId);if(pts.size===0)mode=null;else if(pts.size===1){p0=[...pts.values()][0];mode='rot';}};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+  el.addEventListener('wheel',e=>{e.preventDefault();sync();sph.radius*=Math.pow(1.0012,e.deltaY);apply();},{passive:false});
+  return{target,update:()=>{cam.lookAt(target);sync();}};
+}
+
+function Path(pts){
+  const V=THREE.Vector3,segs=[];let s=0;
+  for(let i=0;i<pts.length-1;i++){
+    const a=new V(pts[i][0],0,pts[i][1]),b=new V(pts[i+1][0],0,pts[i+1][1]);
+    const len=a.distanceTo(b),d=b.clone().sub(a).normalize();
+    segs.push({p:a,d,n:new V(-d.z,0,d.x),s,len});s+=len;
+  }
+  const miter=(na,nb)=>na.clone().add(nb).multiplyScalar(1/(1+na.dot(nb)));
+  const pt=(i,s,off,m)=>{
+    const g=segs[i],base=g.p.clone().addScaledVector(g.d,s-g.s);
+    let nv=g.n;
+    if(m===1&&i<segs.length-1)nv=miter(g.n,segs[i+1].n);
+    if(m===-1&&i>0)nv=miter(segs[i-1].n,g.n);
+    return base.addScaledVector(nv,off);
+  };
+  const idx=s=>{for(let i=0;i<segs.length;i++)if(s<=segs[i].s+segs[i].len+1e-6)return i;return segs.length-1;};
+  return{segs,total:s,pt,at:(s,off=0,y=0)=>{const p=pt(idx(s),s,off,0);p.y=y;return p;},frame:s=>segs[idx(s)]};
+}
+
+function main(){
+  const fig=document.getElementById('fig'),labsEl=document.getElementById('labs'),load=document.getElementById('load'),hud=document.getElementById('hud'),pickEl=document.getElementById('pick');
+  if(!window.THREE){load.textContent='3D 程式庫未能載入，請檢查網絡連線並重新整理頁面。';return;}
+  load.remove();
+
+  // Populate AP table
+  const tbody=document.querySelector('#apTable tbody');
+  Object.entries(AP_DATA).forEach(([k,d])=>{
+    const hex='#'+d.col.toString(16).padStart(6,'0');
+    const tr=document.createElement('tr');tr.className='clickable';
+    tr.innerHTML=`<td><span class="sw" style="background:${hex}"></span><strong>${k}</strong></td><td>${d.name}</td><td class="num">${d.w} × ${d.h}</td><td class="num">${d.d} mm</td><td>${d.hi?'<span class="tag-hi">'+d.stiff+'</span>':d.stiff}</td><td>${d.fix}</td><td class="num">${d.p1}</td><td class="num">${d.p2}</td><td><code>${d.dwg}</code></td>`;
+    tr.onclick=()=>{setMode('lib');selectAP(k);fig.scrollIntoView({behavior:'smooth',block:'center'});};
+    tbody.appendChild(tr);
+  });
+
+  const V3=THREE.Vector3;
+  const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  fig.appendChild(renderer.domElement);
+
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(34,1,20,250000);
+  const ctl=Orbit(cam,renderer.domElement);
+  const setBg=()=>{scene.background=new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--scene').trim()||'#e9eef0');};
+  setBg();
+
+  scene.add(new THREE.HemisphereLight(0xffffff,0x6e7880,0.92));
+  const dl1=new THREE.DirectionalLight(0xfffaf2,0.78);dl1.position.set(14000,24000,18000);scene.add(dl1);
+  const dl2=new THREE.DirectionalLight(0xd9e8ff,0.42);dl2.position.set(-16000,12000,-16000);scene.add(dl2);
+  const dl3=new THREE.DirectionalLight(0xffffff,0.22);dl3.position.set(0,-10000,8000);scene.add(dl3);
+
+  const STD=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.52,metalness:0.12},o));
+  const mBrown=STD(0x8a5a3c,{roughness:0.42,metalness:0.25});
+  const mFrame=STD(0x4b4e52,{roughness:0.45,metalness:0.35});
+  const mStiff=STD(0xc4ccd2,{roughness:0.35,metalness:0.55});
+  const mStud=STD(0xe6ecf0,{roughness:0.25,metalness:0.75});
+  const mSub=STD(0x2c9c9e,{roughness:0.42,metalness:0.45});
+  const mBkSteel=STD(0xf59e0b,{roughness:0.38,metalness:0.35});
+  const mBkRc=STD(0xef4444,{roughness:0.38,metalness:0.3});
+  const mMainSteel=STD(0x5b6770,{roughness:0.45,metalness:0.55});
+  const mDiag=STD(0x3f4c56,{roughness:0.4,metalness:0.6});
+  const mCon=STD(0xb8b5ad,{roughness:0.86,transparent:true,opacity:0.88});
+  const mSeal=STD(0x2b2e32,{roughness:0.75});
+  const mBacker=STD(0xd8d8d0,{roughness:0.85});
+  const mPVC=STD(0x222222,{roughness:0.6});
+  const mLED=new THREE.MeshBasicMaterial({color:0xffd27a});
+  const mPerspex=STD(0xfdfbf2,{roughness:0.2,transparent:true,opacity:0.62});
+  const mHoney=STD(0x45494e,{roughness:0.65});
+  const mBacking=STD(0xf3f3ee,{roughness:0.4});
+  const mFab=STD(0xeae6d8,{roughness:0.6,transparent:true,opacity:0.85});
+  const mGrille=STD(0xb89a62,{roughness:0.42,metalness:0.38});
+  const edgeMat=new THREE.LineBasicMaterial({color:0x1b242a,transparent:true,opacity:0.34});
+  const edgeSoft=new THREE.LineBasicMaterial({color:0x1b242a,transparent:true,opacity:0.18});
+
+  // Per-AP materials (cloned on demand so transparency & color-by-AP toggle cleanly)
+  const apColorMats={};
+  Object.entries(AP_DATA).forEach(([k,d])=>{
+    apColorMats[k]=STD(d.col,{roughness:0.44,metalness:0.22});
+  });
+
+  const addEdge=(m,mat=edgeMat)=>{m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,25),mat));};
+  const tagPick=(obj,info)=>{obj.traverse(c=>{if(c.isMesh)c.userData.pick=info;});};
+
+  function boxMesh(w,h,d,mat,parent,x=0,y=0,z=0,edge=true){
+    const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+    m.position.set(x,y,z);parent.add(m);if(edge)addEdge(m);return m;
+  }
+  function cylMesh(r,h,mat,parent,x=0,y=0,z=0,rx=0,ry=0,rz=0){
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,12),mat);
+    m.position.set(x,y,z);m.rotation.set(rx,ry,rz);parent.add(m);return m;
+  }
+  function prism(path,s0,s1,y0,y1,n0,n1,mat,parent,edge=true){
+    const f0=typeof y0==='function'?y0:()=>y0,f1=typeof y1==='function'?y1:()=>y1,out=[];
+    path.segs.forEach((sg,i)=>{
+      const a=Math.max(s0,sg.s),b=Math.min(s1,sg.s+sg.len);if(b-a<0.5)return;
+      const ma=(a===sg.s&&s0<sg.s)?-1:0,mb=(b===sg.s+sg.len&&s1>sg.s+sg.len)?1:0;
+      const A0=path.pt(i,a,n0,ma),A1=path.pt(i,a,n1,ma),B0=path.pt(i,b,n0,mb),B1=path.pt(i,b,n1,mb);
+      const ya0=f0(a),ya1=f1(a),yb0=f0(b),yb1=f1(b);
+      const pts=[[A0.x,ya0,A0.z],[B0.x,yb0,B0.z],[B1.x,yb0,B1.z],[A1.x,ya0,A1.z],[A0.x,ya1,A0.z],[B0.x,yb1,B0.z],[B1.x,yb1,B1.z],[A1.x,ya1,A1.z]];
+      const idx=[0,2,1,0,3,2,4,5,6,4,6,7,3,7,6,3,6,2,0,1,5,0,5,4,0,4,7,0,7,3,1,2,6,1,6,5];
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pts.flat(),3));g.setIndex(idx);
+      const ng=g.toNonIndexed();ng.computeVertexNormals();
+      const mesh=new THREE.Mesh(ng,mat);parent.add(mesh);if(edge)addEdge(mesh);out.push(mesh);
+    });
+    return out;
+  }
+  function rod(A,B,w,h,mat,parent){
+    const len=A.distanceTo(B);if(len<1)return null;
+    const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,len),mat);
+    m.position.copy(A).add(B).multiplyScalar(0.5);m.lookAt(B);parent.add(m);addEdge(m);return m;
+  }
+
+  // Helper to build a single clickable, explodable cladding panel along a straight path segment,
+  // with real 20mm joint gap + folded tray thickness + rear AL01 stiffeners!
+  const Y0=9.55,L=m=>(m-Y0)*1000;
+  function makeCladPanel(P,path,apCode,s0,s1,y0,y1,n0,n1,exDir,exDist,locNote,bkNote,isDark=false){
+    const d=AP_DATA[apCode];
+    const grp=new THREE.Group();P.cladGrp.add(grp);
+    const gap=10; // half of 20mm joint on each side
+    const sa=s0+gap,sb=s1-gap;
+    if(sb-sa<20)return grp;
+    const f0=typeof y0==='function'?y0:()=>y0,f1=typeof y1==='function'?y1:()=>y1;
+    const w=Math.round(s1-s0),h=Math.round(Math.max(f1(sa)-f0(sa),f1(sb)-f0(sb)));
+    const info={
+      code:`${apCode} · ${d.name}`,
+      loc:locNote,
+      size:`${w} × ${h} × 3mm（折邊 ${d.d}mm）`,
+      stiff:`AL01 ${d.stiff}`,
+      fix:`${d.fix}${bkNote?'；鋼碼：'+bkNote:''}`,
+      dwg:`KL82/-/ALC/S/${d.dwg}`,
+      note:d.note
+    };
+    const mat=apColorMats[apCode];
+    const meshes=prism(path,sa,sb,y0,y1,n0,n1,mat,grp,true);
+    meshes.forEach(m=>{
+      m.userData.apCode=apCode;
+      m.userData.realMat=isDark?mFrame:mBrown;
+      m.userData.pick=info;
+      P.cladMeshes.push(m);
+    });
+    // Rear AL01 stiffeners (40x65x40x3 hat section simplified as 40 deep x 30 wide rib on back face n0)
+    if(d.sPitch>0&&h>300){
+      const sg=new THREE.Group();grp.add(sg);P.stiffGroups.push(sg);
+      const span=sb-sa-120;
+      const cnt=Math.max(1,Math.floor(span/d.sPitch));
+      for(let i=0;i<=cnt;i++){
+        const sc=sa+60+(cnt>0?span*(i/cnt):0);
+        const yBot=f0(sc)+70,yTop=f1(sc)-70;
+        if(yTop-yBot<120)continue;
+        const sm=prism(path,sc-16,sc+16,yBot,yTop,n0-40,n0,mStiff,sg,false);
+        sm.forEach(m=>m.userData.pick={
+          code:`AL01 · 40×65×40×3 鋁加勁骨`,
+          loc:`${locNote}（${apCode} 背面）`,
+          size:`40×65×40×3mm · 間距 ${d.stiff}`,
+          stiff:'3003-H14 鋁屈件',
+          fix:'M6 鋁螺柱（5754-H14）拉弧螺柱焊 @300 c/c max',
+          dwg:`KL82/-/ALC/S/${d.dwg}`,
+          note:'設於 3mm 鋁板背面抵抗 4.1 kPa 風荷載'
+        });
+      }
+    }
+    grp.userData.exVec=exDir.clone().normalize();
+    grp.userData.exDist=exDist;
+    P.explodables.push(grp);
+    return grp;
+  }
+
+  // Helper to add sub-frame steel ST member
+  function addSub(P,path,stCode,s0,s1,y0,y1,n0,n1,loc,spec){
+    const ms=prism(path,s0,s1,y0,y1,n0,n1,mSub,P.subGrp,true);
+    const info={code:`${stCode} · 鋁板次鋼架`,loc,size:spec,stiff:'熱浸鍍鋅 HDG ≥85µm',fix:'3mm / 4mm F.W. 燒焊至鋼碼或主鋼架；鋁接觸面墊 PVC',dwg:'EL-01a / EL-02 / D-01~04',note:'鋁板接縫底龍骨，接 M5 S.S. 機牙螺絲 @300 c/c'};
+    ms.forEach(m=>m.userData.pick=info);
+    return ms;
+  }
+
+  // Helper to add bracket BK marker
+  function addBk(P,path,bkCode,s,y,n0,n1,isRc,loc,spec,dwg){
+    const w=bkCode==='BK2a'?150:bkCode==='BK6'?150:120;
+    const h=bkCode==='BK2a'?150:bkCode==='BK6'?100:75;
+    const ms=prism(path,s-w/2,s+w/2,y-h/2,y+h/2,n0,n1,isRc?mBkRc:mBkSteel,P.bkGrp,true);
+    const info={code:`${bkCode} · 鋼碼`,loc,size:spec,stiff:isRc?'接 200mm R.C. 牆／樑':'接 200×100×8 主鋼架',fix:isRc?'2× Hilti HST3-R M8 錨栓 + 3mm F.W.':'4mm / 6mm F.W. + M6 S.S. 通心螺絲',dwg,note:isRc?'異種金屬／石屎接觸面須髹瀝青漆':'燒焊後補塗兩層富鋅底漆'};
+    ms.forEach(m=>m.userData.pick=info);
+    return ms;
+  }
+
+  // =========================================================================
+  // BUILD PANEL 1 — Tonkin Street (Block B 1/F) — EL-01 / EL-01a / P-01 / S-01~03
+  // =========================================================================
+  const MODES={};
+  (()=>{
+    const SB=12362,SE=SB+3440,ang=58*Math.PI/180;
+    const raw=[[0,0],[SB,0],[SB+3440*Math.cos(ang),3440*Math.sin(ang)]];
+    const cx=(raw[0][0]+raw[2][0])/2,cz=(raw[0][1]+raw[2][1])/2;
+    const path=Path(raw.map(p=>[p[0]-cx,p[1]-cz]));
+    const root=new THREE.Group();scene.add(root);
+    const P={
+      code:'P1',root,path,cladGrp:new THREE.Group(),subGrp:new THREE.Group(),bkGrp:new THREE.Group(),
+      mainGrp:new THREE.Group(),rcGrp:new THREE.Group(),
+      cladMeshes:[],stiffGroups:[],explodables:[]
+    };
+    [P.cladGrp,P.subGrp,P.bkGrp,P.mainGrp,P.rcGrp].forEach(g=>root.add(g));
+
+    const FS=4572,FE=FS+6860,COL0=SE-1000,COL1=SE,FAS0=3572+1050;
+    const posts=[[FS,FS+105],[FS+2255,FS+2360],[FS+4500,FS+4610],[FE-110,FE]];
+    const top=s=>s<=SB?L(16.05)+(s-FAS0)/(SB-FAS0)*500:L(16.55)-(s-SB)/(SE-SB)*500;
+    const bandTop=s=>s<FS?L(12.00):s<FE?L(11.55):L(11.90);
+    const bandBot=s=>s<FS?L(10.60)-(s/FS)*260:L(10.34);
+    const nF0=path.frame(5000).n,nF1=path.frame(SB+500).n;
+    const nAt=s=>s<SB?nF0:nF1;
+
+    // 1) Lower band panels (13 bays: 3×AP1 + 1×AP4 + 6×AP2 + 3×AP4 + 13×AP11 + copings AP6)
+    const bW=[1143,1143,1143,1143,1184,1121,1125,1125,1152,1152,933,1220,1220];
+    const bAP=['AP1','AP1','AP1','AP4','AP2','AP2','AP2','AP2','AP2','AP2','AP4','AP4','AP4'];
+    let sx=0;
+    bW.forEach((w,i)=>{
+      const s0=sx,s1=Math.min(sx+w,COL0);sx+=w;
+      const ap=bAP[i],nv=nAt((s0+s1)/2);
+      const bk=i<4||i>=10?'BK5（頂）+ BK3（底）':'BK2a（框底）+ BK3（底）';
+      makeCladPanel(P,path,ap,s0,s1,s=>bandBot(s)+100,bandTop,45,75,nv,460,`Panel 1 下層第 ${i+1} 格`,bk);
+      makeCladPanel(P,path,'AP11',s0,s1,bandBot,s=>bandBot(s)+100,-55,75,new V3(0,-1,0),320,`Panel 1 下層底 LED 燈槽第 ${i+1} 格`,'BK3 + AL04');
+      // Concealed LED strip inside AP11
+      prism(path,s0+20,s1-20,s=>bandBot(s)-8,s=>bandBot(s)+8,35,68,mLED,P.cladGrp,false);
+      // Top coping AP6 where not under ad-box
+      if(i<4||i>=10){
+        makeCladPanel(P,path,'AP6',s0,s1,s=>bandTop(s)-20,s=>bandTop(s)+5,-225,75,new V3(0,1,0),340,`Panel 1 下層矮牆壓頂第 ${i+1} 格`,'BK5');
+      }
+      // Vertical ST1 behind panel joint
+      if(i>0)addSub(P,path,'ST1',s0-12.5,s0+12.5,bandBot(s0)+90,bandTop(s0)-10,18,43,`下層分格縫 @ s=${Math.round(s0)}`,'25×25×3 G.M.S. SHS（連續）');
+    });
+
+    // 2) Upper Fascia (AP4 left 1300 + 5×AP1 @1084 + 2×AP1 @1210 + AP12 LED soffits + AP6 copings)
+    makeCladPanel(P,path,'AP4',FAS0,FAS0+1300,L(14.655),top,45,75,nF0,480,'Panel 1 上層左端轉角鋁板眉（1300 闊）','ST1 焊至主鋼架');
+    makeCladPanel(P,path,'AP6',FAS0,FAS0+1300,s=>top(s)-20,s=>top(s)+5,-225,75,new V3(0,1,0),380,'Panel 1 上層眉壓頂（左）','ST1');
+    const fJ=[FAS0+1300];for(let k=1;k<=5;k++)fJ.push(FAS0+1300+1084*k);fJ.push(SB+1210,SB+2420);
+    for(let i=0;i<fJ.length-1;i++){
+      const s0=fJ[i],s1=Math.min(fJ[i+1],COL0),nv=nAt((s0+s1)/2);
+      makeCladPanel(P,path,'AP1',s0,s1,L(15.25)+95,top,45,75,nv,480,`Panel 1 上層鋁板眉第 ${i+1} 格`,'ST1 焊至鋼桁架');
+      makeCladPanel(P,path,'AP12',s0,s1,L(15.25),L(15.25)+95,-62,75,new V3(0,-1,0),340,`Panel 1 上層眉底 LED 燈槽第 ${i+1} 格`,'ST1');
+      makeCladPanel(P,path,'AP6',s0,s1,s=>top(s)-20,s=>top(s)+5,-225,75,new V3(0,1,0),380,`Panel 1 上層眉壓頂第 ${i+2} 格`,'ST1');
+      makeCladPanel(P,path,'AP9',s0,s1,L(15.25),L(15.25)+100,-225,-195,nv.clone().negate(),380,`Panel 1 上層眉背底收口第 ${i+1} 格`,'ST1');
+      prism(path,s0+20,s1-20,L(15.25)-8,L(15.25)+8,35,68,mLED,P.cladGrp,false);
+      // Rear AP1 cladding on fascia back
+      makeCladPanel(P,path,'AP1',s0,s1,L(15.25)+100,top,-225,-195,nv.clone().negate(),440,`Panel 1 上層鋁板眉背面第 ${i+1} 格`,'ST1');
+      addSub(P,path,'ST1',s0-12.5,s0+12.5,L(15.25)+20,top(s0)-20,18,43,`上層眉直縫龍骨 @ s=${Math.round(s0)}`,'25×25×3 G.M.S. SHS');
+    }
+
+    // 3) Right 1000W Column (AP2 base + 2×AP3 stacked wrap + rear AP3 + AP6 cap + ST11 + BK4)
+    makeCladPanel(P,path,'AP2',COL0,COL1,L(10.34),L(11.90),45,75,nF1,460,'Panel 1 右側 1000 柱底板','BK4 + ST5');
+    makeCladPanel(P,path,'AP3',COL0,COL1,L(11.90),L(14.15),-75,75,nF1,480,'Panel 1 右側 1000 柱中段 U 形包板（正面）','ST11 + BK4');
+    makeCladPanel(P,path,'AP3',COL0,COL1,L(14.15),top,-75,75,nF1,480,'Panel 1 右側 1000 柱上段 U 形包板（正面）','ST11 + 主鋼架');
+    makeCladPanel(P,path,'AP3',COL0,COL1,L(11.90),top,-225,-75,nF1.clone().negate(),480,'Panel 1 右側 1000 柱 U 形包板（背面）','ST11');
+    makeCladPanel(P,path,'AP6',COL0,COL1,s=>top(s)-20,s=>top(s)+5,-225,75,new V3(0,1,0),380,'Panel 1 右柱頂壓頂','ST1');
+
+    // 4) Ad-box surround cladding: AL02/AL03 frames, AP7 left wrap, AP8 trims, AP10/AP13/AP14/AP15
+    const rails=[[L(11.55),L(11.655)],[L(13.055),L(13.155)],[L(14.545),L(14.655)]];
+    // AL02 / AL03 extruded frame (front 150 zone)
+    posts.forEach(([a,b],pi)=>{
+      const ms=prism(path,a,b,rails[0][0],rails[2][1],-75,75,mFrame,P.cladGrp,true);
+      ms.forEach(m=>m.userData.pick={code:'AL02 · 150×100 廣告鋁框（直柱）',loc:`Panel 1 廣告框第 ${pi+1} 柱`,size:'150×100mm（6063-T6，深灰 NCS S 6000-N）',stiff:'擠壓鋁框',fix:'經 BK2（ST2 + M6 通心螺絲）固定於主鋼架',dwg:'EL-01 / D-03 #1/#2',note:'外圍接 AP8 收口條；背面接 ST10 / AP15'});
+    });
+    rails.forEach(([y0,y1],ri)=>{
+      const code=ri===1?'AL03':'AL02';
+      const ms=prism(path,FS,FE,y0,y1,-75,75,mFrame,P.cladGrp,true);
+      ms.forEach(m=>m.userData.pick={code:`${code} · 150×100 廣告鋁框（橫框）`,loc:`Panel 1 廣告框${ri===0?'底橫':ri===1?'中橫':'頂橫'}`,size:'150×100mm（6063-T6，深灰 NCS S 6000-N）',stiff:'擠壓鋁框',fix:ri===0?'BK2a 重型承托碼':'BK2 固定碼',dwg:'EL-01 / D-01 #2/#3/#4',note:'夾持正面拉力布鋁框'});
+    });
+    // Left side return AP7 (2 stacked panels covering full 500 box left return)
+    makeCladPanel(P,path,'AP7',FS-35,FS,L(11.55),L(13.155),-425,75,new V3(-1,0,0),420,'Panel 1 廣告框左端回板（下）','ST1 + AL07',true);
+    makeCladPanel(P,path,'AP7',FS-35,FS,L(13.155),L(14.655),-425,75,new V3(-1,0,0),420,'Panel 1 廣告框左端回板（上）','ST1 + AL07',true);
+    // AP8 trims along ad-box bottom & middle
+    makeCladPanel(P,path,'AP8',FS,FS+2255,L(11.52),L(11.56),-45,75,nF0,360,'Panel 1 廣告框底收口條（左）','M5 S.S. → AL02',true);
+    makeCladPanel(P,path,'AP8',FS+2360,FE,L(11.52),L(11.56),-45,75,nF0,360,'Panel 1 廣告框底收口條（中／右）','M5 S.S. → AL02',true);
+    // AP10 deep surround in upper middle/right bays + AP13/AP14 post covers + AL06 verticals
+    for(let bi=1;bi<=2;bi++){
+      const s0=posts[bi][1],s1=posts[bi+1][0];
+      makeCladPanel(P,path,'AP10',s0,s1,L(13.155),L(13.21),-425,75,new V3(0,1,0),280,`Panel 1 上層第 ${bi+1} 格 500 深底板`,'ST4',true);
+      makeCladPanel(P,path,'AP13',s0,s1,L(14.545),L(14.655),-55,75,new V3(0,1,0),320,`Panel 1 廣告框頂前包板（第 ${bi+1} 格）`,'ST4',true);
+      makeCladPanel(P,path,'AP14',s0,s1,L(14.545),L(14.655),-320,-100,new V3(0,1,0),320,`Panel 1 廣告框頂後蓋板（第 ${bi+1} 格）`,'ST4',true);
+    }
+    // AP13 / AP14 on right two vertical posts + AP15 rear post cover
+    [2,3].forEach(pi=>{
+      const [a,b]=posts[pi];
+      makeCladPanel(P,path,'AP13',a,b,L(11.55),L(14.655),-55,75,nF0,380,`Panel 1 第 ${pi+1} 直柱前包板`,'ST4',true);
+      makeCladPanel(P,path,'AP14',a,b,L(11.55),L(14.655),-340,-120,nF0.clone().negate(),380,`Panel 1 第 ${pi+1} 直柱後蓋板`,'ST4',true);
+    });
+    makeCladPanel(P,path,'AP15',posts[1][0],posts[1][1],L(11.55),L(14.655),-425,-290,nF0.clone().negate(),420,'Panel 1 中柱背槽蓋（ST10 外）','ST10',true);
+    // AL06 decorative verticals
+    [posts[1][1]+270,posts[2][0]-310,posts[3][0]-310].forEach(x=>{
+      const ms=prism(path,x,x+40,L(13.155),L(14.545),-30,70,mFrame,P.cladGrp,true);
+      ms.forEach(m=>m.userData.pick={code:'AL06 · 100×40×3 鋁通直條',loc:'Panel 1 上層格裝飾直條',size:'100×40×3mm（6063-T6，深灰）',stiff:'擠壓鋁通',fix:'頂底用 AL05（75×50×5 鋁角 L=90）+ M6 螺絲固定',dwg:'EL-01 / D-01 #6/#7',note:'距柱邊 270mm'});
+    });
+    // Light grille reference between ad-box and right column
+    for(let s=FE+120;s<COL0-40;s+=225)prism(path,s,s+50,L(11.90),L(15.25),-50,75,mGrille,P.mainGrp,false);
+
+    // 5) Sub-frame ST members per EL-01a
+    // Horizontal ST1 continuous runners (lower band top & bottom, fascia top & bottom)
+    addSub(P,path,'ST1',0,COL0,L(10.42),L(10.445),15,40,'Panel 1 下層底橫龍骨（接 BK3）','25×25×3 G.M.S. SHS（連續）');
+    addSub(P,path,'ST1',0,FS,L(11.94),L(11.965),15,40,'Panel 1 左下層頂橫龍骨（接 BK5）','25×25×3 G.M.S. SHS（連續）');
+    addSub(P,path,'ST1',FS,FE,L(11.42),L(11.445),15,40,'Panel 1 廣告框下橫龍骨（接 BK3）','25×25×3 G.M.S. SHS（連續）');
+    addSub(P,path,'ST1',FE,COL0,L(11.84),L(11.865),15,40,'Panel 1 右下層頂橫龍骨（接 BK5）','25×25×3 G.M.S. SHS（連續）');
+    addSub(P,path,'ST1',FAS0,COL0,L(15.27),L(15.295),15,40,'Panel 1 上層鋁眉底橫龍骨','25×25×3 G.M.S. SHS（連續）');
+    addSub(P,path,'ST1',FAS0,COL0,s=>top(s)-60,s=>top(s)-35,15,40,'Panel 1 上層鋁眉頂橫龍骨','25×25×3 G.M.S. SHS（連續）');
+    // ST10 150x50x5 channels behind ad-box vertical posts & rails
+    posts.forEach(([a,b],i)=>addSub(P,path,'ST10',(a+b)/2-25,(a+b)/2+25,L(11.65),L(14.55),-410,-260,`Panel 1 廣告框第 ${i+1} 柱背槽鐵`,'150×50×5 G.M.S. 槽鐵（由 150×100×5 切出）'));
+    // ST4 angles along upper ad-box bays
+    addSub(P,path,'ST4',FS+105,FE-110,L(14.50),L(14.525),-40,-15,'Panel 1 廣告框頂托角','25×25×4 G.M.S. 角鐵（連續）');
+    // ST5 & ST11 on right 1000W column
+    addSub(P,path,'ST5',COL0+60,COL0+100,L(10.38),L(14.20),-40,0,'Panel 1 右柱左側直龍骨（接 BK4）','40×40×5 G.M.S. SHS');
+    addSub(P,path,'ST5',COL1-100,COL1-60,L(10.38),L(14.20),-40,0,'Panel 1 右柱右側直龍骨（接 BK4）','40×40×5 G.M.S. SHS');
+    addSub(P,path,'ST11',COL0+20,COL0+60,L(11.90),top(COL0)-40,-120,-40,'Panel 1 右柱側向包板龍骨','40×80×4 G.M.S. RHS');
+    addSub(P,path,'ST11',COL1-60,COL1-20,L(11.90),top(COL1)-40,-120,-40,'Panel 1 右柱側向包板龍骨','40×80×4 G.M.S. RHS');
+
+    // 6) Steel Brackets BK2, BK2a, BK3, BK4, BK5 per EL-01a
+    for(let s=235;s<COL0-100;s+=600)addBk(P,path,'BK3',s,bandBot(s)+120,-20,25,true,`Panel 1 下層底 @ s=${s}`,'ST3 50×50×5 (L=150) + 2×Hilti M8','D-01 #4/#8');
+    for(let s=175;s<FS-100;s+=600)addBk(P,path,'BK5',s,L(11.95),-20,25,true,`Panel 1 左矮牆頂 @ s=${s}`,'ST3 50×50×5 (L=100) + ST1 + 2×Hilti M8','D-02 #6');
+    for(let s=FE+200;s<COL0-100;s+=550)addBk(P,path,'BK5',s,L(11.85),-20,25,true,`Panel 1 右矮牆頂 @ s=${s}`,'ST3 50×50×5 (L=100) + ST1 + 2×Hilti M8','D-02 #6');
+    for(let s=FS+225;s<FE-100;s+=850)addBk(P,path,'BK2a',s,L(11.55),-225,-75,false,`Panel 1 廣告框底 @ s=${s}`,'ST9 150×75×10 (L=150) + 5mm 加勁 + ST2','D-01 #4 / D-04 #6');
+    [L(13.10),L(14.58)].forEach(y=>{
+      [FS+225,FS+1075,FS+1925].forEach(s=>addBk(P,path,'BK2',s,y,-225,-75,false,`Panel 1 廣告框左格 @ s=${s}`,'ST2 25×50×4 (L=100) + M6 通心螺絲','D-01 #2/#3'));
+    });
+    [L(10.55),L(11.15),L(11.75),L(12.35)].forEach(y=>{
+      addBk(P,path,'BK4',COL0+80,y,-60,0,true,'Panel 1 右柱左 @ +'+((y/1000)+Y0).toFixed(2),'ST3 50×50×5 (L=150) + 2×Hilti M8×75 + ST5','D-04 #4/#5');
+      addBk(P,path,'BK4',COL1-80,y,-60,0,true,'Panel 1 右柱右 @ +'+((y/1000)+Y0).toFixed(2),'ST3 50×50×5 (L=150) + 2×Hilti M8×75 + ST5','D-04 #4/#5');
+    });
+
+    // 7) Main Steel Frame (200x100x8 RHS + site diagonals 散通2/3 per ASF-101 as reference)
+    posts.forEach(([a,b])=>prism(path,(a+b)/2-50,(a+b)/2+50,L(11.55),L(15.25)+100,-425,-225,mMainSteel,P.mainGrp,true));
+    [11.60,13.105,14.60].forEach(c=>prism(path,FS,FE,L(c-0.05),L(c+0.05),-425,-225,mMainSteel,P.mainGrp,false));
+    // Back props
+    posts.forEach(([a,b])=>{
+      const c=(a+b)/2;
+      prism(path,c-50,c+50,L(14.55),L(14.75),-2325,-425,mMainSteel,P.mainGrp,false);
+      prism(path,c-50,c+50,L(11.35),L(14.75),-2325,-2225,mMainSteel,P.mainGrp,false);
+      rod(path.at(c,-2225,L(11.45)),path.at(c,-425,L(14.65)),80,80,mMainSteel,P.mainGrp);
+    });
+    // Site diagonals 散通2 / 散通3 (80x80x6.3 SHS in rear steel line n -325)
+    [[2,0,'/'],[0,0,'\\'],[0,1,'/']].forEach(([bi,ri,dg])=>{
+      const s0=posts[bi][1],s1=posts[bi+1][0],y0=rails[ri][1],y1=rails[ri+1][0];
+      const up=dg==='/',ms=rod(path.at(s0+40,-325,up?y0+60:y1-60),path.at(s1-40,-325,up?y1-60:y0+60),80,80,mDiag,P.mainGrp);
+      if(ms)ms.userData.pick={code:(ri===1?'散通3':'散通2')+' · 80×80×6.3 方通斜撐（現場）',loc:'Panel 1 主鋼架（ASF-101）',size:'B4 80×80×6.3 SHS，收於 C1 直柱',stiff:'已批主結構（不可改動）',fix:'兩端斜切焊於 C1 柱（位於後排鐵架中線）',dwg:'ASF-101 / ASF-108',note:'請核對 ST10 / BK2a 與後排鐵架實際前後距離'};
+    });
+    // Fascia truss reference
+    prism(path,FAS0,COL0,L(15.32),L(15.40),-125,-45,mMainSteel,P.mainGrp,false);
+    prism(path,FAS0,COL0,s=>top(s)-120,s=>top(s)-40,-125,-45,mMainSteel,P.mainGrp,false);
+
+    // 8) R.C. Structure reference (200mm wall + beam + podium slab)
+    prism(path,0,COL0,L(9.55),bandTop,-200,0,mCon,P.rcGrp,true);
+    prism(path,0,COL0,L(9.55),L(10.34),-650,0,mCon,P.rcGrp,false);
+    prism(path,0,COL0,L(11.20),L(11.35),-3600,-200,mCon,P.rcGrp,false);
+
+    const fd=path.frame((FS+FE)/2),C=path.at((FS+COL1)/2,0,L(13.0));
+    P.hud='<b>Panel 1 · 東京街 Tonkin St（Block B 1/F）</b><br>鋁板分格按 <code>EL-01 / P-01</code> · 次鋼架及鋼碼按 <code>EL-01a</code><br>共 10 款主要板型（AP1–4, 6–8, 10–15）· 鋼碼 BK2 / BK2a / BK3 / BK4 / BK5<br>點「爆炸展開」可睇板背 AL01 加勁骨及 ST 龍骨';
+    P.views=()=>{
+      const d=fd.d,n=fd.n,up=new V3(0,1,0),add=(...a)=>a.reduce((p,[v,k])=>p.addScaledVector(v,k),C.clone());
+      return{
+        iso:[add([n,17500],[d,6500],[up,4200]),C],
+        front:[add([n,21000],[up,400]),C],
+        back:[add([n,-13500],[d,-5000],[up,4500]),C],
+        sec:[path.at(-4500,-800,L(13.2)),path.at(FS+1800,-200,L(12.8))],
+        top:[add([up,25000],[n,40]),C]
+      };
+    };
+    P.labels=()=>[
+      ['上層眉 AP1（@300）＋底燈槽 AP12',path.at(FAS0+3200,90,L(15.8))],
+      ['左角眉 AP4（AL01 @150 加密）',path.at(FAS0+650,90,L(15.4))],
+      ['天面壓頂 AP6（210 淨闊）',path.at(SB-600,0,L(16.55))],
+      ['右 1000 柱包板 AP3 ＋ ST11 / BK4',path.at(COL0+500,90,L(13.5))],
+      ['框左深回板 AP7（1215 深）',path.at(FS-20,-150,L(13.5))],
+      ['廣告框 AL02/03 ＋ BK2 / BK2a 碼',path.at(FS+2300,90,L(11.6))],
+      ['下層 AP2（框底）＋ LED 槽 AP11',path.at(FS+3400,90,L(10.8))],
+      ['下層 AP1 / AP4 ＋ BK3 / BK5 碼',path.at(2200,90,L(11.2))]
+    ];
+    MODES.p1=P;
+  })();
+
+  // =========================================================================
+  // BUILD PANEL 2 — Lai Chi Kok Road (Block A 1/F) — EL-02 / P-02 / S-04
+  // =========================================================================
+  (()=>{
+    const a=13*Math.PI/180,SA=6389,SB=SA+5680,SR=SB+1850,SC1=SR+345,SF0=SC1,SF1=SF0+2900,SEND=SF1+555;
+    const p1=[SA*Math.cos(a),SA*Math.sin(a)];
+    const raw=[[0,0],p1,[p1[0]+(SEND-SA),p1[1]]];
+    const cx=(raw[0][0]+raw[2][0])/2,cz=(raw[0][1]+raw[2][1])/2;
+    const path=Path(raw.map(p=>[p[0]-cx,p[1]-cz]));
+    const root=new THREE.Group();root.visible=false;scene.add(root);
+    const P={
+      code:'P2',root,path,cladGrp:new THREE.Group(),subGrp:new THREE.Group(),bkGrp:new THREE.Group(),
+      mainGrp:new THREE.Group(),rcGrp:new THREE.Group(),
+      cladMeshes:[],stiffGroups:[],explodables:[]
+    };
+    [P.cladGrp,P.subGrp,P.bkGrp,P.mainGrp,P.rcGrp].forEach(g=>root.add(g));
+
+    const SU=SB-300; // left column of upper feature (300W + 1850 recess + 345 + 2900 + 555 = 5950)
+    const top=s=>L(15.10)-(s-SU)/(SEND-SU)*400;
+    const bot=s=>s<SA?L(10.45)-(s/SA)*110:L(10.34);
+    const n0=path.frame(2000).n,n1=path.frame(SA+2000).n;
+    const nAt=s=>s<SA?n0:n1;
+
+    // 1) Left sloping band: 6×AP1 (@1065) + AP11 + AP6
+    for(let i=0;i<6;i++){
+      const s0=i*1065,s1=Math.min((i+1)*1065,SA);
+      makeCladPanel(P,path,'AP1',s0,s1,s=>bot(s)+100,L(12.30),45,75,n0,460,`Panel 2 左斜段第 ${i+1} 格`,'BK5（頂）+ BK3（底）');
+      makeCladPanel(P,path,'AP11',s0,s1,bot,s=>bot(s)+100,-55,75,new V3(0,-1,0),320,`Panel 2 左斜段底 LED 槽第 ${i+1} 格`,'BK3 + AL04');
+      makeCladPanel(P,path,'AP6',s0,s1,L(12.28),L(12.31),-225,75,new V3(0,1,0),340,`Panel 2 左斜段壓頂第 ${i+1} 格`,'BK5');
+      prism(path,s0+20,s1-20,s=>bot(s)-8,s=>bot(s)+8,35,68,mLED,P.cladGrp,false);
+      if(i>0)addSub(P,path,'ST1',s0-12.5,s0+12.5,bot(s0)+90,L(12.28),18,43,`左斜段分格縫 @ s=${s0}`,'25×25×3 G.M.S. SHS');
+    }
+    // 2) Flat band: 5×AP4 (@1136, @150 c/c stiffeners!) + AP11 + AP6
+    for(let i=0;i<5;i++){
+      const s0=SA+i*1136,s1=Math.min(SA+(i+1)*1136,SB);
+      makeCladPanel(P,path,'AP4',s0,s1,L(10.44),L(12.30),45,75,n1,460,`Panel 2 平段加強板第 ${i+1} 格`,'BK5（頂）+ BK3（底）');
+      makeCladPanel(P,path,'AP11',s0,s1,L(10.34),L(10.44),-55,75,new V3(0,-1,0),320,`Panel 2 平段底 LED 槽第 ${i+1} 格`,'BK3');
+      makeCladPanel(P,path,'AP6',s0,s1,L(12.28),L(12.31),-225,75,new V3(0,1,0),340,`Panel 2 平段壓頂第 ${i+1} 格`,'BK5');
+      prism(path,s0+20,s1-20,L(10.34)-8,L(10.34)+8,35,68,mLED,P.cladGrp,false);
+      addSub(P,path,'ST1',s0-12.5,s0+12.5,L(10.44),L(12.28),18,43,`平段分格縫 @ s=${s0}`,'25×25×3 G.M.S. SHS');
+    }
+    // 3) Recessed 1850W bay (SB..SR): left 300W×1025D AP19 return fin + 2×AP5 shelf + 2×AP2 front + AP18 back wall + AP11
+    makeCladPanel(P,path,'AP19',SU,SB,L(12.30),L(13.685),-225,75,n1,480,'Panel 2 凹位左柱 AP19（正面 300 闊）','ST5 + ST12');
+    makeCladPanel(P,path,'AP19',SU,SB,L(12.30),L(13.685),-1025,-225,new V3(-1,0,0),440,'Panel 2 左翼 1025 深回板 AP19','ST12 50×50×5');
+    makeCladPanel(P,path,'AP5',SB,SB+925,L(12.18),L(12.30),-1025,75,new V3(0,1,0),340,'Panel 2 凹位平台板 AP5（左）','ST5 + ST6');
+    makeCladPanel(P,path,'AP5',SB+925,SR,L(12.18),L(12.30),-1025,75,new V3(0,1,0),340,'Panel 2 凹位平台板 AP5（右）','ST5 + ST6');
+    makeCladPanel(P,path,'AP2',SB,SB+925,L(10.44),L(12.18),45,75,n1,460,'Panel 2 凹位下牆板 AP2（左）','BK3');
+    makeCladPanel(P,path,'AP2',SB+925,SR,L(10.44),L(12.18),45,75,n1,460,'Panel 2 凹位下牆板 AP2（右）','BK3');
+    makeCladPanel(P,path,'AP18',SB+20,SR-20,L(10.44),L(12.18),-1025,-960,n1.clone().negate(),380,'Panel 2 凹位背牆板 AP18（@150 加密）','BK3 + AL07');
+    makeCladPanel(P,path,'AP11',SB,SR,L(10.34),L(10.44),-55,75,new V3(0,-1,0),320,'Panel 2 凹位底 LED 槽 AP11','BK3');
+
+    // 4) Upper Fascia (5×AP1 @1084 + 1×AP19 @555 + AP12 LED soffits + AP6 copings)
+    for(let i=0;i<5;i++){
+      const s0=SU+i*1084,s1=s0+1084;
+      makeCladPanel(P,path,'AP1',s0,s1,L(13.685)+95,top,45,75,n1,480,`Panel 2 上層鋁眉第 ${i+1} 格`,'ST1 焊至主鋼架');
+      makeCladPanel(P,path,'AP1',s0,s1,L(13.685)+95,top,-225,-195,n1.clone().negate(),440,`Panel 2 上層鋁眉背面第 ${i+1} 格`,'ST1');
+      makeCladPanel(P,path,'AP12',s0,s1,L(13.685),L(13.685)+95,-62,75,new V3(0,-1,0),340,`Panel 2 上層眉底 LED 槽第 ${i+1} 格`,'ST1');
+      makeCladPanel(P,path,'AP6',s0,s1,s=>top(s)-20,s=>top(s)+5,-225,75,new V3(0,1,0),380,`Panel 2 上層眉壓頂第 ${i+1} 格`,'ST1');
+      prism(path,s0+20,s1-20,L(13.685)-8,L(13.685)+8,35,68,mLED,P.cladGrp,false);
+      addSub(P,path,'ST1',s0-12.5,s0+12.5,L(13.70),top(s0)-20,18,43,`P2 上層眉直縫龍骨 @ s=${Math.round(s0)}`,'25×25×3 G.M.S. SHS');
+    }
+    // 5) Middle 345W column & Right 555W column (AP19 stacked)
+    makeCladPanel(P,path,'AP19',SR,SC1,L(10.34),L(13.685),-225,75,n1,480,'Panel 2 中柱 AP19（345 闊）','ST1 + ST5');
+    makeCladPanel(P,path,'AP19',SF1,SEND,L(10.34),L(11.925),-225,75,n1,480,'Panel 2 右柱 AP19 下段（555 闊）','ST1 + BK6');
+    makeCladPanel(P,path,'AP19',SF1,SEND,L(11.925),L(13.405),-225,75,n1,480,'Panel 2 右柱 AP19 中段（555 闊）','ST1 + 主鋼架');
+    makeCladPanel(P,path,'AP19',SF1,SEND,L(13.405),top,-225,75,n1,480,'Panel 2 右柱 AP19 上段（555 闊）','ST1 + 主鋼架');
+    makeCladPanel(P,path,'AP6',SF1,SEND,s=>top(s)-20,s=>top(s)+5,-225,75,new V3(0,1,0),380,'Panel 2 右柱頂壓頂 AP6','ST1');
+
+    // 6) Ad-box (2900W: SF0..SF1, +10.585 ~ +13.685) — AL02/AL03 + AP8 + AP6/AP11 base + AP16 rear covers
+    [[SF0,SF0+105],[SF1-105,SF1]].forEach(([a,b],pi)=>{
+      const ms=prism(path,a,b,L(10.585),L(13.685),-75,75,mFrame,P.cladGrp,true);
+      ms.forEach(m=>m.userData.pick={code:'AL02 · 150×100 廣告鋁框（直柱）',loc:`Panel 2 廣告框${pi===0?'左柱':'右柱'}`,size:'150×100mm（6063-T6，深灰）',stiff:'擠壓鋁框',fix:'BK2（ST2 + M6 通心螺絲）',dwg:'EL-02 / D-04 #2/#3',note:'後方配 ST10 槽鐵及 AP16 全高背蓋'});
+      makeCladPanel(P,path,'AP16',a,b,L(10.585),L(13.685),-425,-300,n1.clone().negate(),420,`Panel 2 廣告框${pi===0?'左':'右'}柱背槽蓋 AP16`,'ST10',true);
+      addSub(P,path,'ST10',(a+b)/2-25,(a+b)/2+25,L(10.65),L(13.60),-405,-255,`Panel 2 廣告框柱背槽鐵`,'150×50×5 G.M.S. 槽鐵');
+    });
+    [[L(10.585),L(10.69)],[L(12.085),L(12.185)],[L(13.58),L(13.685)]].forEach(([y0,y1],ri)=>{
+      const ms=prism(path,SF0,SF1,y0,y1,-75,75,mFrame,P.cladGrp,true);
+      ms.forEach(m=>m.userData.pick={code:(ri===1?'AL03':'AL02')+' · 150×100 廣告鋁框',loc:`Panel 2 廣告框${ri===0?'底橫':ri===1?'中橫':'頂橫'}`,size:'150×100mm（6063-T6）',stiff:'擠壓鋁框',fix:ri===0?'BK2a 重型碼':'BK2 碼',dwg:'EL-02 / D-02 #1/#2',note:'夾持 2690 闊背光拉力布'});
+    });
+    makeCladPanel(P,path,'AP6',SF0,SF1,L(10.44),L(10.585),30,75,n1,360,'Panel 2 廣告框底座 AP6 / AP8','BK6（ST8 槽鐵）',false);
+    makeCladPanel(P,path,'AP11',SF0,SF1,L(10.34),L(10.44),-55,75,new V3(0,-1,0),320,'Panel 2 廣告框底 LED 槽 AP11','BK6 + AL04');
+    makeCladPanel(P,path,'AP8',SF0+105,SF1-105,L(12.05),L(12.09),-45,75,n1,360,'Panel 2 廣告框中橫收口條 AP8','M5 S.S. → AL03',true);
+
+    // 7) Sub-frame & Brackets per EL-02
+    addSub(P,path,'ST1',0,SEND,s=>bot(s)+80,s=>bot(s)+105,15,40,'Panel 2 下層底橫龍骨','25×25×3 G.M.S. SHS（連續）');
+    addSub(P,path,'ST1',0,SB,L(12.22),L(12.245),15,40,'Panel 2 下層頂橫龍骨','25×25×3 G.M.S. SHS（連續）');
+    addSub(P,path,'ST1',SU,SEND,L(13.70),L(13.725),15,40,'Panel 2 上層鋁眉底龍骨','25×25×3 G.M.S. SHS');
+    addSub(P,path,'ST5',SU+60,SU+100,L(12.30),top(SU)-50,-40,0,'Panel 2 左翼直龍骨 ST5','40×40×5 G.M.S. SHS');
+    for(let s=300;s<SR-100;s+=550)addBk(P,path,'BK3',s,bot(s)+120,-20,25,true,`Panel 2 下層底 @ s=${s}`,'ST3 50×50×5 (L=150) + 2×Hilti M8','D-01 #8');
+    for(let s=200;s<SB-100;s+=600)addBk(P,path,'BK5',s,L(12.25),-20,25,true,`Panel 2 矮牆頂 @ s=${s}`,'ST3 50×50×5 + ST1 + 2×Hilti M8','D-02 #6');
+    for(let s=SR+100;s<SEND-100;s+=600)addBk(P,path,'BK6',s,L(10.50),-20,25,true,`Panel 2 廣告框底 @ s=${s}`,'ST8 100×50 槽鐵 (L=150) + ST3 + 2×Hilti M8','D-02 #2 Sec A');
+    [SF0+350,(SF0+SF1)/2,SF1-350].forEach(s=>{
+      addBk(P,path,'BK2a',s,L(10.60),-225,-75,false,`Panel 2 廣告框底 @ s=${Math.round(s)}`,'ST9 150×75×10 (L=150) + ST2','D-02 #2');
+      [L(12.13),L(13.62)].forEach(y=>addBk(P,path,'BK2',s,y,-225,-75,false,`Panel 2 廣告框 @ s=${Math.round(s)}`,'ST2 25×50×4 + M6 通心螺絲','D-02 #1'));
+    });
+
+    // Main steel & R.C. context
+    [SU+150,SR+170,SF0+55,SF1-55,SEND-150].forEach(c=>prism(path,c-50,c+50,L(10.58),top(c)-60,-275,-75,mMainSteel,P.mainGrp,true));
+    prism(path,SU,SEND,L(13.70),L(13.80),-275,-75,mMainSteel,P.mainGrp,false);
+    prism(path,0,SEND,L(9.55),L(12.30),-200,0,mCon,P.rcGrp,true);
+    prism(path,0,SEND,L(9.55),L(10.34),-650,0,mCon,P.rcGrp,false);
+
+    const C=path.at(SEND*0.58,0,L(12.4)),fd=path.frame(SA+2000);
+    P.hud='<b>Panel 2 · 荔枝角道 Lai Chi Kok Rd（Block A 1/F）</b><br>鋁板分格及次鋼架按 <code>EL-02 / P-02 / S-04</code><br>左斜段 6×AP1 + 平段 5×AP4（@150）+ 凹位 AP5/AP18/AP19 + 右框 AP16<br>留意廣告框底改用 <b>BK6（ST8 100×50 槽鐵）</b>';
+    P.views=()=>{
+      const d=fd.d,n=fd.n,up=new V3(0,1,0),add=(...a)=>a.reduce((p,[v,k])=>p.addScaledVector(v,k),C.clone());
+      return{
+        iso:[add([n,19000],[d,-6000],[up,4200]),C],
+        front:[add([n,23000],[up,400]),C],
+        back:[add([n,-15000],[d,5000],[up,4800]),C],
+        sec:[path.at(SEND+5500,-600,L(12.8)),path.at(SF0,-200,L(12.4))],
+        top:[add([up,27000],[n,40]),C]
+      };
+    };
+    P.labels=()=>[
+      ['左斜段 6×AP1 ＋ 壓頂 AP6 ＋ BK5',path.at(3200,90,L(11.6))],
+      ['平段 5×AP4（AL01 @150 加密）',path.at(SA+2800,90,L(11.4))],
+      ['凹位平台 AP5 ＋ 1025 翼牆 AP19',path.at(SB+900,90,L(12.6))],
+      ['上層鋁眉 5×AP1 ＋ LED 槽 AP12',path.at(SU+2700,90,L(14.5))],
+      ['廣告框底 BK6（ST8 100×50 槽鐵）',path.at(SF0+1450,90,L(10.55))],
+      ['右柱 555 闊 AP19 包板',path.at(SF1+280,90,L(12.6))]
+    ];
+    MODES.p2=P;
+  })();
+
+  // =========================================================================
+  // MODE 3 — AP1 ~ AP19 Single-Panel Fabrication Inspector (1:1 mm scale)
+  // =========================================================================
+  const libRoot=new THREE.Group();libRoot.visible=false;scene.add(libRoot);
+  const libGrid=new THREE.GridHelper(4000,20,0x7d8a93,0xbac4ca);libGrid.position.y=-1200;libRoot.add(libGrid);
+  const libSlot=new THREE.Group();libRoot.add(libSlot);
+  let curAP='AP1',libFlipped=false;
+
+  // Hat stiffener AL01 (40x65x40x3mm omega profile) extruded along length L
+  function addAL01(parent,len,x,y,z,horiz=false){
+    const g=new THREE.Group();
+    // Web (65 wide, 3 thk at -40) + 2 legs (40 deep, 3 thk) + 2 feet (20 wide, 3 thk at 0)
+    const addBar=(bw,bh,bd,bx,by,bz)=>boxMesh(bw,bh,bd,mStiff,g,bx,by,bz,false);
+    if(!horiz){
+      addBar(65,len,3,0,0,-40);
+      addBar(3,len,40,-31,0,-20);addBar(3,len,40,31,0,-20);
+      addBar(22,len,3,-42,0,-1.5);addBar(22,len,3,42,0,-1.5);
+      // M6 welded aluminium stud bolts @300 c/c along both feet
+      for(let yy=-len/2+75;yy<=len/2-75;yy+=300){
+        cylMesh(4,16,mStud,g,-43,yy,-6,Math.PI/2,0,0);
+        cylMesh(4,16,mStud,g,43,yy,-6,Math.PI/2,0,0);
+      }
+    }else{
+      addBar(len,65,3,0,0,-40);
+      addBar(len,3,40,0,-31,-20);addBar(len,3,40,0,31,-20);
+      addBar(len,22,3,0,-42,-1.5);addBar(len,22,3,0,42,-1.5);
+      for(let xx=-len/2+75;xx<=len/2-75;xx+=300){
+        cylMesh(4,16,mStud,g,xx,-43,-6,Math.PI/2,0,0);
+        cylMesh(4,16,mStud,g,xx,43,-6,Math.PI/2,0,0);
+      }
+    }
+    g.position.set(x,y,z);
+    tagPick(g,{code:'AL01 · 40×65×40×3 鋁加勁骨',loc:`${curAP} 背面`,size:`40×65×40×3mm · 長度約 ${Math.round(len)}mm`,stiff:'EN AW-3003 H14',fix:'M6 鋁螺柱（5754-H14）拉弧螺柱焊 @300 c/c max',dwg:'KL82/-/ALC/S/GN-01',note:'兩側翼腳套入焊釘並以法蘭螺母鎖緊'});
+    parent.add(g);
+  }
+
+  function addAL07(parent,x,y,z,rotY=0){
+    const g=new THREE.Group();
+    boxMesh(34,59,3,mStiff,g,0,0,-17);
+    boxMesh(3,59,34,mStiff,g,-15.5,0,0);boxMesh(3,59,34,mStiff,g,15.5,0,0);
+    // 3x M5 screws
+    [-18,0,18].forEach(dy=>cylMesh(3,10,mStud,g,0,dy,-18,Math.PI/2,0,0));
+    g.position.set(x,y,z);g.rotation.y=rotY;
+    tagPick(g,{code:'AL07 · 34×59×34×3 鋁槽碼',loc:`${curAP} 邊位／轉角`,size:'34×59×34×3mm（L=15–25mm）',stiff:'3003-H14',fix:'2–3× M5 S.S. P.H. 機牙螺絲鎖緊',dwg:'GN-01~03',note:'加強鋁板折角連接及固定至次鋼架'});
+    parent.add(g);
+  }
+
+  function buildSingleAP(code){
+    while(libSlot.children.length)libSlot.remove(libSlot.children[0]);
+    const d=AP_DATA[code],mat=apColorMats[code];
+    const W=d.w,H=d.h,D=d.d,t=3;
+    const grp=new THREE.Group();libSlot.add(grp);
+    const info={code:`${code} · ${d.name}`,loc:`標準鋁板大樣庫（${d.dwg}）`,size:`最大 ${W} × ${H} × 3mm，折邊／深 ${D}mm`,stiff:`AL01 ${d.stiff}`,fix:d.fix,dwg:`KL82/-/ALC/S/${d.dwg}`,note:d.note};
+
+    const pBox=(w,h,dp,x,y,z)=>{const m=boxMesh(w,h,dp,mat,grp,x,y,z,true);m.userData.pick=info;return m;};
+    const addFlangeScrews=(axis,len,x,y,z)=>{
+      const n=Math.max(2,Math.floor(len/300));
+      for(let i=0;i<=n;i++){
+        const pos=-len/2+80+(len-160)*(i/n);
+        if(axis==='y')cylMesh(3.5,8,mStud,grp,x,pos,z,0,0,Math.PI/2);
+        else cylMesh(3.5,8,mStud,grp,pos,y,z,Math.PI/2,0,0);
+      }
+    };
+
+    if(d.shape==='flat'||d.shape==='ap7'||d.shape==='ap17'||d.shape==='ap18'){
+      pBox(W,H,t,0,0,0); // front skin
+      pBox(W,t,D,0,H/2-t/2,-D/2);pBox(W,t,D,0,-H/2+t/2,-D/2); // top/bot folds
+      pBox(t,H,D,-W/2+t/2,0,-D/2);pBox(t,H,D,W/2-t/2,0,-D/2); // left/right folds
+      // Return lip (19mm inward) for screwing to ST1
+      pBox(19,H,t,-W/2+9.5,0,-D);pBox(19,H,t,W/2-9.5,0,-D);
+      addFlangeScrews('y',H,-W/2,-0,-D/2);addFlangeScrews('y',H,W/2,0,-D/2);
+      if(d.sPitch>0){
+        const span=W-220,cnt=Math.max(1,Math.floor(span/d.sPitch));
+        for(let i=0;i<=cnt;i++)addAL01(grp,H-140,-span/2+(cnt?span*i/cnt:0),0,-t,false);
+      }
+      if(d.shape==='ap7'||d.shape==='ap18'){
+        addAL01(grp,W-160,0,H*0.26,-t,true);addAL01(grp,W-160,0,-H*0.26,-t,true);
+      }
+      // Corner AL07 clips
+      [[-W/2+25,H/2-90],[W/2-25,H/2-90],[-W/2+25,-H/2+90],[W/2-25,-H/2+90]].forEach(([x,y])=>addAL07(grp,x,y,-D+10));
+    }else if(d.shape==='uwrap'||d.shape==='ap19'){
+      // U-shaped column wrap (AP3: 1000W×2250H×143D; AP19: 300W×1820H×540D)
+      pBox(W,H,t,0,0,D/2);
+      pBox(t,H,D,-W/2+t/2,0,0);pBox(t,H,D,W/2-t/2,0,0);
+      pBox(25,H,t,-W/2+12.5,0,-D/2);pBox(25,H,t,W/2-12.5,0,-D/2);
+      const cnt=Math.max(1,Math.floor((W-160)/d.sPitch));
+      for(let i=0;i<=cnt;i++)addAL01(grp,H-160,-(W-160)/2+(cnt?(W-160)*i/cnt:0),0,D/2-t,false);
+      if(d.shape==='ap19'){
+        // Side wall stiffeners on 540D wing
+        [-H/4,H/4].forEach(y=>{boxMesh(3,60,D-120,mStiff,grp,-W/2+20,y,0,false);boxMesh(3,60,D-120,mStiff,grp,W/2-20,y,0,false);});
+      }
+      [-H/3,0,H/3].forEach(y=>{addAL07(grp,-W/2+18,y,-D/2+20,Math.PI/2);addAL07(grp,W/2-18,y,-D/2+20,-Math.PI/2);});
+    }else if(d.shape==='tray240'){
+      // AP5 deep tray (1690×1212×240)
+      pBox(W,t,H,0,0,0);
+      pBox(W,D,t,0,-D/2,H/2-t/2);pBox(W,D,t,0,-D/2,-H/2+t/2);
+      pBox(t,D,H,-W/2+t/2,-D/2,0);pBox(t,D,H,W/2-t/2,-D/2,0);
+      for(let x=-W/2+150;x<=W/2-150;x+=150)boxMesh(40,40,H-160,mStiff,grp,x,-22,0,false);
+    }else if(d.shape==='coping'){
+      // AP6 top coping (238W × 1221L × 20D)
+      pBox(H,t,W,0,10,0);pBox(H,D,t,0,0,W/2-t/2);pBox(H,D,t,0,0,-W/2+t/2);
+      pBox(t,D,W,-H/2+t/2,0,0);pBox(t,D,W,H/2-t/2,0,0);
+      addFlangeScrews('x',H,0,0,W/2+2);addFlangeScrews('x',H,0,0,-W/2-2);
+    }else if(d.shape==='led11'||d.shape==='led12'){
+      // Stepped concealed LED cove soffit (AP11 / AP12)
+      const Lx=Math.min(W,1800); // show representative 1800 length for clear viewing
+      pBox(Lx,H,t,0,0,D/2); // front drip lip
+      pBox(Lx,t,D*0.55,0,-H/2,D/2-D*0.275); // outer soffit
+      pBox(Lx,38,t,0,-H/2+19,-D*0.05); // step up into LED pocket
+      pBox(Lx,t,D*0.55,0,-H/2+38,-D*0.32); // inner ceiling
+      pBox(Lx,35,t,0,-H/2+55,-D/2); // rear fixing flange
+      // Glowing LED strip & Perspex diffuser inside cove
+      boxMesh(Lx-40,10,18,mLED,grp,0,-H/2+30,D*0.1,false);
+      boxMesh(Lx-40,3,36,mPerspex,grp,0,-H/2+4,D*0.1,false);
+      addFlangeScrews('x',Lx,0,-H/2+55,-D/2-3);
+    }else if(d.shape==='trimL'||d.shape==='lrear'){
+      const Lx=Math.min(W,1800);
+      pBox(Lx,H,t,0,0,D/2);pBox(Lx,t,D,0,-H/2,0);pBox(Lx,22,t,0,-H/2+11,-D/2);
+      addFlangeScrews('x',Lx,0,-H/2+11,-D/2-3);
+    }else{
+      // C / U channel wraps: AP10 (500D), AP13 (130D), AP14 (220D), AP15/16 (136/126D)
+      const Lx=Math.min(W,1800);
+      pBox(Lx,H,t,0,0,D/2);
+      pBox(Lx,t,D,0,H/2-t/2,0);pBox(Lx,t,D,0,-H/2+t/2,0);
+      pBox(Lx,18,t,0,H/2-9,-D/2);pBox(Lx,18,t,0,-H/2+9,-D/2);
+      addFlangeScrews('x',Lx,0,H/2-9,-D/2-3);addFlangeScrews('x',Lx,0,-H/2+9,-D/2-3);
+    }
+
+    const box=new THREE.Box3().setFromObject(grp);
+    const sz=box.getSize(new V3()),ctr=box.getCenter(new V3());
+    grp.position.sub(ctr);
+    libGrid.position.y=-sz.y/2-120;
+    const r=Math.max(Math.hypot(sz.x*0.58,sz.y*0.85,sz.z*0.85)*1.55, Math.max(sz.y,sz.z)*2.1)+220;
+    MODES.lib.radius=r;
+    MODES.lib.hud=`<b>標準鋁板大樣：${code} · ${d.name}</b>（${d.dwg}）<br>最大尺寸：${W} × ${H} × 3mm · 折邊／深 ${D}mm<br>板背加勁：<b>AL01 ${d.stiff}</b><br>固定：${d.fix}`;
+    showPick(info);
+  }
+
+  MODES.lib={
+    code:'LIB',root:libRoot,radius:2400,hud:'',
+    views:()=>{
+      const r=MODES.lib.radius,s=libFlipped?-1:1;
+      return{
+        iso:[new V3(r*0.82*s,r*0.36,r*0.82*s),new V3(0,0,0)],
+        front:[new V3(0,0,r*1.15),new V3(0,0,0)],
+        back:[new V3(r*0.25,r*0.18,-r*1.15),new V3(0,0,0)],
+        sec:[new V3(r*1.15,r*0.08,0),new V3(0,0,0)],
+        top:[new V3(0,r*1.25,20),new V3(0,0,0)]
+      };
+    },
+    labels:()=>{
+      const d=AP_DATA[curAP],w=Math.min(d.w,1800)/2,h=d.h/2;
+      const out=[[curAP+' · 3mm 氟碳鋁板（EN AW-3003 H14）',new V3(0,h*0.35,d.d/2+15)]];
+      if(d.sPitch>0)out.push(['AL01 40×65×40×3 加勁骨（'+d.stiff+'）＋ M6 鋁螺柱',new V3(0,0,-45)]);
+      if(d.shape==='led11'||d.shape==='led12')out.push(['暗藏 LED 燈帶 ＋ Perspex 罩',new V3(0,-h*0.4,15)]);
+      else out.push(['M5 S.S. 機牙螺絲 @300 c/c 鎖入次鋼架',new V3(-w*0.8,0,-d.d/2)]);
+      return out;
+    }
+  };
+
+  // =========================================================================
+  // MODE 4 — 4 High-Precision 1:1 Cutaway Details (D-01 ~ D-04)
+  // =========================================================================
+  const detRoot=new THREE.Group();detRoot.visible=false;scene.add(detRoot);
+  const DETS={};
+  const makeAnchor=(parent,x,y,z,dirZ=1,label='Hilti HST3-R M8 錨栓')=>{
+    const g=new THREE.Group();
+    cylMesh(5,85,mStud,g,0,0,-dirZ*22,Math.PI/2,0,0); // threaded shaft into concrete
+    cylMesh(10,7,mStud,g,0,0,dirZ*20,Math.PI/2,0,0); // washer + hex nut
+    g.position.set(x,y,z);
+    tagPick(g,{code:label,loc:'R.C. 結構錨固',size:'有效埋深 47mm / 最小邊距 40mm（C45 混凝土）',stiff:'不鏽鋼 A4-70',fix:'設計剪 6.968 kN / 拉 3.752 kN · 現場拉拔測試 5.628 kN',dwg:'GN-01 第 11 項',note:'須按製造商規格鑽孔清孔及鎖緊力矩'});
+    parent.add(g);
+  };
+
+  // Detail 1: Ad-box bottom + R.C. wall + BK2a + BK3 + AP2 + AP8 + AP11 LED cove (D-01 #4 / D-04 #6)
+  (()=>{
+    const g=new THREE.Group();detRoot.add(g);const Lx=720;
+    // 200mm R.C. wall + 750x450 beam
+    const rc=boxMesh(Lx,950,200,mCon,g,0,-380,-100,true);
+    rc.userData.pick={code:'200mm R.C. 牆及橫樑（參考）',loc:'D-01 Detail 4',size:'200mm 牆 / 750×450 樑（C45）',stiff:'另行呈交',fix:'接受 BK3 兩粒 Hilti HST3-R M8 錨栓',dwg:'D-01 #4',note:'鋁／鋼與混凝土接觸面須髹瀝青漆'};
+    boxMesh(Lx,260,420,mCon,g,0,-720,-210,true);
+    // 200x100x8 G.M.S. RHS bottom horizontal steel beam (n -275 ~ -75 -> z = -225..-25)
+    const rhs=boxMesh(Lx,100,200,mMainSteel,g,0,150,-175,true);
+    rhs.userData.pick={code:'200×100×8 G.M.S. RHS 主鋼架',loc:'廣告框底橫樑',size:'200 深 × 100 高 × 8mm（HDG）',stiff:'另行呈交（ASF-101）',fix:'與 BK2a 以 6mm F.W. 三邊燒焊',dwg:'D-01 #4 / ASF-101',note:'留意地盤實測鐵架前後位置'};
+    // BK2a (ST9 150x75x10 angle L=150 + 5mm stiffener + ST2 25x50x4 angle)
+    [-200,200].forEach(x=>{
+      const bk=new THREE.Group();
+      boxMesh(150,150,10,mBkSteel,bk,0,100,-70); // vertical leg welded to RHS front
+      boxMesh(150,10,75,mBkSteel,bk,0,30,-35); // horizontal leg
+      boxMesh(5,70,65,mBkSteel,bk,0,68,-35); // 5mm stiffener
+      boxMesh(100,50,25,mBkSteel,bk,0,100,5); // ST2 25x50x4 clip
+      cylMesh(4,45,mStud,bk,0,100,-12,Math.PI/2,0,0); // M6 through bolt
+      bk.position.x=x;g.add(bk);
+      tagPick(bk,{code:'BK2a · 廣告框底重型鋼碼',loc:'D-01 Detail 4 / D-04 Detail 6',size:'ST9 150×75×10 角鐵 (L=150) + 5mm 加勁板 + ST2',stiff:'S355 J0（HDG）',fix:'6mm F.W. 3 邊焊至主鋼架 + M6 S.S. A4-70 通心螺絲',dwg:'D-01 #4, D-04 #6',note:'承托整個 AL02 廣告框重量'});
+    });
+    // AL02 150x100 dark alum frame + tensile fabric + 3mm LED backing + 30mm honeycomb rear
+    const al2=boxMesh(Lx*0.56,105,150,mFrame,g,-Lx*0.22,150,0,true);
+    al2.userData.pick={code:'AL02 · 150×100 廣告鋁框',loc:'D-01 Detail 4',size:'150 深 × 105 高（6063-T6，深灰 S 6000-N）',stiff:'擠壓鋁型材',fix:'由 BK2a 承托，4×M5 S.S. 固定',dwg:'GN-01 / D-01 #4',note:'正面夾持背光拉力布'};
+    boxMesh(Lx*0.52,240,6,mFab,g,-Lx*0.24,320,68,false); // tensile fabric
+    boxMesh(Lx,250,4,mBacking,g,0,330,-150,false); // 3mm LED backing
+    boxMesh(Lx,260,30,mHoney,g,0,330,-380,true); // 30mm honeycomb rear access panel
+    // BK3 (2 levels: upper below ad-box + lower above AP11)
+    [-210,210].forEach(x=>{
+      [40,-610].forEach(y=>{
+        const b=new THREE.Group();
+        boxMesh(150,50,5,mBkRc,b,0,0,3);boxMesh(150,5,50,mBkRc,b,0,-22,26);
+        makeAnchor(b,-42,6,3,1);makeAnchor(b,42,6,3,1);
+        b.position.set(x,y,0);g.add(b);
+        tagPick(b,{code:'BK3 · R.C. 牆標準固定碼',loc:'D-01 Detail 4 & Sec C',size:'ST3 50×50×5 角鐵 (L=150) @600 c/c max',stiff:'S275 J0（HDG）',fix:'2× Hilti HST3-R M8 錨栓 + 3mm F.W. 焊 ST1',dwg:'D-01 #4 Sec C',note:'與鋁接觸處墊 PVC 片'});
+      });
+    });
+    // ST1 25x25x3 runners
+    [15,-635].forEach(y=>{
+      const s=boxMesh(Lx,25,25,mSub,g,0,y,38,true);
+      s.userData.pick={code:'ST1 · 25×25×3 G.M.S. SHS',loc:'D-01 Detail 4',size:'25×25×3mm（連續橫龍骨）',stiff:'S275 JOH',fix:'3mm F.W. 焊至 BK3；接 M5 S.S. 鎖鋁板',dwg:'D-01 #4',note:'鋁板與鋼之間墊 PVC 片'};
+    });
+    // AP2 cladding + AL01 stiffeners + AP8 trim + AP11 LED cove
+    const ap2=boxMesh(Lx*0.52,640,25,apColorMats.AP2,g,-Lx*0.24,-310,63,true);
+    ap2.userData.pick={code:'AP2 · 3mm 氟碳下層鋁板',loc:'D-01 Detail 4（廣告框下）',size:'3mm PVF-2（EN AW-3003 H14）· 折邊 25mm',stiff:'AL01 @300 c/c max',fix:'M5 S.S. @300 c/c 鎖入 ST1',dwg:'GN-01 / D-01 #4',note:'上方接 AP8，下方接 AP11 LED 燈槽'};
+    [-160,160].forEach(x=>addAL01(g,520,x,-310,50,false));
+    const ap8=boxMesh(Lx*0.54,30,115,apColorMats.AP8,g,-Lx*0.23,82,20,true);
+    ap8.userData.pick={code:'AP8 · 3mm 收口條',loc:'AL02 底與 AP2 交接',size:'30 高 × 125 深折件',stiff:'無',fix:'M5 S.S. @300 c/c',dwg:'GN-02 / D-01 #4',note:'遮蓋 AL02 與 AP2 之間縫隙'};
+    const ap11=new THREE.Group();g.add(ap11);
+    boxMesh(Lx,95,4,apColorMats.AP11,ap11,0,-675,73,true);
+    boxMesh(Lx,4,70,apColorMats.AP11,ap11,0,-722,38,true);
+    boxMesh(Lx,40,4,apColorMats.AP11,ap11,0,-702,3,true);
+    boxMesh(Lx,4,65,apColorMats.AP11,ap11,0,-682,-30,true);
+    boxMesh(Lx-20,12,16,mLED,ap11,0,-692,28,false);
+    boxMesh(Lx-20,3,38,mPerspex,ap11,0,-718,28,false);
+    tagPick(ap11,{code:'AP11 · 暗藏 LED 燈槽底板',loc:'D-01 Detail 4（+10.34）',size:'100 高 × 130 深多折燈槽',stiff:'AL04 20×20×3 鋁角收邊',fix:'M5 S.S. @300 c/c 鎖入下排 ST1',dwg:'GN-02 / D-01 #4',note:'內藏 LED 燈帶配 Perspex 漫射罩'});
+    DETS.d1={g,hud:'<b>節點 ① 廣告框底／R.C. 牆交接（D-01 Detail 4 &amp; D-04 Detail 6）</b><br>清晰展示 <b>BK2a</b>（150×75×10 角鐵承托 AL02）、<b>BK3</b>（Hilti M8 接石屎牆）、<b>ST1</b> 龍骨、<b>AP2</b>（連 AL01 加勁）及 <b>AP11</b> 暗藏 LED 燈槽',
+      r:1900,c:new V3(0,-210,-50),
+      labs:[['AL02 150×100 鋁框',new V3(0,180,75)],['BK2a 重型碼（ST9 + ST2）',new V3(200,70,-20)],['200×100×8 主鋼架',new V3(-220,160,-175)],['BK3（ST3 + 2×Hilti M8）',new V3(210,-600,20)],['AP2 ＋ 板背 AL01 加勁骨',new V3(-160,-300,75)],['AP11 暗藏 LED 燈槽',new V3(0,-720,60)]]};
+  })();
+
+  // Detail 2: Vertical Ad-Box Post Junction (D-03 Detail 2 — 200x100 RHS + ST10 + BK2 + AL02 + AP15 + AP17)
+  (()=>{
+    const g=new THREE.Group();detRoot.add(g);const H=680;
+    const rhs=boxMesh(100,H,200,mMainSteel,g,0,0,0,true);
+    rhs.userData.pick={code:'200×100×8 G.M.S. RHS 直柱',loc:'D-03 Detail 2（中柱）',size:'100 闊 × 200 深 × 8mm',stiff:'主鋼架（另行呈交）',fix:'前面焊 BK2 接 AL02，後面焊 ST10 接 AP15',dwg:'D-03 #2',note:'總廣告框深 500mm（前 150 | 鋼架 200 | 後 150）'};
+    const st10=boxMesh(50,H,150,mSub,g,0,0,-175,true);
+    st10.userData.pick={code:'ST10 · 150×50×5 G.M.S. 槽鐵',loc:'D-03 Detail 2（柱背）',size:'150 深 × 50 闊 × 5mm（由 150×100×5 切出）',stiff:'S355 J2H',fix:'4mm F.W. 兩邊（L=50 @300c/c）焊於主鋼柱背面',dwg:'D-03 #2',note:'支承背面 AP15 槽蓋及 30mm 蜂巢檢修板框'};
+    // BK2 on front face holding AL02
+    [-160,160].forEach(y=>{
+      const bk=new THREE.Group();
+      boxMesh(100,100,50,mBkSteel,bk,0,0,125);
+      cylMesh(4,60,mStud,bk,-25,0,125,0,0,Math.PI/2);cylMesh(4,60,mStud,bk,25,0,125,0,0,Math.PI/2);
+      bk.position.y=y;g.add(bk);
+      tagPick(bk,{code:'BK2 · 廣告框直柱固定碼',loc:'D-03 Detail 2',size:'ST2 25×50×4 角鐵 (L=100) @1000 c/c max',stiff:'S275 J0',fix:'4mm F.W. + M6 S.S. A4-70 通心螺絲 + 4×M5 S.S.',dwg:'D-03 #2',note:'固定左右 AL02 鋁框'});
+    });
+    const al2=boxMesh(105,H*0.52,150,mFrame,g,0,-H*0.24,175,true);
+    al2.userData.pick={code:'AL02 · 150×100 廣告鋁框',loc:'D-03 Detail 2（正面 150 區）',size:'105 闊 × 150 深（6063-T6）',stiff:'擠壓鋁框',fix:'由 BK2 鎖緊，正面裝拉力布',dwg:'D-03 #2',note:'左右兩側夾持廣告位拉力布'};
+    const ap15=boxMesh(105,H*0.52,136,apColorMats.AP15,g,0,-H*0.24,-185,true);
+    ap15.userData.pick={code:'AP15 · 3mm 柱背槽蓋',loc:'D-03 Detail 2（背面）',size:'105 闊 × 136 深折件',stiff:'無',fix:'M5 S.S. @300 c/c 鎖入 ST10',dwg:'GN-02 / D-03 #2',note:'封住 ST10 槽鐵並收口於蜂巢檢修門'};
+    // Left & right bay fabric, LED backing, honeycomb doors
+    boxMesh(310,H-20,6,mFab,g,-215,0,242,false);
+    boxMesh(310,H-20,4,mBacking,g,-215,0,20,false);
+    boxMesh(310,H-20,30,mHoney,g,-215,0,-235,true);
+    boxMesh(240,H*0.42,6,mFab,g,180,-H*0.28,242,false);
+    boxMesh(240,H*0.58,4,mBacking,g,180,-H*0.2,20,false);
+    boxMesh(240,H-20,30,mHoney,g,180,0,-235,true);
+    DETS.d2={g,hud:'<b>節點 ② 廣告框直柱水平節點（D-03 Detail 2）</b><br>總深 500mm：正面 <b>AL02</b>（150）→ <b>BK2</b> → <b>200×100×8 RHS</b> 主柱 → <b>ST10</b>（150×50×5 槽鐵）→ 背面 <b>AP15</b> 蓋板及 30mm 蜂巢門',
+      r:1520,c:new V3(0,0,0),
+      labs:[['AL02 150×100 鋁框（前 150）',new V3(0,220,210)],['BK2（ST2 + M6 通心螺絲）',new V3(55,160,125)],['200×100×8 主鋼柱（中 200）',new V3(60,0,0)],['ST10 150×50×5 槽鐵（後 150）',new V3(35,-120,-175)],['AP15 柱背槽蓋',new V3(0,220,-245)],['30mm 鋁蜂巢檢修板',new V3(-220,0,-235)]]};
+  })();
+
+  // Detail 3: 20mm Sealant Joint + Top Coping AP6 + Fascia LED Cove AP12 (D-01 #1/#5 & D-03 #5)
+  (()=>{
+    const g=new THREE.Group();detRoot.add(g);const Lx=780;
+    // Upper & lower 200x100x8 RHS fascia chords
+    boxMesh(Lx,100,200,mMainSteel,g,0,280,-100,true);
+    boxMesh(Lx,100,200,mMainSteel,g,0,-220,-100,true);
+    // Vertical ST1 25x25x3 behind 20mm vertical joint + horizontal ST1 at top & bottom
+    const stV=boxMesh(25,620,25,mSub,g,0,30,15,true);
+    stV.userData.pick={code:'ST1 · 25×25×3 直縫底龍骨',loc:'D-01 #1/#5 & D-03 #5',size:'25×25×3 G.M.S. SHS（連續）',stiff:'S275 JOH',fix:'3mm F.W. 兩邊（L=50 @600c/c）焊於主鋼架；墊 PVC 片',dwg:'D-01 #1, D-03 #5',note:'支承左右相鄰 AP1 鋁板折邊並以 M5 S.S. @300 固定'};
+    boxMesh(Lx,25,25,mSub,g,0,315,15,true);boxMesh(Lx,25,25,mSub,g,0,-255,15,true);
+    boxMesh(30,620,3,mPVC,g,0,30,29,false); // PVC isolation strip!
+    // Left & Right AP1 folded panels with TRUE 20mm joint gap (-10..+10)
+    [-1,1].forEach(s=>{
+      const cx=s*200,hCut=s===1?270:580,yCut=s===1?-125:30;
+      const p=new THREE.Group();g.add(p);
+      boxMesh(380,hCut,3,apColorMats.AP1,p,cx,yCut,55,true);
+      boxMesh(3,hCut,25,apColorMats.AP1,p,s*11.5,yCut,42.5,false);
+      boxMesh(18,hCut,3,apColorMats.AP1,p,s*20,yCut,30,false);
+      addAL01(p,500,cx,30,52,false);
+      tagPick(p,{code:'AP1 · 3mm 氟碳鋁板（折邊 25mm）',loc:'D-01 #1/#5 · 上層鋁板眉',size:'3mm EN AW-3003 H14 · 留 20mm 膠縫',stiff:'AL01 @300 c/c + M6 鋁螺柱',fix:'M5 S.S. @300 c/c 鎖入 ST1（中間墊 PVC 片）',dwg:'GN-01 / D-01 #1/#5',note:'相鄰板縫填背襯棒及 Dow 791 耐候膠'});
+    });
+    // 20mm vertical joint: Backer rod + Dow 791 weather sealant bead
+    cylMesh(10,580,mBacker,g,0,30,39,0,0,0);
+    const seal=boxMesh(20,580,9,mSeal,g,0,30,51,false);
+    seal.userData.pick={code:'20mm Dow 791 耐候膠縫',loc:'D-03 Detail 5',size:'闊 20mm × 深約 10mm + 泡沫背襯棒',stiff:'柔性防水接縫',fix:'鋁板接縫清潔後貼美紋紙打膠',dwg:'GN-01 第 10 項 / D-03 #5',note:'防滲水及吸收鋁板熱脹冷縮'};
+    // Top coping AP6
+    const ap6=new THREE.Group();g.add(ap6);
+    boxMesh(Lx*0.55,4,280,apColorMats.AP6,ap6,-Lx*0.22,350,-80,true);
+    boxMesh(Lx*0.55,25,4,apColorMats.AP6,ap6,-Lx*0.22,339,58,true);
+    boxMesh(Lx*0.55,25,4,apColorMats.AP6,ap6,-Lx*0.22,339,-218,true);
+    tagPick(ap6,{code:'AP6 · 3mm 天面鋁壓頂板',loc:'D-01 Detail 1',size:'淨闊 210–280mm，兩側下折 20mm',stiff:'無',fix:'M5 S.S. @300 c/c 鎖入頂排 ST1',dwg:'GN-02 / D-01 #1',note:'頂部微斜排水'});
+    // Bottom stepped LED cove AP12 + LED + Perspex
+    const ap12=new THREE.Group();g.add(ap12);
+    boxMesh(Lx,95,4,apColorMats.AP12,ap12,0,-305,56,true);
+    boxMesh(Lx,4,70,apColorMats.AP12,ap12,0,-352,22,true);
+    boxMesh(Lx,38,4,apColorMats.AP12,ap12,0,-333,-12,true);
+    boxMesh(Lx,4,80,apColorMats.AP12,ap12,0,-314,-50,true);
+    boxMesh(Lx-20,10,16,mLED,ap12,0,-324,14,false);
+    boxMesh(Lx-20,3,38,mPerspex,ap12,0,-348,14,false);
+    tagPick(ap12,{code:'AP12 · 上層眉底暗藏 LED 燈槽',loc:'D-01 Detail 5',size:'95 高 × 137 深折槽',stiff:'無',fix:'M5 S.S. @300 c/c 鎖入下排 ST1',dwg:'GN-02 / D-01 #5',note:'內藏 LED 燈帶及 Perspex 罩'});
+    DETS.d3={g,hud:'<b>節點 ③ 20mm 膠縫、壓頂 AP6 及眉底 LED 槽（D-01 #1/#5 &amp; D-03 #5）</b><br>展示相鄰 <b>AP1</b> 折邊如何經 PVC 絕緣片鎖入 <b>ST1</b>（25×25×3）並以背襯棒＋<b>Dow 791</b> 封膠，頂部收 <b>AP6</b>、底部收 <b>AP12</b> 燈槽',
+      r:1550,c:new V3(0,0,-30),
+      labs:[['AP6 天面壓頂',new V3(0,360,-40)],['20mm 膠縫（Dow 791 + 背襯棒）',new V3(0,160,60)],['ST1 25×25×3 龍骨（墊 PVC 片）',new V3(0,40,15)],['AL01 板背加勁骨',new V3(200,30,50)],['AP12 眉底暗藏 LED 燈槽',new V3(0,-350,45)]]};
+  })();
+
+  // Detail 4: BK5 + BK4 + AP3 Column Wrap + BK6 showcase (D-02 #6, D-04 #4, D-03 #4, D-02 #2)
+  (()=>{
+    const g=new THREE.Group();detRoot.add(g);
+    // Left assembly (-600): BK5 on top of 200mm R.C. curb
+    const gL=new THREE.Group();gL.position.x=-580;g.add(gL);
+    boxMesh(320,340,200,mCon,gL,0,-170,-100,true);
+    boxMesh(100,50,5,mBkRc,gL,0,25,-20);boxMesh(100,5,50,mBkRc,gL,0,2,2);
+    makeAnchor(gL,-28,2,2,1);makeAnchor(gL,28,2,2,1);
+    boxMesh(200,25,25,mSub,gL,0,15,35,true);
+    boxMesh(160,4,280,apColorMats.AP6,gL,-80,45,-60,true);
+    boxMesh(160,320,20,apColorMats.AP4,gL,-80,-140,60,true);
+    tagPick(gL,{code:'BK5 · R.C. 矮牆頂壓頂碼（D-02 #6）',loc:'Panel 1 & 2 矮牆頂（+11.90 / +12.00 / +12.30）',size:'ST3 50×50×5 (L=100) + ST1 (L=200) @600 c/c',stiff:'S275 J0',fix:'2× Hilti HST3-R M8 + M6 通心螺絲',dwg:'D-02 #6 Sec D',note:'取代已刪除之 BK1，支承 AP6 壓頂及上沿鋁板'});
+
+    // Middle assembly (0): BK4 on 200mm R.C. wall + ST5 vertical SHS
+    const gM=new THREE.Group();g.add(gM);
+    boxMesh(340,480,200,mCon,gM,0,0,-120,true);
+    [-110,110].forEach(y=>{
+      boxMesh(150,50,5,mBkRc,gM,0,y,-18);boxMesh(150,5,50,mBkRc,gM,0,y-22,5);
+      makeAnchor(gM,-40,y,-18,1,'Hilti HST3-R M8×75 錨栓');makeAnchor(gM,40,y,-18,1,'Hilti HST3-R M8×75 錨栓');
+    });
+    boxMesh(40,460,40,mSub,gM,0,0,28,true); // ST5 40x40x5 SHS
+    boxMesh(155,440,20,apColorMats.AP2,gM,-88,0,60,true);
+    boxMesh(155,200,20,apColorMats.AP2,gM,88,-120,60,true);
+    boxMesh(20,440,8,mSeal,gM,0,0,66,false);
+    tagPick(gM,{code:'BK4 · 企柱 R.C. 牆次鋼架碼（D-04 #4/#5）',loc:'Panel 1 右柱 R.C. 牆',size:'ST3 50×50×5 (L=150) @1250 c/c + ST5 40×40×5 直通',stiff:'S355 J2H（ST5）',fix:'2× Hilti HST3-R M8×75 + 2×M8 S.S. 通心螺絲',dwg:'D-04 #4/#5 Sec A/B',note:'支承企柱垂直鋁板接縫'});
+
+    // Right assembly (+620): AP3 1000×300 column wrap (scaled 0.65 width to fit neatly) + ST11 + BK6 below
+    const gR=new THREE.Group();gR.position.x=620;g.add(gR);
+    boxMesh(100,460,200,mMainSteel,gR,-170,0,0,true);
+    boxMesh(100,460,200,mMainSteel,gR,170,0,0,true);
+    boxMesh(40,460,80,mSub,gR,-240,0,0,true);boxMesh(40,460,80,mSub,gR,240,0,0,true); // ST11 40x80x4
+    // Front & back opposing AP3 U-wraps (15mm side joint!)
+    boxMesh(580,220,4,apColorMats.AP3,gR,0,-110,150,true);
+    boxMesh(4,220,140,apColorMats.AP3,gR,-288,-110,80,true);boxMesh(4,220,140,apColorMats.AP3,gR,288,-110,80,true);
+    boxMesh(580,440,4,apColorMats.AP3,gR,0,0,-150,true);
+    boxMesh(4,440,140,apColorMats.AP3,gR,-288,0,-80,true);boxMesh(4,440,140,apColorMats.AP3,gR,288,0,-80,true);
+    tagPick(gR,{code:'AP3 1000×300 企柱包板＋ST11（D-03 #4）',loc:'Panel 1 右側 1000 企柱',size:'兩件 AP3 U 形板前後對合（300 總深），兩側留 15mm 縫',stiff:'AL01 @300 c/c + ST11 40×80×4 RHS',fix:'AL07 (L=20) + 3mm 鋼片 + 4×M5 S.S.',dwg:'GN-01 / D-03 #4',note:'包住兩支 200×100×8 主鋼柱'});
+
+    DETS.d4={g,hud:'<b>節點 ④ 矮牆碼 BK5、企柱碼 BK4 及 AP3 包柱（D-02 #6 / D-03 #4 / D-04 #4）</b><br>左：<b>BK5</b>（矮牆頂壓頂碼）· 中：<b>BK4</b>（Hilti M8×75 + ST5 直龍骨）· 右：<b>AP3</b> 前後 U 形對合包柱＋<b>ST11</b> 側龍骨',
+      r:2150,c:new V3(0,0,0),
+      labs:[['BK5 矮牆頂壓頂碼（D-02 #6）',new V3(-580,60,40)],['BK4 企柱碼＋ST5（D-04 #4）',new V3(0,180,40)],['AP3 前後對合 U 形包柱（D-03 #4）',new V3(620,220,150)],['ST11 40×80×4 側龍骨',new V3(380,0,40)]]};
+  })();
+
+  let curDet='d1';
+  const showDet=k=>{
+    curDet=k;
+    Object.entries(DETS).forEach(([id,o])=>o.g.visible=id===k);
+    ['d1','d2','d3','d4'].forEach(id=>tog(document.getElementById(id),id===k));
+    MODES.det.hud=DETS[k].hud;
+    applyModeUI();go('iso');
+  };
+  MODES.det={
+    code:'DET',root:detRoot,hud:'',
+    views:()=>{
+      const o=DETS[curDet],r=o.r,c=o.c;
+      return{
+        iso:[c.clone().add(new V3(r*0.72,r*0.38,r*0.88)),c],
+        front:[c.clone().add(new V3(0,0,r*1.1)),c],
+        back:[c.clone().add(new V3(-r*0.35,r*0.2,-r*1.05)),c],
+        sec:[c.clone().add(new V3(r*1.1,r*0.05,0)),c],
+        top:[c.clone().add(new V3(0,r*1.2,20)),c]
+      };
+    },
+    labels:()=>DETS[curDet].labs
+  };
+
+  // =========================================================================
+  // UI STATE, LAYER TOGGLES, EXPLODE ANIMATION & RAYCAST PICKER
+  // =========================================================================
+  let curMode='p1',colorByAP=true,cladAlpha=false,explodeOn=false,explodeT=0;
+  let activeLabs=[],anim=null,pickedMesh=null,pickedOrigEm=null;
+
+  const tog=(b,on)=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);};
+  const showPick=info=>{
+    if(!info){pickEl.className='pick empty';pickEl.textContent='點擊任何鋁板、次鋼架或鋼碼查看編號、尺寸、加勁骨間距及圖號。';return;}
+    pickEl.className='pick';
+    pickEl.innerHTML=`<div class="pk-head"><span class="pk-code">${info.code}</span><button class="pk-x" id="pkClose" title="關閉">×</button></div><dl><dt>位置</dt><dd>${info.loc}</dd><dt>尺寸</dt><dd>${info.size}</dd><dt>加勁</dt><dd>${info.stiff}</dd><dt>固定</dt><dd>${info.fix}</dd><dt>圖號</dt><dd><code>${info.dwg}</code></dd><dt>備註</dt><dd>${info.note}</dd></dl>`;
+    document.getElementById('pkClose').onclick=()=>{clearPick();};
+  };
+  const clearPick=()=>{
+    if(pickedMesh&&pickedMesh.material&&pickedMesh.material.emissive){pickedMesh.material.emissive.setHex(pickedOrigEm||0);}
+    pickedMesh=null;showPick(null);
+  };
+
+  const applyCladStyle=()=>{
+    clearPick();
+    [MODES.p1,MODES.p2].forEach(P=>{
+      P.cladMeshes.forEach(m=>{
+        m.userData._ownMat=false;
+        m.material=colorByAP?apColorMats[m.userData.apCode]:m.userData.realMat;
+      });
+    });
+    const op=cladAlpha?0.24:1;
+    [mBrown,mFrame,...Object.values(apColorMats)].forEach(m=>{m.transparent=cladAlpha;m.opacity=op;m.depthWrite=!cladAlpha;m.needsUpdate=true;});
+  };
+
+  const asmBar=document.getElementById('asmBar'),libBar=document.getElementById('libBar'),detBar=document.getElementById('detBar');
+  const applyModeUI=()=>{
+    const M=MODES[curMode];
+    Object.entries(MODES).forEach(([k,o])=>o.root.visible=k===curMode);
+    asmBar.classList.toggle('hide',!(curMode==='p1'||curMode==='p2'));
+    libBar.classList.toggle('hide',curMode!=='lib');
+    detBar.classList.toggle('hide',curMode!=='det');
+    cam.near=(curMode==='p1'||curMode==='p2')?100:12;cam.far=(curMode==='p1'||curMode==='p2')?220000:40000;cam.updateProjectionMatrix();
+    hud.innerHTML=M.hud;
+    activeLabs=M.labels();
+    labsEl.innerHTML=activeLabs.map(()=>'<div class="lab"></div>').join('');
+    [...labsEl.children].forEach((n,i)=>n.textContent=activeLabs[i][0]);
+  };
+
+  const go=k=>{
+    const [p,t]=MODES[curMode].views()[k];
+    anim={p0:cam.position.clone(),t0:ctl.target.clone(),p1:p.clone(),t1:t.clone(),s:performance.now()};
+  };
+
+  const modeBtns={p1:document.getElementById('mP1'),p2:document.getElementById('mP2'),lib:document.getElementById('mLib'),det:document.getElementById('mDet')};
+  const setMode=k=>{
+    curMode=k;clearPick();
+    Object.entries(modeBtns).forEach(([id,b])=>tog(b,id===k));
+    if(k==='lib'&&libSlot.children.length===0)buildSingleAP(curAP);
+    if(k==='det')Object.entries(DETS).forEach(([id,o])=>o.g.visible=id===curDet),MODES.det.hud=DETS[curDet].hud;
+    applyModeUI();go('iso');
+  };
+  Object.entries(modeBtns).forEach(([k,b])=>b.onclick=()=>setMode(k));
+
+  // AP1-AP19 pills
+  const pillsEl=document.getElementById('apPills');
+  const pillMap={};
+  const selectAP=k=>{
+    curAP=k;libFlipped=AP_DATA[k].sPitch>0;tog(document.getElementById('bLibFlip'),libFlipped);
+    Object.entries(pillMap).forEach(([id,b])=>tog(b,id===k));
+    buildSingleAP(k);applyModeUI();go('iso');
+  };
+  Object.keys(AP_DATA).forEach(k=>{
+    const b=document.createElement('button');b.className='pill';b.textContent=k;
+    b.onclick=()=>selectAP(k);pillsEl.appendChild(b);pillMap[k]=b;
+  });
+  tog(pillMap.AP1,true);
+  document.getElementById('bLibFlip').onclick=()=>{
+    libFlipped=!libFlipped;tog(document.getElementById('bLibFlip'),libFlipped);go(libFlipped?'back':'iso');
+  };
+  ['d1','d2','d3','d4'].forEach(k=>document.getElementById(k).onclick=()=>showDet(k));
+
+  // Layer toggles
+  const bColor=document.getElementById('bColor'),bExplode=document.getElementById('bExplode'),bClad=document.getElementById('bClad');
+  const bStiff=document.getElementById('bStiff'),bSub=document.getElementById('bSub'),bBk=document.getElementById('bBk'),bMain=document.getElementById('bMain'),bRc=document.getElementById('bRc'),bLab=document.getElementById('bLab');
+  bColor.onclick=()=>{colorByAP=!colorByAP;tog(bColor,colorByAP);applyCladStyle();};
+  bExplode.onclick=()=>{explodeOn=!explodeOn;tog(bExplode,explodeOn);};
+  bClad.onclick=()=>{cladAlpha=!cladAlpha;tog(bClad,cladAlpha);applyCladStyle();};
+  bStiff.onclick=()=>{const on=!bStiff.classList.contains('on');tog(bStiff,on);[MODES.p1,MODES.p2].forEach(P=>P.stiffGroups.forEach(g=>g.visible=on));};
+  bSub.onclick=()=>{const on=!bSub.classList.contains('on');tog(bSub,on);[MODES.p1,MODES.p2].forEach(P=>P.subGrp.visible=on);};
+  bBk.onclick=()=>{const on=!bBk.classList.contains('on');tog(bBk,on);[MODES.p1,MODES.p2].forEach(P=>P.bkGrp.visible=on);};
+  bMain.onclick=()=>{const on=!bMain.classList.contains('on');tog(bMain,on);[MODES.p1,MODES.p2].forEach(P=>P.mainGrp.visible=on);};
+  bRc.onclick=()=>{const on=!bRc.classList.contains('on');tog(bRc,on);[MODES.p1,MODES.p2].forEach(P=>P.rcGrp.visible=on);};
+  bLab.onclick=()=>{const off=labsEl.classList.toggle('off');tog(bLab,!off);};
+  ['Iso','Front','Back','Sec','Top'].forEach(k=>document.getElementById('v'+k).onclick=()=>go(k.toLowerCase()));
+
+  // Raycast click-to-inspect
+  const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let downPt=[0,0];
+  renderer.domElement.addEventListener('pointerdown',e=>{downPt=[e.clientX,e.clientY];});
+  renderer.domElement.addEventListener('pointerup',e=>{
+    if(Math.hypot(e.clientX-downPt[0],e.clientY-downPt[1])>5)return;
+    const r=renderer.domElement.getBoundingClientRect();
+    ndc.x=((e.clientX-r.left)/r.width)*2-1;ndc.y=-((e.clientY-r.top)/r.height)*2+1;
+    ray.setFromCamera(ndc,cam);
+    const hits=ray.intersectObjects(MODES[curMode].root.children,true).filter(h=>h.object.visible&&h.object.userData.pick);
+    if(!hits.length){clearPick();return;}
+    const m=hits[0].object;
+    clearPick();
+    pickedMesh=m;
+    if(m.material&&m.material.emissive){
+      // Clone material on first highlight so other panels sharing the same AP material don't all light up
+      if(!m.userData._ownMat){m.material=m.material.clone();m.userData._ownMat=true;}
+      pickedOrigEm=m.material.emissive.getHex();m.material.emissive.setHex(0x4a2410);
+    }
+    showPick(m.userData.pick);
+  });
+
+  // URL params: ?m=p1|p2|lib|det & ?ap=AP3 & ?d=d2 & ?ex=1
+  const qp=new URLSearchParams(location.search);
+  const qm=qp.get('m'),qap=qp.get('ap'),qd=qp.get('d');
+  if(qap&&AP_DATA[qap])curAP=qap;
+  if(qd&&DETS[qd])curDet=qd;
+  if(qp.get('ex')==='1'){
+    explodeOn=true;explodeT=1;tog(bExplode,true);
+    [MODES.p1,MODES.p2].forEach(P=>P.explodables.forEach(g=>g.position.copy(g.userData.exVec).multiplyScalar(g.userData.exDist)));
+  }
+  applyCladStyle();
+  if(qm&&MODES[qm])setMode(qm);
+  else{applyModeUI();const iv=MODES[curMode].views().iso;cam.position.copy(iv[0]);ctl.target.copy(iv[1]);}
+  if(curMode==='lib')selectAP(curAP);
+  if(curMode==='det')showDet(curDet);
+
+  const size=()=>{const w=fig.clientWidth,h=fig.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
+  new ResizeObserver(size).observe(fig);size();
+  new MutationObserver(setBg).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+  const pv=new V3();
+  const loop=now=>{
+    requestAnimationFrame(loop);
+    if(anim){
+      const t=Math.min(1,(now-anim.s)/420),e=t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+      cam.position.lerpVectors(anim.p0,anim.p1,e);ctl.target.lerpVectors(anim.t0,anim.t1,e);
+      if(t>=1)anim=null;
+    }
+    const targetEx=explodeOn?1:0;
+    if(Math.abs(explodeT-targetEx)>0.002){
+      explodeT+=(targetEx-explodeT)*0.14;
+      if(Math.abs(explodeT-targetEx)<=0.002)explodeT=targetEx;
+      [MODES.p1,MODES.p2].forEach(P=>P.explodables.forEach(g=>g.position.copy(g.userData.exVec).multiplyScalar(g.userData.exDist*explodeT)));
+    }
+    ctl.update();renderer.render(scene,cam);
+    if(!labsEl.classList.contains('off')){
+      const w=fig.clientWidth,h=fig.clientHeight,ch=labsEl.children;
+      for(let i=0;i<activeLabs.length;i++){
+        pv.copy(activeLabs[i][1]).project(cam);
+        const el=ch[i];
+        if(pv.z>1||pv.x<-1.05||pv.x>1.05||pv.y<-1.05||pv.y>1.05){el.style.display='none';continue;}
+        el.style.display='';el.style.transform=`translate(${(pv.x*0.5+0.5)*w+12}px,${(-pv.y*0.5+0.5)*h-12}px)`;
+      }
+    }
+  };
+  requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>
