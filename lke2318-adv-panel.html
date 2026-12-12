@@ -74,11 +74,13 @@ h2{font-size:18px;margin:26px 0 4px;font-weight:700}
       <button id="mP2" aria-pressed="false">Panel 2 · 荔枝角道 Lai Chi Kok Rd（Block A）</button>
     </div>
     <div class="bar" id="siteBar">
-      <span class="bar-label">Panel 1 燈箱版本：</span>
-      <button id="vrOrig" class="on" aria-pressed="true">原設計（ICU 圖）</button>
-      <button id="vrClash" aria-pressed="false">現場有斜撐（散通2 / 3）</button>
-      <button id="vrA" aria-pressed="false">方案 A：前置燈箱</button>
-      <button id="vrB" aria-pressed="false">方案 B：後門分件</button>
+      <span class="bar-label">燈箱版本：</span>
+      <button id="vrSite" class="on" aria-pressed="true" style="border-color:var(--acc)">★ 現場度數實做方案（確認版 ①–⑥）</button>
+      <button id="vrOrig" aria-pressed="false">原設計（ICU 圖）</button>
+      <button id="vrClash" aria-pressed="false">衝突示意（斜撐）</button>
+      <button id="vrA" aria-pressed="false">舊方案 A</button>
+      <button id="vrB" aria-pressed="false">舊方案 B</button>
+      <button id="bDoor" class="on" aria-pressed="true">開啟後生口門（95°）</button>
       <button id="vBayF">燈箱近看（街面）</button>
       <button id="vBayB">燈箱近看（平台／背面）</button>
     </div>
@@ -111,6 +113,9 @@ h2{font-size:18px;margin:26px 0 4px;font-weight:700}
     <span><i style="background:#7d8a93"></i>G.M.S. 鍍鋅鋼架（另行呈交）</span>
     <span><i style="background:#b5b2aa"></i>R.C. 結構（參考）</span>
     <span><i style="background:#ffd27a"></i>暗藏 LED 燈帶</span>
+    <span><i style="background:#d9483b"></i>50×50×5 鉛水角鐵框</span>
+    <span><i style="background:#2f74c0"></i>40×40×3 內框＋中豎扁鐵</span>
+    <span><i style="background:#e68a2e"></i>雙開 3mm 鋁板生口門鉸</span>
   </div>
 
   <div class="callout">
@@ -123,25 +128,32 @@ h2{font-size:18px;margin:26px 0 4px;font-weight:700}
     </ol>
   </div>
 
-  <h2>現場狀況（2026-12-10 相片）及 Panel 1 燈箱修正方案</h2>
-  <div class="callout">
-    <strong>現場情況：</strong>Panel 1 燈箱 1 / 3 / 4 位（燈箱 2 無）後面鐵扁通 B1 上已裝一支<strong>斜撐</strong>（已批結構，<strong>不可移位／改動</strong>）。原設計（AS-03 Section A/B：500 深，3mm LED 背光開啟板喺中間、後面 30mm 蜂巢檢修板）要由後面打開蜂巢板再拆 LED 背光板維修；斜撐就喺蜂巢板後面，<strong>檢修開口俾斜撐擋住</strong>，LED 背光板拆唔出。
-    <br><strong>斜撐資料（按工廠生產圖 ASF-101 / ASF-108，B座廣告牌鐵架，2025-06-16）：</strong>散通2（2 條，長 2421）喺燈箱 3（左下，由左上斜落右下）同燈箱 1（右下，由左下斜上右上）；散通3（1 條，長 2501）喺燈箱 4（左上，由左下斜上右上）。全部係 <strong>B4 80×80×6.3mm 方通</strong>，焊喺 C1 柱同 B1 散通之間。B1 中線 +11.75 / +13.10 / +14.60，柱 @2250。斜撐置中於<strong>後面嗰支 200×100 鐵扁通 B1</strong>（扁通中線離 500 深框後面 100mm，斜撐佔後面起計 60–140mm）：兩端都係<strong>收喺直身 C1 柱</strong>（直切焊喺柱面），唔係頂喺底料；低端啱啱喺下面 B1 之上，高端收喺上面 B1 底。上層右格（燈箱 1 上面）暫未列入燈箱範圍。
+  <h2>現場度數實做方案（2026-12-12 確認 · B 座 ①–④ ＋ A 座 ⑤–⑥）</h2>
+  <div class="callout" style="border-left-color:var(--acc)">
+    <strong>確認構造（由街面 → 平台背面，詳《廣告版後加燈箱鋁板現場度數.pdf》）：</strong>
+    <ol>
+      <li><strong>最前層（透光拉力布 VINYL）</strong>：設於 <code>AL02 / AL03</code> 鋁框前端，以 <strong><code>@300 c/c</code> 拉桿／羊眼圈（Rod / Eyebolt）</strong>收於鋁框內壁拉緊；由拉力布面至 LED 鋁板面發光腔約 <strong>130mm</strong>。</li>
+      <li><strong>中層（LED 背光板及支撐鐵框）</strong>：設於 <code>200×100×8 RHS</code> 主鐵架最前面（位於 80×80 斜撐前方，無陰影不碰撞）。外框及中橫用 <strong><code>50×50×5mm</code> 鉛水角鐵</strong>（各駁口位按實度切 <code>150×20</code> / <code>150×30</code> 角避開 145mm 鐵架耳仔板及螺栓頭），內框配 <strong><code>40×40×3mm</code> 角鐵</strong>，正面裝 <strong>3mm 白色鋁板（收螺絲固定）</strong>＋LED 燈帶；格中線設一條豎直 <strong>扁鐵</strong>。</li>
+      <li><strong>最後層（雙開 3mm 鋁板生口門）</strong>：<strong>刪除原圖 30mm 鋁蜂巢板</strong>，直接於 <code>200×100×8 RHS</code> 鐵架背面加裝 <strong>左右雙開 3mm 氟碳鋁板生口門</strong>（深灰 <code>NCS S 6000-N</code>，每邊 2 隻門鉸，中間收口於豎直扁鐵）。日常維修由平台打開生口門檢修 LED／火牛；點上方「<strong>開啟後生口門（95°）</strong>」可查看內部斜撐、角鐵框及切角避位。</li>
+      <li><strong>斜撐（ASF-101 / ASF-108，不可改動）</strong>：B 座 燈箱 ①③ 用散通 2（長 2421）、④ 用散通 3（長 2501），均為 <strong>B4 80×80×6.3 方通</strong>，置中於後面 200×100 鐵扁通，兩端直切焊入 C1 直柱。B 座上層中格及上層左格（背面睇）不設燈箱。</li>
+    </ol>
   </div>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>項目</th><th>原設計（衝突）</th><th>方案 A：前置燈箱</th><th>方案 B：保留 500 深 + 後門分件</th></tr></thead>
+      <thead>
+        <tr><th>燈箱</th><th>座數及位置（背面睇）</th><th class="num">實度淨闊</th><th class="num">實度淨高</th><th>單扇門約闊</th><th>切角避位（背面睇）</th><th>現場斜撐</th><th>剖面／步級備註</th></tr>
+      </thead>
       <tbody>
-        <tr><td>燈箱深度</td><td class="num">500（150 | 200 | 150）</td><td class="num">約 137（LED 背板 n −75 至拉力布 n +62）</td><td class="num">外觀 500；發光腔約 137</td></tr>
-        <tr><td>LED 背光板位置</td><td>中間（n −160），喺斜撐前面；但要由後面拆，俾斜撐擋住</td><td>移到鋼架正面（3mm 白鋁背板 + 白色側板）</td><td>同方案 A，移到鋼架正面（由正面或後門維修）</td></tr>
-        <tr><td>後面 30mm 蜂巢板</td><td>可開檢修 → 開唔到</td><td>改固定封板</td><td>沿斜撐分上下兩件可開門 + 160 闊固定蓋板（燈箱 2 照原設計一件）</td></tr>
-        <tr><td>維修方式</td><td>由平台（背面）</td><td>由街面拆拉力布框（需工作台／吊船）</td><td>LED 由背面門入（斜撐上下各一）或由正面</td></tr>
-        <tr><td>好處</td><td>—</td><td>做法簡單，斜撐完全收喺燈箱後面</td><td>保留背面檢修，外觀深度唔變</td></tr>
-        <tr><td>要留意</td><td>—</td><td>東京街面工作安排；137 深燈箱要用較密 LED / 擴散板先均勻</td><td>三角形門鉸位、防水；門要避開角碼</td></tr>
+        <tr><td><strong>①</strong></td><td>B 座 下層左（街面右下）</td><td class="num">2,140</td><td class="num">1,240</td><td class="num">約 1,066</td><td>右上 <code>150×20</code> · 右下 <code>150×30</code></td><td>散通 2（80×80）</td><td>前腔 130 · 底步級約 185</td></tr>
+        <tr><td><strong>②</strong></td><td>B 座 下層中</td><td class="num">2,130</td><td class="num">1,240</td><td class="num">約 1,061</td><td>右上 <code>150×20</code> · 右下 <code>150×30</code></td><td>無</td><td>前腔 130 · 底步級約 185</td></tr>
+        <tr><td><strong>③</strong></td><td>B 座 下層右（街面左下）</td><td class="num">2,150</td><td class="num">1,240</td><td class="num">約 1,071</td><td>左上 <code>150×20</code> · 左下 <code>150×30</code></td><td>散通 2（80×80）</td><td>前腔 130 · 底步級約 185</td></tr>
+        <tr><td><strong>④</strong></td><td>B 座 上層右（街面左上）</td><td class="num">2,150</td><td class="num">1,400</td><td class="num">約 1,071</td><td>左下 <code>150×30</code></td><td>散通 3（80×80）</td><td>頂角退 50 · 前腔 130</td></tr>
+        <tr><td><strong>⑤</strong></td><td>A 座 上層（<code>上</code>）</td><td class="num">2,680</td><td class="num">1,330</td><td class="num">約 1,336</td><td>右上 <code>150×30</code></td><td>無</td><td>頂退 50 · 底露 20 · 前腔 130</td></tr>
+        <tr><td><strong>⑥</strong></td><td>A 座 下層（<code>下</code>）</td><td class="num">2,680</td><td class="num">1,250</td><td class="num">約 1,336</td><td>右下 <code>150×30</code></td><td>無</td><td>頂 50 · 底步級 200 · 前腔 130</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="hint">待確認：① 上層右格（燈箱 1 上面）是否做燈箱；② 街面維修可行性；③ LED 至拉力布深度（光均勻度）；④ 需否向 ICU／房署再呈交。</p>
+  <p class="hint">前期對比方案紀錄（可於上方切換查看）：原設計（500 深 30mm 蜂巢板被斜撐擋住）／舊方案 A（前置燈箱固定後封）／舊方案 B（三角形斜分後門）均已由上述<strong>「現場度數實做方案」</strong>取代。</p>
 
   <h2>兩組廣告板主要尺寸（單位：mm／標高 mPD）</h2>
   <div class="table-wrap">
@@ -559,6 +571,114 @@ function main(){
     prism(path,c-175,c+175,yBase-450,yBase,nB-75,nB+275,mCon,ctx);     // R.C. plinth (separate submission)
   }
 
+  // ===== Shared Confirmed Site Light-Box Builder (2026-12-12 measurements, Boxes 1-6) =====
+  const mAngle50=STD(0xd9483b,{roughness:0.42,metalness:0.35});     // 50x50x5 galv angle (red per markup)
+  const mAngle40=STD(0x2f74c0,{roughness:0.42,metalness:0.4});      // 40x40x3 inner angle (blue per markup)
+  const mFlatBar=STD(0x2b6cb0,{roughness:0.38,metalness:0.55});     // vertical centre flat bar (扁鐵)
+  const mAluDoor=STD(0x4f555c,{roughness:0.48,metalness:0.32});     // 3mm double-leaf alum access door
+  const mHinge=STD(0xe68a2e,{roughness:0.35,metalness:0.6});        // door hinges (2 per jamb)
+  const mBolt=STD(0xd8e0e6,{roughness:0.25,metalness:0.8});         // eyebolts @300 & splice bolts
+  const doorPivots=[]; // {grp, dir: +1|-1} animated by bDoor toggle
+
+  function buildConfirmedBox(P,path,b,cfg,parent){
+    const s0=b.s0,s1=b.s1,y0=b.y0,y1=b.y1;
+    const yBot=y0+(cfg.yStepBot||0),yTop=y1;
+    const nF=cfg.nFrontSteel,nR=cfg.nRear;
+    const midS=(s0+s1)/2,midY=(yBot+yTop)/2;
+
+    // 1) Bottom steel B1 step bar if measured clear height < frame height (185 / 200mm step)
+    if(cfg.yStepBot>0){
+      prism(path,s0,s1,y0,yBot,nR,nF,mSteel,parent,true);
+    }
+
+    // 2) Corner splice cleat plates & bolt heads at notched corners (145mm cleat plate per ASF-103)
+    const notches=cfg.notches||[];
+    const hasNotch=(side,vert)=>notches.find(n=>n[0]===side&&n[1]===vert);
+    notches.forEach(([side,vert,nw,nh])=>{
+      const ns0=side==='s0'?s0:s1-nw,ns1=side==='s0'?s0+nw:s1;
+      const ny0=vert==='bot'?yBot:yTop-nh,ny1=vert==='bot'?yBot+nh:yTop;
+      prism(path,ns0,ns1,ny0,ny1,nR+20,nF-20,mSteel,parent,true);
+      // 2 hex bolt heads sticking out of the cleat plate
+      [0.35,0.72].forEach(f=>{
+        const bs=ns0+(ns1-ns0)*f;
+        prism(path,bs-12,bs+12,vert==='bot'?ny0:ny1-18,vert==='bot'?ny0+18:ny1,nR+50,nR+75,mBolt,parent,false);
+      });
+    });
+
+    // 3) 50x50x5mm galvanized angle outer frame (with real 150x20/30 corner notches!) + middle horizontal rail
+    const topL=hasNotch('s0','top')?s0+150:s0, topR=hasNotch('s1','top')?s1-150:s1;
+    const botL=hasNotch('s0','bot')?s0+150:s0, botR=hasNotch('s1','bot')?s1-150:s1;
+    const leftB=hasNotch('s0','bot')?yBot+30:yBot, leftT=hasNotch('s0','top')?yTop-25:yTop;
+    const rightB=hasNotch('s1','bot')?yBot+30:yBot, rightT=hasNotch('s1','top')?yTop-25:yTop;
+    // Top, bottom, left, right & mid horizontal 50x50x5 angles on front face of 200mm steel RHS
+    prism(path,topL,topR,yTop-50,yTop,nF-5,nF+45,mAngle50,parent,false);
+    prism(path,botL,botR,yBot,yBot+50,nF-5,nF+45,mAngle50,parent,false);
+    prism(path,s0,s0+50,leftB,leftT,nF-5,nF+45,mAngle50,parent,false);
+    prism(path,s1-50,s1,rightB,rightT,nF-5,nF+45,mAngle50,parent,false);
+    prism(path,s0+50,s1-50,midY-25,midY+25,nF-5,nF+45,mAngle50,parent,false); // middle horizontal angle (Page 3 & 8)
+
+    // 4) 40x40x3mm inner angle frame (blue per Page 7) nested inside 50x50x5
+    prism(path,s0+45,s1-45,yTop-85,yTop-45,nF+5,nF+45,mAngle40,parent,false);
+    prism(path,s0+45,s1-45,yBot+45,yBot+85,nF+5,nF+45,mAngle40,parent,false);
+    prism(path,s0+45,s0+85,yBot+45,yTop-45,nF+5,nF+45,mAngle40,parent,false);
+    prism(path,s1-85,s1-45,yBot+45,yTop-45,nF+5,nF+45,mAngle40,parent,false);
+
+    // 5) Screw-fixed 3mm white aluminium LED backing plate + glowing LED strips on front face + white side returns
+    const nLed=nF+48;
+    prism(path,s0+6,s1-6,yBot+6,yTop-6,nLed-3,nLed,mBacking,parent,false);
+    // 5 rows of LED strips on front of 3mm alu plate
+    for(let r=1;r<=5;r++){
+      const ly=yBot+(yTop-yBot)*(r/6);
+      prism(path,s0+70,s1-70,ly-10,ly+10,nLed,nLed+8,mLED,parent,false);
+    }
+    // White side light-box returns up to front Vinyl
+    prism(path,s0,s0+4,yBot,yTop,nLed,58,mBacking,parent,false);
+    prism(path,s1-4,s1,yBot,yTop,nLed,58,mBacking,parent,false);
+    prism(path,s0,s1,yBot,yBot+4,nLed,58,mBacking,parent,false);
+    prism(path,s0,s1,yTop-4,yTop,nLed,58,mBacking,parent,false);
+
+    // 6) Front VINYL translucent fabric at n +62 + @300 c/c Rod / Eyebolt fixed to AL02/AL03
+    const m=adMat(cfg.num+1,cfg.wMeas,cfg.hMeas,'燈箱 '+cfg.num+'（實度）');
+    P.fabrics.push(facePlane(path,s0,s1,y0,y1,62,m,parent));
+    const nEyes=Math.floor((s1-s0-200)/300);
+    for(let i=0;i<=nEyes;i++){
+      const es=s0+100+i*300;
+      prism(path,es-6,es+6,y1-34,y1-6,36,54,mBolt,parent,false); // top eyebolt
+      prism(path,es-6,es+6,y0+6,y0+34,36,54,mBolt,parent,false); // bottom eyebolt
+    }
+
+    // 7) Vertical centre flat bar (扁鐵, blue per Page 3 & 8) behind double-door meeting stile
+    prism(path,midS-25,midS+25,yBot,yTop,nR+4,nR+12,mFlatBar,parent,true);
+
+    // 8) Double-leaf 3mm aluminium rear access doors (雙開生口門) flush on rear of 200mm steel RHS!
+    // Hinged on left (s0) & right (s1) jambs, opening outward (+95 deg / -95 deg toward podium -n)
+    const fd=path.frame(midS);
+    const yaw=Math.atan2(-fd.d.z,fd.d.x); // local +X = fd.d, local +Z = fd.n
+    const halfW=(s1-s0)/2-4, dH=yTop-yBot-8;
+    [[-1,s0,+1],[1,s1,-1]].forEach(([side,hingeS,openSign])=>{
+      const piv=new THREE.Group();
+      piv.position.copy(path.at(hingeS,nR-2,midY));
+      piv.rotation.y=yaw;
+      parent.add(piv);
+      const xOff=side===-1?halfW/2:-halfW/2;
+      // 3mm folded alum door panel (22mm folded edge frame)
+      const leaf=new THREE.Mesh(new THREE.BoxGeometry(halfW,dH,22),mAluDoor);
+      leaf.position.set(xOff,0,-11);
+      piv.add(leaf);addEdge(leaf);
+      // Small door pull handle near meeting stile
+      const hdl=new THREE.Mesh(new THREE.BoxGeometry(16,120,24),mBolt);
+      hdl.position.set(side===-1?halfW-55:-(halfW-55),0,-26);
+      piv.add(hdl);
+      // 2 hinges on jamb (Page 3 orange hinge marks)
+      [-dH*0.32,dH*0.32].forEach(hy=>{
+        const hg=new THREE.Mesh(new THREE.BoxGeometry(22,70,22),mHinge);
+        hg.position.set(side===-1?6:-6,hy,-6);
+        piv.add(hg);
+      });
+      doorPivots.push({grp:piv,baseYaw:yaw,sign:openSign});
+    });
+  }
+
   // =====================================================================
   // PANEL 1 — Tonkin Street (Block B 1/F) — EL-01 / P-01 / S-01~03 / AS-01~03
   // =====================================================================
@@ -686,7 +806,7 @@ function main(){
     const mDoor=STD(0x5b6066,{roughness:0.6});
     const mCover=STD(0x2f3236,{roughness:0.5,metalness:0.3});
     BOX.forEach(b=>{if(b&&b.dg)polyPrism(diagPoly(b,DG_W/2),DG_N-DG_D/2,DG_N+DG_D/2,mDiag,siteG);});
-    const VG={clash:new THREE.Group(),A:new THREE.Group(),B:new THREE.Group()};
+    const VG={site:new THREE.Group(),clash:new THREE.Group(),A:new THREE.Group(),B:new THREE.Group()};
     Object.values(VG).forEach(g=>{g.visible=false;G.add(g);});
     // Clash markers: diagonal passes through the original LED backing panel plane (n -160)
     BOX.forEach(b=>{if(b&&b.dg){const m=polyPrism(diagPoly(b,DG_W/2+40),-262,-256,mClash,VG.clash);m.material=mClash;}});
@@ -718,9 +838,20 @@ function main(){
       prism(path,b.s0,b.s1,s=>cl(ln(s)-80),s=>cl(ln(s)+80),-432,-425,mCover,VG.B);
     });
     spareClose(VG.B);
+    // Confirmed 2026-12-12 site design (Block B: Boxes 1-4)
+    const SITE_CFG=[
+      null,
+      {num:1,wMeas:2140,hMeas:1240,yStepBot:160,nRear:-425,nFrontSteel:-225,notches:[['s0','top',150,20],['s0','bot',150,30]]},
+      {num:2,wMeas:2130,hMeas:1240,yStepBot:160,nRear:-425,nFrontSteel:-225,notches:[['s0','top',150,20],['s0','bot',150,30]]},
+      {num:3,wMeas:2150,hMeas:1240,yStepBot:160,nRear:-425,nFrontSteel:-225,notches:[['s1','top',150,20],['s1','bot',150,30]]},
+      {num:4,wMeas:2150,hMeas:1400,yStepBot:0,  nRear:-425,nFrontSteel:-225,notches:[['s1','bot',150,30]]}
+    ];
+    BOX.forEach((b,k)=>{if(b)buildConfirmedBox(P,path,b,SITE_CFG[k],VG.site);});
+    // Upper-right spare bay (not a light box): leave open / frame only per Page 1 site photo
     P.variant='orig';
     const HUDS={
       orig:null,
+      site:'<b>★ B 座現場實做方案（2026-12-12 度數確認）</b><br>燈箱 ① 2140×1240 · ② 2130×1240 · ③ 2150×1240 · ④ 2150×1400<br>紅＝50×50×5 鉛水角鐵（150×20/30 切角）· 藍＝40×40×3＋豎扁鐵<br>前 3mm LED 鋁板螺絲固定 · 後雙開 3mm 鋁板生口門（刪 30mm 蜂巢板）',
       clash:'<b>現場狀況：燈箱 1 / 3 / 4 位有斜撐 RHS</b><br>散通2 / 散通3：80×80×6.3 方通（ASF-101 / 108）<br>坐喺後面 200×100 鐵扁通 B1 正中（貼近後面檢修板）<br><span style="color:#d9483b">紅色＝後面檢修開口俾斜撐擋住</span><br>打開蜂巢板後拎唔到 LED 背光開啟板',
       A:'<b>方案 A：前置燈箱（150 深）</b><br>LED 背板裝喺鋼架正面，斜撐喺背板後面<br>後面蜂巢板改固定封板<br>維修由正面拆拉力布框（需街面工作台）',
       B:'<b>方案 B：保留 500 深 + 後門分件</b><br>LED 背板移到鋼架正面（免斜撐陰影）<br>後面檢修門沿斜撐分上下兩件（三角形）<br>斜撐位加 160 闊固定蓋板'
@@ -731,19 +862,20 @@ function main(){
       P.honey.visible=v==='orig';
       P.xbr.visible=v==='orig';
       siteG.visible=v!=='orig';
-      VG.clash.visible=v==='clash';VG.A.visible=v==='A';VG.B.visible=v==='B';
+      VG.site.visible=v==='site';VG.clash.visible=v==='clash';VG.A.visible=v==='A';VG.B.visible=v==='B';
     };
     P.setVariant('orig');
     const siteLabels=()=>{
       const A=(s,off,m)=>path.at(s,off,m);
       const out=[];
-      BOX.forEach((b,k)=>{if(!b)return;out.push(['燈箱 '+k+(b.dg?'（有斜撐）':'（無斜撐）'),A((b.s0+b.s1)/2,-175,b.y1-200)]);});
+      BOX.forEach((b,k)=>{if(!b)return;const c=SITE_CFG[k];out.push(['燈箱 '+k+(P.variant==='site'?`（${c.wMeas}×${c.hMeas}）`:(b.dg?'（有斜撐）':'（無斜撐）')),A((b.s0+b.s1)/2,-250,b.y1-180)]);});
       const b4=BOX[4];
       BOX.forEach(b=>{if(!b||!b.dg)return;const m=(b.ss0+b.ss1)/2;out.push([b.tag+'：80×80×6.3 方通',A(m,DG_N,dLine(b)(m))]);});
-      out.push(['未列入燈箱範圍（待確認）',A((SPARE.s0+SPARE.s1)/2,-175,(SPARE.y0+SPARE.y1)/2)]);
+      out.push(['不設燈箱（空格）',A((SPARE.s0+SPARE.s1)/2,-175,(SPARE.y0+SPARE.y1)/2)]);
       const b1=BOX[1];
       if(P.variant==='clash')out.push(['紅色：後面檢修開口俾斜撐擋住',A(b1.s1-500,-398,dLine(b1)(b1.s1-500))]);
       if(P.variant==='A')out.push(['LED 背板裝喺鋼架正面；後面蜂巢板固定',A(BOX[2].s0+700,-75,BOX[2].y0+400)]);
+      if(P.variant==='site'){out.push(['雙開 3mm 鋁板生口門（刪 30mm 蜂巢板）',A((BOX[2].s0+BOX[2].s1)/2,-440,BOX[2].y0+500)]);out.push(['50×50×5 角鐵框（150×20/30 切角）＋3mm LED 鋁板',A(BOX[1].s0+350,-200,BOX[1].y0+300)]);out.push(['中豎扁鐵',A((BOX[3].s0+BOX[3].s1)/2,-420,BOX[3].y0+600)]);}
       if(P.variant==='B'){out.push(['後門沿斜撐分兩件（可開）',A(BOX[3].s0+700,-425,BOX[3].y0+300)]);out.push(['斜撐位 160 闊固定蓋板',A(b1.s1-500,-432,dLine(b1)(b1.s1-500))]);}
       return out;
     };
@@ -852,7 +984,26 @@ function main(){
     prism(path,SEND+150,SEND+4200,L(10.25),L(10.40),-3000,300,mGhost,ctx);
 
     const fd=path.frame((FS+FE)/2);
-    P.hud='<b>Panel 2 · 荔枝角道 Lai Chi Kok Road（Block A 1/F）</b><br>廣告框 2,900 闊 × 3,345 高（+10.34 ~ +13.685）<br>上下兩層各 1 格 2690 闊背光廣告布<br>鋁板眉 5,975 闊，頂 +15.10 斜落 +14.70';
+    // ===== Block A Confirmed 2026-12-12 site design (Boxes 5 & 6) =====
+    const p2Site=new THREE.Group();p2Site.visible=false;G.add(p2Site);
+    const p2Rails=P.frame.rails,p2Posts=P.frame.posts;
+    // Deepen Panel 2 main steel posts to 200mm (-275..-75) inside p2Site so rear doors sit flush on steel back
+    [FS+52,FE-52].forEach(c=>prism(path,c-50,c+50,L(10.58),L(13.685),-275,-175,mSteel,p2Site,true));
+    const b6={s0:p2Posts[0][1],s1:p2Posts[1][0],y0:p2Rails[0][1],y1:p2Rails[1][0]};
+    const b5={s0:p2Posts[0][1],s1:p2Posts[1][0],y0:p2Rails[1][1],y1:p2Rails[2][0]};
+    buildConfirmedBox(P,path,b5,{num:5,wMeas:2680,hMeas:1330,yStepBot:0,  nRear:-275,nFrontSteel:-75,notches:[['s0','top',150,30]]},p2Site);
+    buildConfirmedBox(P,path,b6,{num:6,wMeas:2680,hMeas:1250,yStepBot:150,nRear:-275,nFrontSteel:-75,notches:[['s0','bot',150,30]]},p2Site);
+    P.variant='orig';
+    P.setVariant=v=>{
+      P.variant=v==='site'?'site':'orig';
+      P.infill.visible=P.variant==='orig';
+      P.honey.visible=P.variant==='orig';
+      P.xbr.visible=P.variant==='orig';
+      p2Site.visible=P.variant==='site';
+    };
+    P.hudOrig='<b>Panel 2 · 荔枝角道 Lai Chi Kok Road（Block A 1/F）</b><br>廣告框 2,900 闊 × 3,345 高（+10.34 ~ +13.685）<br>上下兩層各 1 格 2690 闊背光廣告布<br>鋁板眉 5,975 闊，頂 +15.10 斜落 +14.70';
+    P.hudSite='<b>★ A 座現場實做方案（2026-12-12 度數確認）</b><br>燈箱 ⑤ 上層 2680×1330（右上切角 150×30）<br>燈箱 ⑥ 下層 2680×1250（右下切角 150×30 · 底步級 200）<br>50×50×5 角鐵框＋40×40×3 內框＋3mm LED 鋁板＋後雙開 3mm 鋁板生口門';
+    Object.defineProperty(P,'hud',{get:()=>P.variant==='site'?P.hudSite:P.hudOrig});
     P.views=()=>{
       const C=path.at(SEND*0.55,0,L(12.4)),d=fd.d,n=fd.n,up=new V3(0,1,0);
       const add=(...a)=>a.reduce((p,[v,k])=>p.addScaledVector(v,k),C.clone());
@@ -861,11 +1012,21 @@ function main(){
         front:[add([n,27000],[up,600]),C.clone()],
         back:[add([n,-13000],[d,6000],[up,6500]),path.at(SU+3000,-800,L(12.6))],
         sec:[path.at(SEND+7000,-1200,L(13.2)),path.at(SU+2500,-900,L(12.6))],
-        top:[add([up,32000],[n,40]),C]
+        top:[add([up,32000],[n,40]),C],
+        bayB:[path.at((FS+FE)/2+600,-6800,L(12.3)),path.at((FS+FE)/2,-175,L(12.1))],
+        bayF:[path.at((FS+FE)/2-800,7200,L(12.1)),path.at((FS+FE)/2,0,L(12.1))]
       };
     };
     P.labels=()=>{
       const A=(s,off,m)=>path.at(s,off,L(m));
+      if(P.variant==='site')return[
+        ['燈箱 ⑤ 上層（2680×1330 · 右上切角 150×30）',A((FS+FE)/2,-150,13.15)],
+        ['燈箱 ⑥ 下層（2680×1250 · 右下切角 150×30）',A((FS+FE)/2,-150,11.6)],
+        ['雙開 3mm 鋁板生口門（刪 30mm 蜂巢板）',A((FS+FE)/2,-290,12.5)],
+        ['50×50×5 角鐵框＋40×40×3＋3mm LED 鋁板',A(FS+500,-60,11.2)],
+        ['中豎扁鐵',A((FS+FE)/2,-275,11.2)],
+        ['@300 c/c Eyebolt 拉緊 VINYL（前腔 130）',A(FE-500,65,13.4)]
+      ];
       return[
         ['背光透光拉力布廣告 2690 × 1400（下層）',A(FS+1450,75,11.3)],
         ['背光透光拉力布廣告 2690 × 1395（上層）',A(FS+1450,75,12.9)],
@@ -904,18 +1065,34 @@ function main(){
   window._lke={cam,ctl,panels,set:(p,t)=>{cam.position.copy(p);ctl.target.copy(t);anim=null;},go:k=>{const [p,t]=panels[cur].views()[k];cam.position.copy(p);ctl.target.copy(t);anim=null;}};
   const tog=(b,on)=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);};
   const mBtns=[document.getElementById('mP1'),document.getElementById('mP2')];
-  const siteBar=document.getElementById('siteBar');
-  mBtns.forEach((b,i)=>b.onclick=()=>{cur=i;mBtns.forEach((x,j)=>tog(x,j===i));siteBar.style.display=i===0?'':'none';applyPanel();go('iso');});
-  const vrBtns={orig:document.getElementById('vrOrig'),clash:document.getElementById('vrClash'),A:document.getElementById('vrA'),B:document.getElementById('vrB')};
-  const setVariant=v=>{
-    panels[0].setVariant(v);
+  const vrBtns={site:document.getElementById('vrSite'),orig:document.getElementById('vrOrig'),clash:document.getElementById('vrClash'),A:document.getElementById('vrA'),B:document.getElementById('vrB')};
+  const bDoor=document.getElementById('bDoor');
+  let doorOpen=true,doorT=1;
+  bDoor.onclick=()=>{doorOpen=!doorOpen;tog(bDoor,doorOpen);};
+  const syncSiteBar=()=>{
+    ['clash','A','B'].forEach(k=>vrBtns[k].style.display=cur===0?'':'none');
+    const v=panels[cur].variant||'orig';
     Object.entries(vrBtns).forEach(([k,b])=>tog(b,k===v));
+    bDoor.style.display=v==='site'?'':'none';
+  };
+  mBtns.forEach((b,i)=>b.onclick=()=>{cur=i;mBtns.forEach((x,j)=>tog(x,j===i));syncSiteBar();applyPanel();go(panels[cur].variant==='site'?'bayB':'iso');});
+  const setVariant=v=>{
+    panels[cur].setVariant(v);
+    syncSiteBar();
     applyPanel();
     go(v==='A'?'bayF':v==='orig'?'iso':'bayB');
   };
   Object.entries(vrBtns).forEach(([k,b])=>b.onclick=()=>setVariant(k));
-  const qv=new URLSearchParams(location.search).get('v');
-  if(qv&&vrBtns[qv])panels[0].setVariant(qv),Object.entries(vrBtns).forEach(([k,b])=>tog(b,k===qv));
+  const qp=new URLSearchParams(location.search);
+  const qv=qp.get('v')||'site';
+  const qPanel=qp.get('p');
+  if(qPanel==='2'){cur=1;mBtns.forEach((x,j)=>tog(x,j===1));}
+  panels[0].setVariant(vrBtns[qv]?qv:'site');
+  panels[1].setVariant(qv==='orig'?'orig':'site');
+  if(qp.get('door')==='0'){doorOpen=false;doorT=0;}
+  tog(bDoor,doorOpen);
+  doorPivots.forEach(d=>d.grp.rotation.y=d.baseYaw+d.sign*(doorOpen?Math.PI*0.53:0));
+  syncSiteBar();
 
   const bNight=document.getElementById('bNight');
   bNight.onclick=()=>{
@@ -949,7 +1126,7 @@ function main(){
   document.getElementById('vBayF').onclick=()=>go('bayF');
   document.getElementById('vBayB').onclick=()=>go('bayB');
   applyPanel();
-  const iv=panels[cur].views()[qv&&vrBtns[qv]?(qv==='A'?'bayF':'bayB'):'iso'];
+  const iv=panels[cur].views()[qv==='A'?'bayF':qv==='orig'?'iso':'bayB'];
   cam.position.copy(iv[0]);ctl.target.copy(iv[1]);
 
   const size=()=>{
@@ -968,6 +1145,13 @@ function main(){
       cam.position.lerpVectors(anim.p0,anim.p1,k);
       ctl.target.lerpVectors(anim.t0,anim.t1,k);
       if(k>=1)anim=null;
+    }
+    const tDoor=doorOpen?1:0;
+    if(Math.abs(doorT-tDoor)>0.002){
+      doorT+=(tDoor-doorT)*0.12;
+      if(Math.abs(doorT-tDoor)<=0.002)doorT=tDoor;
+      const ang=doorT*Math.PI*0.53; // 95 deg outward toward podium
+      doorPivots.forEach(d=>d.grp.rotation.y=d.baseYaw+d.sign*ang);
     }
     ctl.update();
     renderer.render(scene,cam);
