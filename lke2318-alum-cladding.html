@@ -511,7 +511,7 @@ function main(){
   const MODES={};
   (()=>{
     const SB=12362,SE=SB+3440,ang=58*Math.PI/180;
-    const raw=[[0,0],[SB,0],[SB+3440*Math.cos(ang),3440*Math.sin(ang)]];
+    const raw=[[0,0],[SB,0],[SB+3440*Math.cos(ang),-3440*Math.sin(ang)]];
     const cx=(raw[0][0]+raw[2][0])/2,cz=(raw[0][1]+raw[2][1])/2;
     const path=Path(raw.map(p=>[p[0]-cx,p[1]-cz]));
     const root=new THREE.Group();scene.add(root);
