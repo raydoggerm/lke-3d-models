@@ -124,7 +124,7 @@ h2{font-size:18px;margin:26px 0 4px;font-weight:700}
   <h2>現場狀況（2026-12-10 相片）及 Panel 1 燈箱修正方案</h2>
   <div class="callout">
     <strong>現場情況：</strong>Panel 1 燈箱 1 / 3 / 4 位（燈箱 2 無）鋼架中間已裝一支<strong>斜撐 RHS</strong>（已批結構，<strong>不可移位／改動</strong>）。原設計（AS-03 Section A/B：150 | 200 | 150 = 500 深，3mm LED 背光開啟板喺鋼架中間、後面 30mm 蜂巢檢修板）會同斜撐相撞：LED 背光板裝唔落，後面檢修板打開後亦俾斜撐擋住。
-    <br><strong>斜撐資料（按工廠生產圖 ASF-101 / ASF-108，B座廣告牌鐵架，2025-06-16）：</strong>散通2（2 條，長 2421）喺燈箱 3（左下，由左上斜落右下）同燈箱 1（右下，由左下斜上右上）；散通3（1 條，長 2501）喺燈箱 4（左上，由左下斜上右上）。全部係 <strong>B4 80×80×6.3mm 方通</strong>，斜切後直接焊喺 C1 柱（200×100×8 扁通）同 B1 散通之間。B1 中線 +11.75 / +13.10 / +14.60，柱 @2250。斜撐喺 200 深鋼架入面嘅前後位置圖上冇標，模型暫時放中間（現場請度返）。上層右格（燈箱 1 上面）暫未列入燈箱範圍。
+    <br><strong>斜撐資料（按工廠生產圖 ASF-101 / ASF-108，B座廣告牌鐵架，2025-06-16）：</strong>散通2（2 條，長 2421）喺燈箱 3（左下，由左上斜落右下）同燈箱 1（右下，由左下斜上右上）；散通3（1 條，長 2501）喺燈箱 4（左上，由左下斜上右上）。全部係 <strong>B4 80×80×6.3mm 方通</strong>，斜切後直接焊喺 C1 柱（200×100×8 扁通）同 B1 散通之間。B1 中線 +11.75 / +13.10 / +14.60，柱 @2250。斜撐垂直及水平都置中於 B1 散通（即喺 200 深鋼架正中，兩端坐喺 B1 / C1 面中間）。上層右格（燈箱 1 上面）暫未列入燈箱範圍。
   </div>
   <div class="table-wrap">
     <table>
@@ -139,7 +139,7 @@ h2{font-size:18px;margin:26px 0 4px;font-weight:700}
       </tbody>
     </table>
   </div>
-  <p class="hint">待確認：① 斜撐喺 200 深鋼架入面嘅前後位置（現場度）；② 上層右格（燈箱 1 上面）是否做燈箱；③ 街面維修可行性；④ LED 至拉力布深度（光均勻度）；⑤ 需否向 ICU／房署再呈交。</p>
+  <p class="hint">待確認：① 上層右格（燈箱 1 上面）是否做燈箱；② 街面維修可行性；③ LED 至拉力布深度（光均勻度）；④ 需否向 ICU／房署再呈交。</p>
 
   <h2>兩組廣告板主要尺寸（單位：mm／標高 mPD）</h2>
   <div class="table-wrap">
@@ -639,33 +639,46 @@ function main(){
     // Shop drawing ASF-101 / ASF-108 (B座廣告牌鐵架, 2025-06-16): 散通2 (2 nos, L=2421) & 散通3 (1 no, L=2501)
     // = B4 80x80x6.3 SHS, mitre-cut and welded between C1 posts and B1 rails (200x100x8 RHS, 200 deep).
     // Steel clear bays: posts C1 100 wide @2250 c/c; B1 rails c/l +11.75 / +13.10 / +14.60 (100 high).
-    // Depth position inside the 200-deep steel zone assumed central (n -175).
+    // Confirmed by site: diagonal centred on B1 both vertically and horizontally (depth centre n -175).
     const DG_W=80,DG_D=80,DG_N=-175;
     const SY=[[L(11.80),L(13.05)],[L(13.15),L(14.55)]];
     const pc=i=>(posts[i][0]+posts[i][1])/2;
     BOX.forEach((b,k)=>{if(!b)return;const r=k===4?1:0,i=k===1?2:k===2?1:0;b.ss0=pc(i)+50;b.ss1=pc(i+1)-50;b.sy0=SY[r][0];b.sy1=SY[r][1];b.tag=k===4?'散通3':'散通2';});
-    const dEnds=b=>{const up=b.dg==='/',e=20;return[[b.ss0+e,up?b.sy0+e:b.sy1-e],[b.ss1-e,up?b.sy1-e:b.sy0+e]];};
+    // Diagonal runs corner-to-corner of the bay, cut square against the B1 rail faces and C1 post faces,
+    // centred on B1 both ways (vertical plane = B1 depth centre n -175; ends sit centrally on the B1 faces).
+    const dEnds=b=>{const up=b.dg==='/';return[[b.s0,up?b.y0:b.y1],[b.s1,up?b.y1:b.y0]];};
     const dLine=b=>{const [[sa,ya],[sb,yb]]=dEnds(b);return s=>ya+(s-sa)/(sb-sa)*(yb-ya);};
+    // band of half-width hw (perpendicular) around the diagonal, clipped to the bay rectangle (Sutherland-Hodgman)
+    const diagPoly=(b,hw)=>{
+      const [[sa,ya],[sb,yb]]=dEnds(b),dx=sb-sa,dy=yb-ya,L2=Math.hypot(dx,dy),nx=-dy/L2*hw,ny=dx/L2*hw,ex=dx/L2*400,ey=dy/L2*400;
+      let poly=[[sa-ex+nx,ya-ey+ny],[sb+ex+nx,yb+ey+ny],[sb+ex-nx,yb+ey-ny],[sa-ex-nx,ya-ey-ny]];
+      const clip=(pl,f,v,keepGreater)=>{const out=[];for(let i=0;i<pl.length;i++){const A=pl[i],B=pl[(i+1)%pl.length];
+        const ina=keepGreater?A[f]>=v:A[f]<=v,inb=keepGreater?B[f]>=v:B[f]<=v;
+        if(ina)out.push(A);if(ina!==inb){const t=(v-A[f])/(B[f]-A[f]);out.push([A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t]);}}return out;};
+      poly=clip(poly,0,b.s0,true);poly=clip(poly,0,b.s1,false);poly=clip(poly,1,b.y0,true);poly=clip(poly,1,b.y1,false);
+      return poly;
+    };
+    const polyPrism=(pts,n0,n1,mat,parent)=>{
+      const V=[],I=[],k=pts.length;
+      pts.forEach(([ss,yy])=>{const a=path.at(ss,n0,yy);V.push(a.x,a.y,a.z);});
+      pts.forEach(([ss,yy])=>{const a=path.at(ss,n1,yy);V.push(a.x,a.y,a.z);});
+      for(let i=1;i<k-1;i++){I.push(0,i,i+1);I.push(k,k+i+1,k+i);}
+      for(let i=0;i<k;i++){const j=(i+1)%k;I.push(i,j,k+j,i,k+j,k+i);}
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(V,3));g.setIndex(I);
+      const ng=g.toNonIndexed();ng.computeVertexNormals();
+      const m=new THREE.Mesh(ng,new THREE.MeshStandardMaterial({color:mat.color,metalness:mat.metalness,roughness:mat.roughness,side:THREE.DoubleSide}));
+      parent.add(m);if(typeof addEdge==='function')addEdge(m);return m;
+    };
     const siteG=new THREE.Group();steel.add(siteG);
     const mDiag=STD(0x55636c,{metalness:0.55,roughness:0.35});
     const mClash=new THREE.MeshBasicMaterial({color:0xff2d2d,transparent:true,opacity:0.65,depthWrite:false});
     const mDoor=STD(0x5b6066,{roughness:0.6});
     const mCover=STD(0x2f3236,{roughness:0.5,metalness:0.3});
-    BOX.forEach(b=>{
-      if(!b||!b.dg)return;
-      const [[sa,ya],[sb,yb]]=dEnds(b);
-      rod(path.at(sa,DG_N,ya),path.at(sb,DG_N,yb),DG_D,DG_W,mDiag,siteG);
-    });
-    // B1 200x100x8 RHS rails (shop drawing levels) so the diagonal ends read correctly
-    [11.75,13.10,14.60].forEach(c=>prism(path,posts[0][0],posts[3][1],L(c-0.05),L(c+0.05),-275,-75,mDiag,siteG));
+    BOX.forEach(b=>{if(b&&b.dg)polyPrism(diagPoly(b,DG_W/2),DG_N-DG_D/2,DG_N+DG_D/2,mDiag,siteG);});
     const VG={clash:new THREE.Group(),A:new THREE.Group(),B:new THREE.Group()};
     Object.values(VG).forEach(g=>{g.visible=false;G.add(g);});
     // Clash markers: diagonal passes through the original LED backing panel plane (n -160)
-    BOX.forEach(b=>{
-      if(!b||!b.dg)return;
-      const [[sa,ya],[sb,yb]]=dEnds(b);
-      rod(path.at(sa,-158,ya),path.at(sb,-158,yb),30,DG_W+80,mClash,VG.clash);
-    });
+    BOX.forEach(b=>{if(b&&b.dg){const m=polyPrism(diagPoly(b,DG_W/2+40),-162,-156,mClash,VG.clash);m.material=mClash;}});
     // Light box in front of the steel (LED tray at n -75, fabric at n +62, white returns)
     const lightBox=(b,k,g)=>{
       prism(path,b.s0,b.s1,b.y0,b.y1,-75,-72,mBacking,g,false);
