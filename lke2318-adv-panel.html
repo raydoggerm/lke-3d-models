@@ -123,15 +123,15 @@ h2{font-size:18px;margin:26px 0 4px;font-weight:700}
 
   <h2>現場狀況（2026-12-10 相片）及 Panel 1 燈箱修正方案</h2>
   <div class="callout">
-    <strong>現場情況：</strong>Panel 1 燈箱 1 / 3 / 4 位（燈箱 2 無）鋼架中間已裝一支<strong>斜撐 RHS</strong>（已批結構，<strong>不可移位／改動</strong>）。原設計（AS-03 Section A/B：150 | 200 | 150 = 500 深，3mm LED 背光開啟板喺鋼架中間、後面 30mm 蜂巢檢修板）會同斜撐相撞：LED 背光板裝唔落，後面檢修板打開後亦俾斜撐擋住。
-    <br><strong>斜撐資料（按工廠生產圖 ASF-101 / ASF-108，B座廣告牌鐵架，2025-06-16）：</strong>散通2（2 條，長 2421）喺燈箱 3（左下，由左上斜落右下）同燈箱 1（右下，由左下斜上右上）；散通3（1 條，長 2501）喺燈箱 4（左上，由左下斜上右上）。全部係 <strong>B4 80×80×6.3mm 方通</strong>，斜切後直接焊喺 C1 柱（200×100×8 扁通）同 B1 散通之間。B1 中線 +11.75 / +13.10 / +14.60，柱 @2250。斜撐置中於 B1 散通（200 深正中）：低端坐喺底 B1 扁通上面（平切，頂住 C1），高端切平頂住另一邊 C1、收喺上面 B1 底。上層右格（燈箱 1 上面）暫未列入燈箱範圍。
+    <strong>現場情況：</strong>Panel 1 燈箱 1 / 3 / 4 位（燈箱 2 無）後面鐵扁通 B1 上已裝一支<strong>斜撐</strong>（已批結構，<strong>不可移位／改動</strong>）。原設計（AS-03 Section A/B：500 深，3mm LED 背光開啟板喺中間、後面 30mm 蜂巢檢修板）要由後面打開蜂巢板再拆 LED 背光板維修；斜撐就喺蜂巢板後面，<strong>檢修開口俾斜撐擋住</strong>，LED 背光板拆唔出。
+    <br><strong>斜撐資料（按工廠生產圖 ASF-101 / ASF-108，B座廣告牌鐵架，2025-06-16）：</strong>散通2（2 條，長 2421）喺燈箱 3（左下，由左上斜落右下）同燈箱 1（右下，由左下斜上右上）；散通3（1 條，長 2501）喺燈箱 4（左上，由左下斜上右上）。全部係 <strong>B4 80×80×6.3mm 方通</strong>，焊喺 C1 柱同 B1 散通之間。B1 中線 +11.75 / +13.10 / +14.60，柱 @2250。斜撐置中於<strong>後面嗰支 200×100 鐵扁通 B1</strong>（扁通中線離 500 深框後面 100mm，斜撐佔後面起計 60–140mm）：低端坐喺底 B1 扁通上面（平切，頂住 C1），高端切平頂住另一邊 C1、收喺上面 B1 底。上層右格（燈箱 1 上面）暫未列入燈箱範圍。
   </div>
   <div class="table-wrap">
     <table>
       <thead><tr><th>項目</th><th>原設計（衝突）</th><th>方案 A：前置燈箱</th><th>方案 B：保留 500 深 + 後門分件</th></tr></thead>
       <tbody>
         <tr><td>燈箱深度</td><td class="num">500（150 | 200 | 150）</td><td class="num">約 137（LED 背板 n −75 至拉力布 n +62）</td><td class="num">外觀 500；發光腔約 137</td></tr>
-        <tr><td>LED 背光板位置</td><td>鋼架中間（n −160）→ 撞斜撐</td><td>移到鋼架正面（3mm 白鋁背板 + 白色側板）</td><td>同方案 A，移到鋼架正面（避免斜撐陰影）</td></tr>
+        <tr><td>LED 背光板位置</td><td>中間（n −160），喺斜撐前面；但要由後面拆，俾斜撐擋住</td><td>移到鋼架正面（3mm 白鋁背板 + 白色側板）</td><td>同方案 A，移到鋼架正面（由正面或後門維修）</td></tr>
         <tr><td>後面 30mm 蜂巢板</td><td>可開檢修 → 開唔到</td><td>改固定封板</td><td>沿斜撐分上下兩件可開門 + 160 闊固定蓋板（燈箱 2 照原設計一件）</td></tr>
         <tr><td>維修方式</td><td>由平台（背面）</td><td>由街面拆拉力布框（需工作台／吊船）</td><td>LED 由背面門入（斜撐上下各一）或由正面</td></tr>
         <tr><td>好處</td><td>—</td><td>做法簡單，斜撐完全收喺燈箱後面</td><td>保留背面檢修，外觀深度唔變</td></tr>
@@ -639,8 +639,8 @@ function main(){
     // Shop drawing ASF-101 / ASF-108 (B座廣告牌鐵架, 2025-06-16): 散通2 (2 nos, L=2421) & 散通3 (1 no, L=2501)
     // = B4 80x80x6.3 SHS, mitre-cut and welded between C1 posts and B1 rails (200x100x8 RHS, 200 deep).
     // Steel clear bays: posts C1 100 wide @2250 c/c; B1 rails c/l +11.75 / +13.10 / +14.60 (100 high).
-    // Confirmed by site: diagonal centred on B1 both vertically and horizontally (depth centre n -175).
-    const DG_W=80,DG_D=80,DG_N=-175;
+    // Confirmed by site: diagonal centred on the REAR 200x100 steel B1 flat (n -425 ~ -225, centre -325).
+    const DG_W=80,DG_D=80,DG_N=-325; // centred on the rear 200x100 steel B1 flat (n -425 ~ -225), per site
     const SY=[[L(11.80),L(13.05)],[L(13.15),L(14.55)]];
     const pc=i=>(posts[i][0]+posts[i][1])/2;
     BOX.forEach((b,k)=>{if(!b)return;const r=k===4?1:0,i=k===1?2:k===2?1:0;b.ss0=pc(i)+50;b.ss1=pc(i+1)-50;b.sy0=SY[r][0];b.sy1=SY[r][1];b.tag=k===4?'散通3':'散通2';});
@@ -685,7 +685,7 @@ function main(){
     const VG={clash:new THREE.Group(),A:new THREE.Group(),B:new THREE.Group()};
     Object.values(VG).forEach(g=>{g.visible=false;G.add(g);});
     // Clash markers: diagonal passes through the original LED backing panel plane (n -160)
-    BOX.forEach(b=>{if(b&&b.dg){const m=polyPrism(diagPoly(b,DG_W/2+40),-162,-156,mClash,VG.clash);m.material=mClash;}});
+    BOX.forEach(b=>{if(b&&b.dg){const m=polyPrism(diagPoly(b,DG_W/2+40),-262,-256,mClash,VG.clash);m.material=mClash;}});
     // Light box in front of the steel (LED tray at n -75, fabric at n +62, white returns)
     const lightBox=(b,k,g)=>{
       prism(path,b.s0,b.s1,b.y0,b.y1,-75,-72,mBacking,g,false);
@@ -717,7 +717,7 @@ function main(){
     P.variant='orig';
     const HUDS={
       orig:null,
-      clash:'<b>現場狀況：燈箱 1 / 3 / 4 位有斜撐 RHS</b><br>散通2 / 散通3：80×80×6.3 方通（ASF-101 / 108）<br>焊喺 C1 柱同 B1 扁通之間（200 深鋼架內）<br><span style="color:#d9483b">紅色＝穿過原設計 LED 背光板位置</span><br>後面檢修板打開後亦俾斜撐擋住',
+      clash:'<b>現場狀況：燈箱 1 / 3 / 4 位有斜撐 RHS</b><br>散通2 / 散通3：80×80×6.3 方通（ASF-101 / 108）<br>坐喺後面 200×100 鐵扁通 B1 正中（貼近後面檢修板）<br><span style="color:#d9483b">紅色＝後面檢修開口俾斜撐擋住</span><br>打開蜂巢板後拎唔到 LED 背光開啟板',
       A:'<b>方案 A：前置燈箱（150 深）</b><br>LED 背板裝喺鋼架正面，斜撐喺背板後面<br>後面蜂巢板改固定封板<br>維修由正面拆拉力布框（需街面工作台）',
       B:'<b>方案 B：保留 500 深 + 後門分件</b><br>LED 背板移到鋼架正面（免斜撐陰影）<br>後面檢修門沿斜撐分上下兩件（三角形）<br>斜撐位加 160 闊固定蓋板'
     };
@@ -738,7 +738,7 @@ function main(){
       BOX.forEach(b=>{if(!b||!b.dg)return;const m=(b.ss0+b.ss1)/2;out.push([b.tag+'：80×80×6.3 方通',A(m,DG_N,dLine(b)(m))]);});
       out.push(['未列入燈箱範圍（待確認）',A((SPARE.s0+SPARE.s1)/2,-175,(SPARE.y0+SPARE.y1)/2)]);
       const b1=BOX[1];
-      if(P.variant==='clash')out.push(['紅色：斜撐穿過原 LED 背光板（n −160）',A(b1.s1-500,-160,dLine(b1)(b1.s1-500))]);
+      if(P.variant==='clash')out.push(['紅色：後面檢修開口俾斜撐擋住',A(b1.s1-500,-398,dLine(b1)(b1.s1-500))]);
       if(P.variant==='A')out.push(['LED 背板裝喺鋼架正面；後面蜂巢板固定',A(BOX[2].s0+700,-75,BOX[2].y0+400)]);
       if(P.variant==='B'){out.push(['後門沿斜撐分兩件（可開）',A(BOX[3].s0+700,-425,BOX[3].y0+300)]);out.push(['斜撐位 160 闊固定蓋板',A(b1.s1-500,-432,dLine(b1)(b1.s1-500))]);}
       return out;
@@ -897,7 +897,7 @@ function main(){
     anim={p0:cam.position.clone(),t0:ctl.target.clone(),p1:p.clone(),t1:t.clone(),s:performance.now()};
   };
 
-  window._lke={go:k=>{const [p,t]=panels[cur].views()[k];cam.position.copy(p);ctl.target.copy(t);anim=null;}};
+  window._lke={cam,ctl,panels,set:(p,t)=>{cam.position.copy(p);ctl.target.copy(t);anim=null;},go:k=>{const [p,t]=panels[cur].views()[k];cam.position.copy(p);ctl.target.copy(t);anim=null;}};
   const tog=(b,on)=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);};
   const mBtns=[document.getElementById('mP1'),document.getElementById('mP2')];
   const siteBar=document.getElementById('siteBar');
