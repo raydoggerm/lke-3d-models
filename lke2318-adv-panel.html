@@ -71,6 +71,15 @@ h2{font-size:18px;margin:26px 0 4px;font-weight:700}
       <button id="mP1" class="on" aria-pressed="true">Panel 1 · 東京街 Tonkin St（Block B）</button>
       <button id="mP2" aria-pressed="false">Panel 2 · 荔枝角道 Lai Chi Kok Rd（Block A）</button>
     </div>
+    <div class="bar" id="siteBar">
+      <span class="bar-label">Panel 1 燈箱版本：</span>
+      <button id="vrOrig" class="on" aria-pressed="true">原設計（ICU 圖）</button>
+      <button id="vrClash" aria-pressed="false">現場有斜撐（原設計衝突）</button>
+      <button id="vrA" aria-pressed="false">方案 A：前置燈箱</button>
+      <button id="vrB" aria-pressed="false">方案 B：後門分件</button>
+      <button id="vBayF">燈箱近看（街面）</button>
+      <button id="vBayB">燈箱近看（平台／背面）</button>
+    </div>
     <div class="bar">
       <span class="bar-label">顯示：</span>
       <button id="bNight" aria-pressed="false">夜景（LED 背光）</button>
@@ -111,6 +120,26 @@ h2{font-size:18px;margin:26px 0 4px;font-weight:700}
       <li>3mm 背光開啟板（LED）及 30mm 鋁蜂巢檢修板在 ICU 圖標明「NOT FOR APPROVAL」；主鋼架、背撐、R.C. 墩座及金屬欄杆均「UNDER SEPARATE SUBMISSION」，模型只作示意。</li>
     </ol>
   </div>
+
+  <h2>現場狀況（2026-12-10 相片）及 Panel 1 燈箱修正方案</h2>
+  <div class="callout">
+    <strong>現場情況：</strong>Panel 1 燈箱 1 / 3 / 4 位（燈箱 2 無）鋼架中間已裝一支<strong>斜撐 RHS</strong>（已批結構，<strong>不可移位／改動</strong>）。原設計（AS-03 Section A/B：150 | 200 | 150 = 500 深，3mm LED 背光開啟板喺鋼架中間、後面 30mm 蜂巢檢修板）會同斜撐相撞：LED 背光板裝唔落，後面檢修板打開後亦俾斜撐擋住。
+    <br><strong>模型假設：</strong>斜撐暫按 150×100 RHS、置中於 200 深鋼架區，方向按相片估計；<strong>尺寸、方向及角碼位置待工廠圖確認後更新</strong>。上層右格（燈箱 1 上面）暫未列入燈箱範圍。
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>項目</th><th>原設計（衝突）</th><th>方案 A：前置燈箱</th><th>方案 B：保留 500 深 + 後門分件</th></tr></thead>
+      <tbody>
+        <tr><td>燈箱深度</td><td class="num">500（150 | 200 | 150）</td><td class="num">約 137（LED 背板 n −75 至拉力布 n +62）</td><td class="num">外觀 500；發光腔約 137</td></tr>
+        <tr><td>LED 背光板位置</td><td>鋼架中間（n −160）→ 撞斜撐</td><td>移到鋼架正面（3mm 白鋁背板 + 白色側板）</td><td>同方案 A，移到鋼架正面（避免斜撐陰影）</td></tr>
+        <tr><td>後面 30mm 蜂巢板</td><td>可開檢修 → 開唔到</td><td>改固定封板</td><td>沿斜撐分上下兩件可開門 + 240 闊固定蓋板（燈箱 2 照原設計一件）</td></tr>
+        <tr><td>維修方式</td><td>由平台（背面）</td><td>由街面拆拉力布框（需工作台／吊船）</td><td>LED 由背面門入（斜撐上下各一）或由正面</td></tr>
+        <tr><td>好處</td><td>—</td><td>做法簡單，斜撐完全收喺燈箱後面</td><td>保留背面檢修，外觀深度唔變</td></tr>
+        <tr><td>要留意</td><td>—</td><td>東京街面工作安排；137 深燈箱要用較密 LED / 擴散板先均勻</td><td>三角形門鉸位、防水；門要避開角碼</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="hint">待確認：① 斜撐工廠圖（尺寸、方向、角碼）；② 上層右格（燈箱 1 上面）是否做燈箱；③ 街面維修可行性；④ LED 至拉力布深度（光均勻度）；⑤ 需否向 ICU／房署再呈交。</p>
 
   <h2>兩組廣告板主要尺寸（單位：mm／標高 mPD）</h2>
   <div class="table-wrap">
@@ -470,6 +499,8 @@ function main(){
       for(let i=0;i<F.posts.length-1;i++)prism(path,F.posts[i][1],F.posts[i+1][0],y0,y1,N0,N1,mFrame,G);
     });
     // bays
+    const IG=new THREE.Group(),XB=new THREE.Group(),HG=new THREE.Group();G.add(IG);IG.add(HG);steel.add(XB);
+    P.infill=IG;P.xbr=XB;P.honey=HG;
     let ad=0;
     for(let i=0;i<F.posts.length-1;i++){
       const s0=F.posts[i][1],s1=F.posts[i+1][0];
@@ -478,20 +509,20 @@ function main(){
         const open=F.open&&F.open.some(o=>o[0]===i&&o[1]===r);
         // back: 30mm honeycomb access panel (dark grey) + 3mm LED backing panel (white)
         if(!open){
-          prism(path,s0,s1,y0,y1,N0,N0+30,mHoney,G);
-          prism(path,s0,s1,y0,y1,-160,-157,mBacking,G,false);
+          prism(path,s0,s1,y0,y1,N0,N0+30,mHoney,HG);
+          prism(path,s0,s1,y0,y1,-160,-157,mBacking,IG,false);
           const w=Math.round(s1-s0),h=Math.round(y1-y0);
           const m=adMat(P.adBase+ad,w,h,'廣告位 '+P.code+'-'+(++ad));
-          P.fabrics.push(facePlane(path,s0,s1,y0,y1,62,m,G));
+          P.fabrics.push(facePlane(path,s0,s1,y0,y1,62,m,IG));
         }else{
           // 40x100 alum vertical features in open bay
           [270,s1-s0-270-40].forEach(x=>prism(path,s0+x,s0+x+40,y0,y1,-50,50,mFrame,G));
         }
         // AL06 vertical feature 40x100 @270 from right post (upper row of Panel 1)
         if(F.al06&&F.al06.some(o=>o[0]===i&&o[1]===r)&&!open)prism(path,s1-310,s1-270,y0,y1,40,75,mFrame,G);
-        // hidden X-bracing behind access panel (steel)
+        // hidden X-bracing behind access panel (steel, per EL-01 dashed lines)
         const A=path.at(s0+60,-360,y0+60),B=path.at(s1-60,-360,y1-60),C=path.at(s0+60,-360,y1-60),D=path.at(s1-60,-360,y0+60);
-        rod(A,B,40,40,mSteel,steel);rod(C,D,40,40,mSteel,steel);
+        rod(A,B,40,40,mSteel,XB);rod(C,D,40,40,mSteel,XB);
       }
     }
   }
@@ -598,8 +629,100 @@ function main(){
     prism(path,COL0,COL1,L(4.90),L(10.34),-225,75,mGreyClad,ctx);
     prism(path,-0,SE,L(4.75),L(4.90),-600,6000,mGround,ctx,false);
 
+    // ===== Site condition (photos 2026-12-10): diagonal RHS in light-box bays 1 / 3 / 4 =====
+    // Light-box numbering follows the site mark-up (viewed from the podium side):
+    // 1 = lower-right (seen from street), 2 = lower-middle, 3 = lower-left, 4 = upper-left.
+    const rails=P.frame.rails;
+    const bayR=(i,r)=>({s0:posts[i][1],s1:posts[i+1][0],y0:rails[r][1],y1:rails[r+1][0]});
+    const BOX=[null,{...bayR(2,0),dg:'/'},{...bayR(1,0),dg:null},{...bayR(0,0),dg:'\\'},{...bayR(0,1),dg:'/'}];
+    const SPARE=bayR(2,1);
+    // Assumed 150x100 RHS centred in the 200-deep steel zone (n -275 ~ -75) – direction/size to be confirmed by shop drawing
+    const DG_W=150,DG_D=100,DG_N=-175;
+    const dEnds=b=>{const up=b.dg==='/';return[[b.s0+90,up?b.y0+90:b.y1-90],[b.s1-90,up?b.y1-90:b.y0+90]];};
+    const dLine=b=>{const [[sa,ya],[sb,yb]]=dEnds(b);return s=>ya+(s-sa)/(sb-sa)*(yb-ya);};
+    const siteG=new THREE.Group();steel.add(siteG);
+    const mDiag=STD(0x55636c,{metalness:0.55,roughness:0.35});
+    const mClash=new THREE.MeshBasicMaterial({color:0xff2d2d,transparent:true,opacity:0.65,depthWrite:false});
+    const mDoor=STD(0x5b6066,{roughness:0.6});
+    const mCover=STD(0x2f3236,{roughness:0.5,metalness:0.3});
+    BOX.forEach(b=>{
+      if(!b||!b.dg)return;
+      const [[sa,ya],[sb,yb]]=dEnds(b);
+      rod(path.at(sa,DG_N,ya),path.at(sb,DG_N,yb),DG_D,DG_W,mDiag,siteG);
+      const lowS=ya<yb?b.s0:b.s1,highS=ya<yb?b.s1:b.s0,dir=ya<yb?1:-1;
+      // 10mm gusset plates: on bottom rail at the low end, under top rail at the high end
+      prism(path,Math.min(lowS,lowS+dir*280),Math.max(lowS,lowS+dir*280),b.y0,b.y0+12,DG_N-70,DG_N+70,mDiag,siteG);
+      prism(path,Math.min(highS,highS-dir*280),Math.max(highS,highS-dir*280),b.y1-12,b.y1,DG_N-70,DG_N+70,mDiag,siteG);
+    });
+    const VG={clash:new THREE.Group(),A:new THREE.Group(),B:new THREE.Group()};
+    Object.values(VG).forEach(g=>{g.visible=false;G.add(g);});
+    // Clash markers: diagonal passes through the original LED backing panel plane (n -160)
+    BOX.forEach(b=>{
+      if(!b||!b.dg)return;
+      const [[sa,ya],[sb,yb]]=dEnds(b);
+      rod(path.at(sa,-158,ya),path.at(sb,-158,yb),30,DG_W+80,mClash,VG.clash);
+    });
+    // Light box in front of the steel (LED tray at n -75, fabric at n +62, white returns)
+    const lightBox=(b,k,g)=>{
+      prism(path,b.s0,b.s1,b.y0,b.y1,-75,-72,mBacking,g,false);
+      prism(path,b.s0,b.s0+3,b.y0,b.y1,-72,58,mBacking,g,false);
+      prism(path,b.s1-3,b.s1,b.y0,b.y1,-72,58,mBacking,g,false);
+      prism(path,b.s0,b.s1,b.y0,b.y0+3,-72,58,mBacking,g,false);
+      prism(path,b.s0,b.s1,b.y1-3,b.y1,-72,58,mBacking,g,false);
+      const m=adMat(k+1,Math.round(b.s1-b.s0),Math.round(b.y1-b.y0),'燈箱 '+k);
+      P.fabrics.push(facePlane(path,b.s0,b.s1,b.y0,b.y1,62,m,g));
+    };
+    const spareClose=g=>{
+      prism(path,SPARE.s0,SPARE.s1,SPARE.y0,SPARE.y1,-425,-395,mHoney,g);
+      prism(path,SPARE.s0,SPARE.s1,SPARE.y0,SPARE.y1,40,70,mHoney,g);
+    };
+    // Option A: shallow light box in the front 150 zone, rear honeycomb panels fixed, maintenance from the front
+    BOX.forEach((b,k)=>{if(!b)return;lightBox(b,k,VG.A);prism(path,b.s0,b.s1,b.y0,b.y1,-425,-395,mHoney,VG.A);});
+    spareClose(VG.A);
+    // Option B: keep 500-deep box, LED tray moved in front of steel, rear access doors split along the diagonal
+    BOX.forEach((b,k)=>{
+      if(!b)return;
+      lightBox(b,k,VG.B);
+      if(!b.dg){prism(path,b.s0+5,b.s1-5,b.y0+5,b.y1-5,-425,-395,mDoor,VG.B);return;}
+      const ln=dLine(b),cl=(v)=>Math.max(b.y0+5,Math.min(b.y1-5,v));
+      prism(path,b.s0+5,b.s1-5,b.y0+5,s=>cl(ln(s)-115),-425,-395,mDoor,VG.B);
+      prism(path,b.s0+5,b.s1-5,s=>cl(ln(s)+115),b.y1-5,-425,-395,mDoor,VG.B);
+      prism(path,b.s0,b.s1,s=>cl(ln(s)-120),s=>cl(ln(s)+120),-432,-425,mCover,VG.B);
+    });
+    spareClose(VG.B);
+    P.variant='orig';
+    const HUDS={
+      orig:null,
+      clash:'<b>現場狀況：燈箱 1 / 3 / 4 位有斜撐 RHS</b><br>斜撐（約 150×100，待廠圖）喺 200 深鋼架中間<br><span style="color:#d9483b">紅色＝穿過原設計 LED 背光板位置</span><br>後面檢修板打開後亦俾斜撐擋住',
+      A:'<b>方案 A：前置燈箱（150 深）</b><br>LED 背板裝喺鋼架正面，斜撐喺背板後面<br>後面蜂巢板改固定封板<br>維修由正面拆拉力布框（需街面工作台）',
+      B:'<b>方案 B：保留 500 深 + 後門分件</b><br>LED 背板移到鋼架正面（免斜撐陰影）<br>後面檢修門沿斜撐分上下兩件（三角形）<br>斜撐位加 240 闊固定蓋板'
+    };
+    P.setVariant=v=>{
+      P.variant=v;
+      P.infill.visible=v==='orig'||v==='clash';
+      P.honey.visible=v==='orig';
+      P.xbr.visible=v==='orig';
+      siteG.visible=v!=='orig';
+      VG.clash.visible=v==='clash';VG.A.visible=v==='A';VG.B.visible=v==='B';
+    };
+    P.setVariant('orig');
+    const siteLabels=()=>{
+      const A=(s,off,m)=>path.at(s,off,m);
+      const out=[];
+      BOX.forEach((b,k)=>{if(!b)return;out.push(['燈箱 '+k+(b.dg?'（有斜撐）':'（無斜撐）'),A((b.s0+b.s1)/2,-175,b.y1-200)]);});
+      const b4=BOX[4];
+      out.push(['斜撐 RHS 約 150×100（尺寸／方向待廠圖確認）',A((b4.s0+b4.s1)/2,DG_N,dLine(b4)((b4.s0+b4.s1)/2))]);
+      out.push(['未列入燈箱範圍（待確認）',A((SPARE.s0+SPARE.s1)/2,-175,(SPARE.y0+SPARE.y1)/2)]);
+      const b1=BOX[1];
+      if(P.variant==='clash')out.push(['紅色：斜撐穿過原 LED 背光板（n −160）',A(b1.s1-500,-160,dLine(b1)(b1.s1-500))]);
+      if(P.variant==='A')out.push(['LED 背板裝喺鋼架正面；後面蜂巢板固定',A(BOX[2].s0+700,-75,BOX[2].y0+400)]);
+      if(P.variant==='B'){out.push(['後門沿斜撐分兩件（可開）',A(BOX[3].s0+700,-425,BOX[3].y0+300)]);out.push(['斜撐位 240 闊固定蓋板',A(b1.s1-500,-432,dLine(b1)(b1.s1-500))]);}
+      return out;
+    };
+
     const fd=path.frame((FS+FE)/2);
-    P.hud='<b>Panel 1 · 東京街 Tonkin Street（Block B 1/F）</b><br>廣告框 6,860 闊 × 3,105 高（+11.55 ~ +14.655）<br>上下兩層共 5 格背光廣告布（上層中格空格）<br>鋁板眉頂 +16.05 → 轉角 +16.55 · 1000 柱至地面';
+    P.hudOrig='<b>Panel 1 · 東京街 Tonkin Street（Block B 1/F）</b><br>廣告框 6,860 闊 × 3,105 高（+11.55 ~ +14.655）<br>上下兩層共 5 格背光廣告布（上層中格空格）<br>鋁板眉頂 +16.05 → 轉角 +16.55 · 1000 柱至地面';
+    Object.defineProperty(P,'hud',{get:()=>HUDS[P.variant]||P.hudOrig});
     P.views=()=>{
       const C=path.at((FS+COL1)/2,0,L(12.6)),d=fd.d,n=fd.n,up=new V3(0,1,0);
       const add=(...a)=>a.reduce((p,[v,k])=>p.addScaledVector(v,k),C.clone());
@@ -608,10 +731,13 @@ function main(){
         front:[add([n,25000],[up,600]),C.clone()],
         back:[add([n,-14000],[d,-6000],[up,6500]),C],
         sec:[path.at(-6500,-1200,L(13.6)),path.at(FS+1500,-900,L(13.2))],
-        top:[add([up,30000],[n,40]),C]
+        top:[add([up,30000],[n,40]),C],
+        bayB:[path.at((posts[0][0]+posts[3][1])/2+900,-7600,L(13.5)),path.at((posts[0][0]+posts[3][1])/2,-175,L(13.05))],
+        bayF:[path.at((posts[0][0]+posts[3][1])/2-1200,8200,L(12.6)),path.at((posts[0][0]+posts[3][1])/2,0,L(13.1))]
       };
     };
     P.labels=()=>{
+      if(P.variant!=='orig')return siteLabels();
       const A=(s,off,m)=>path.at(s,off,L(m));
       return[
         ['背光透光拉力布廣告（下層 2150 / 2140 × 1400）',A(posts[0][1]+1075,75,12.35)],
@@ -749,7 +875,18 @@ function main(){
 
   const tog=(b,on)=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);};
   const mBtns=[document.getElementById('mP1'),document.getElementById('mP2')];
-  mBtns.forEach((b,i)=>b.onclick=()=>{cur=i;mBtns.forEach((x,j)=>tog(x,j===i));applyPanel();go('iso');});
+  const siteBar=document.getElementById('siteBar');
+  mBtns.forEach((b,i)=>b.onclick=()=>{cur=i;mBtns.forEach((x,j)=>tog(x,j===i));siteBar.style.display=i===0?'':'none';applyPanel();go('iso');});
+  const vrBtns={orig:document.getElementById('vrOrig'),clash:document.getElementById('vrClash'),A:document.getElementById('vrA'),B:document.getElementById('vrB')};
+  const setVariant=v=>{
+    panels[0].setVariant(v);
+    Object.entries(vrBtns).forEach(([k,b])=>tog(b,k===v));
+    applyPanel();
+    go(v==='A'?'bayF':v==='orig'?'iso':'bayB');
+  };
+  Object.entries(vrBtns).forEach(([k,b])=>b.onclick=()=>setVariant(k));
+  const qv=new URLSearchParams(location.search).get('v');
+  if(qv&&vrBtns[qv])panels[0].setVariant(qv),Object.entries(vrBtns).forEach(([k,b])=>tog(b,k===qv));
 
   const bNight=document.getElementById('bNight');
   bNight.onclick=()=>{
@@ -780,8 +917,10 @@ function main(){
   bLab.onclick=()=>{const off=labsEl.classList.toggle('off');tog(bLab,!off);};
   ['Iso','Front','Back','Sec','Top'].forEach(k=>document.getElementById('v'+k).onclick=()=>go(k.toLowerCase()));
 
+  document.getElementById('vBayF').onclick=()=>go('bayF');
+  document.getElementById('vBayB').onclick=()=>go('bayB');
   applyPanel();
-  const iv=panels[cur].views().iso;
+  const iv=panels[cur].views()[qv&&vrBtns[qv]?(qv==='A'?'bayF':'bayB'):'iso'];
   cam.position.copy(iv[0]);ctl.target.copy(iv[1]);
 
   const size=()=>{
