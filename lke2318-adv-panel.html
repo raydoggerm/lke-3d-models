@@ -124,7 +124,7 @@ h2{font-size:18px;margin:26px 0 4px;font-weight:700}
   <h2>現場狀況（2026-12-10 相片）及 Panel 1 燈箱修正方案</h2>
   <div class="callout">
     <strong>現場情況：</strong>Panel 1 燈箱 1 / 3 / 4 位（燈箱 2 無）後面鐵扁通 B1 上已裝一支<strong>斜撐</strong>（已批結構，<strong>不可移位／改動</strong>）。原設計（AS-03 Section A/B：500 深，3mm LED 背光開啟板喺中間、後面 30mm 蜂巢檢修板）要由後面打開蜂巢板再拆 LED 背光板維修；斜撐就喺蜂巢板後面，<strong>檢修開口俾斜撐擋住</strong>，LED 背光板拆唔出。
-    <br><strong>斜撐資料（按工廠生產圖 ASF-101 / ASF-108，B座廣告牌鐵架，2025-06-16）：</strong>散通2（2 條，長 2421）喺燈箱 3（左下，由左上斜落右下）同燈箱 1（右下，由左下斜上右上）；散通3（1 條，長 2501）喺燈箱 4（左上，由左下斜上右上）。全部係 <strong>B4 80×80×6.3mm 方通</strong>，焊喺 C1 柱同 B1 散通之間。B1 中線 +11.75 / +13.10 / +14.60，柱 @2250。斜撐置中於<strong>後面嗰支 200×100 鐵扁通 B1</strong>（扁通中線離 500 深框後面 100mm，斜撐佔後面起計 60–140mm）：低端坐喺底 B1 扁通上面（平切，頂住 C1），高端切平頂住另一邊 C1、收喺上面 B1 底。上層右格（燈箱 1 上面）暫未列入燈箱範圍。
+    <br><strong>斜撐資料（按工廠生產圖 ASF-101 / ASF-108，B座廣告牌鐵架，2025-06-16）：</strong>散通2（2 條，長 2421）喺燈箱 3（左下，由左上斜落右下）同燈箱 1（右下，由左下斜上右上）；散通3（1 條，長 2501）喺燈箱 4（左上，由左下斜上右上）。全部係 <strong>B4 80×80×6.3mm 方通</strong>，焊喺 C1 柱同 B1 散通之間。B1 中線 +11.75 / +13.10 / +14.60，柱 @2250。斜撐置中於<strong>後面嗰支 200×100 鐵扁通 B1</strong>（扁通中線離 500 深框後面 100mm，斜撐佔後面起計 60–140mm）：兩端都係<strong>收喺直身 C1 柱</strong>（直切焊喺柱面），唔係頂喺底料；低端啱啱喺下面 B1 之上，高端收喺上面 B1 底。上層右格（燈箱 1 上面）暫未列入燈箱範圍。
   </div>
   <div class="table-wrap">
     <table>
@@ -611,7 +611,8 @@ function main(){
     railing(path,FE,COL0,L(11.90),L(12.45),-150,G);
 
     // Steel: posts continue up into fascia, truss, back props on R.C. plinths (T.O.S. +11.35)
-    posts.forEach(([a,b])=>prism(path,(a+b)/2-50,(a+b)/2+50,L(11.55),L(15.25)+100,-275,-75,mSteel,steel));
+    // C1 200x100 posts in the rear steel line (same line as the rear B1 flats & diagonals, per site)
+    posts.forEach(([a,b])=>prism(path,(a+b)/2-50,(a+b)/2+50,L(11.55),L(15.25)+100,-425,-225,mSteel,steel));
     truss(path,[FAS0+40,...fasciaJ.slice(0,-1),COL0-60],top,L(15.32),-75,steel);
     rod(path.at(FAS0+40,-75,L(14.75)),path.at(FAS0+1300,-75,top(FAS0+1300)-90),60,60,mSteel,steel);
     [COL0+120,COL1-120].forEach(c=>prism(path,c-50,c+50,L(10.40),top(c)-80,-175,-75,mSteel,steel));
@@ -646,13 +647,14 @@ function main(){
     BOX.forEach((b,k)=>{if(!b)return;const r=k===4?1:0,i=k===1?2:k===2?1:0;b.ss0=pc(i)+50;b.ss1=pc(i+1)-50;b.sy0=SY[r][0];b.sy1=SY[r][1];b.tag=k===4?'散通3':'散通2';});
     // Diagonal runs corner-to-corner of the bay, cut square against the B1 rail faces and C1 post faces,
     // centred on B1 both ways (vertical plane = B1 depth centre n -175; ends sit centrally on the B1 faces).
-    // Site / mark-up: the low end bears ON TOP of the bottom B1 flat (horizontal cut, end plate against C1),
-    // the high end is cut against the far C1 face tucked under the upper B1. Tube centred on B1 depth (n -175).
-    // => the tube's upper edge runs corner-to-corner of the bay; centre line is offset half the tube width below it.
+    // Shop drawing ASF-101 (mark-up 2026-12-12): both ends frame INTO the C1 posts (vertical cuts, 41 / 48 offset),
+    // not onto the B1 rails. Low end just clears the lower B1, high end tucks under the upper B1.
+    // Centre line = bay rise minus the tube's vertical footprint (80 / cos θ).
     const dEnds=b=>{
-      const up=b.dg==='/',sa=b.s0,sb=b.s1,ya=up?b.y0:b.y1,yb=up?b.y1:b.y0;
-      const dx=sb-sa,dy=yb-ya,l=Math.hypot(dx,dy),ox=dy/l*DG_W/2,oy=-dx/l*DG_W/2;
-      return[[sa+ox,ya+oy],[sb+ox,yb+oy]];
+      const up=b.dg==='/',W=b.s1-b.s0,H=b.y1-b.y0;let hv=DG_W;
+      for(let i=0;i<8;i++)hv=DG_W*Math.hypot(1,(H-hv)/W);
+      const lo=b.y0+hv/2,hi=b.y1-hv/2;
+      return[[b.s0,up?lo:hi],[b.s1,up?hi:lo]];
     };
     const dLine=b=>{const [[sa,ya],[sb,yb]]=dEnds(b);return s=>ya+(s-sa)/(sb-sa)*(yb-ya);};
     // band of half-width hw (perpendicular) around the diagonal, clipped to the bay rectangle (Sutherland-Hodgman)
